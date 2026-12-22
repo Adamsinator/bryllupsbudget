@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2f5d5a">
-<meta name="build" content="2026-12-22 17:28">
+<meta name="build" content="2026-12-22 17:34">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Bryllup">
@@ -657,7 +657,7 @@ window.addEventListener('unhandledrejection',e=>{ window.__errs.push('promise: '
 <section class="page" id="page-budget" hidden>
   <section class="kpis" aria-label="Overblik">
     <div class="kpi budget"><div class="l">Samlet ramme</div><div class="v"><input id="budgetTotal" class="inl tab" inputmode="numeric" aria-label="Samlet budget i kroner"><small>kr.</small></div><div class="sub"><input id="guests" class="inl tab" inputmode="numeric" aria-label="Antal gæster"> gæster · <span id="perGuest">–</span><br><label style="display:inline-flex;gap:5px;align-items:center;font-size:12.5px;color:var(--muted);margin-top:4px;cursor:pointer"><input type="checkbox" id="guestsAuto" style="accent-color:var(--accent);margin:0"> Følg gæstelisten (ja + afventer + jer to)</label></div></div>
-    <div class="kpi"><div class="l">Det koster</div><div class="v" id="kPlanned">–</div><div class="sub" id="kPlannedSub">–</div></div>
+    <div class="kpi"><div class="l" id="kPlannedL">Det koster</div><div class="v" id="kPlanned">–</div><div class="sub" id="kPlannedSub">–</div></div>
     <div class="kpi"><div class="l">Betalt</div><div class="v" id="kPaid">–</div><div class="sub" id="kPaidSub">–</div></div>
     <div class="kpi buffer" id="kBufferWrap"><div class="l">Buffer <span class="pill" id="bufPill">–</span></div><div class="v" id="kBuffer">–</div><div class="sub" id="kBufferSub">–</div></div>
   </section>
@@ -693,6 +693,10 @@ window.addEventListener('unhandledrejection',e=>{ window.__errs.push('promise: '
       <tfoot>      <tr><td></td><td id="tCount">I alt</td><td></td><td class="r tab" id="tEst"></td><td class="r tab" id="tPlanned"></td><td class="r tab" id="tPaid"></td><td class="r pct tab" id="tPct">100 %</td><td></td><td></td></tr></tfoot>
     </table></div>
     <div class="suggest" id="suggest"></div>
+  </section>
+  <section class="card full">
+    <div class="card-head"><div><h2>Bidrag – penge I får</h2><p class="hint">Når nogen giver penge til brylluppet. Beløbet trækkes fra det, det koster jer. Betaler nogen en regning direkte, så sæt posten til 0 kr. i stedet – ellers tæller det dobbelt.</p></div><button class="primary" id="contribAdd">+ Tilføj bidrag</button></div>
+    <div class="tblwrap"><table class="tbl" id="ctbl"><thead><tr><th>Fra</th><th class="r" style="width:130px">Beløb</th><th>Note</th><th class="c" style="width:90px">Modtaget</th><th style="width:30px"></th></tr></thead><tbody id="contribs"></tbody><tfoot><tr><td>I alt</td><td class="r tab" id="cSum"></td><td colspan="3" id="cGot" style="font-weight:400;color:var(--muted)"></td></tr></tfoot></table></div>
   </section>
 </section>
 
@@ -1109,6 +1113,7 @@ function normalize(s){
   s.photos = (s.photos||[]).map(x=>({ id:x.id||uid(), text:x.text||'', done:!!x.done, u:+x.u||0 }));
   s.songs = (s.songs||[]).map(x=>({ id:x.id||uid(), title:x.title||'', artist:x.artist||'', kind:x.kind==='Must-play'?'Skal spilles':(x.kind||'Skal spilles'), note:x.note||'', u:+x.u||0 }));
   s.gifts = (s.gifts||[]).map(x=>({ id:x.id||uid(), from:x.from||'', gift:x.gift||'', note:x.note||'', thanked:!!x.thanked, u:+x.u||0 }));
+  s.contribs = (s.contribs||[]).map(x=>({ id:x.id||uid(), from:x.from||'', amount:Math.max(0,+x.amount||0), note:x.note||'', got:!!x.got, u:+x.u||0 })); // bidrag: penge I får til brylluppet
   s.wishes = (s.wishes||[]).map(x=>({ id:x.id||uid(), text:x.text||'', link:x.link||'', price:+x.price||0, by:x.by||'', note:x.note||'', u:+x.u||0 }));
   s.log = (s.log||[]).filter(x=>x&&x.t&&!/havehus/i.test(x.label||'')).slice(-60);
   const cut=Date.now()-60*86400000; s.tomb = Object.fromEntries(Object.entries(s.tomb||{}).filter(([k,t])=>+t>cut));
@@ -1156,7 +1161,8 @@ const ownerSel = (val, extra='') => `<select class="sel" data-f="owner" aria-lab
 const svgX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
 /* ---------- derived ---------- */
-function totals(){ const planned=state.items.reduce((a,i)=>a+plannedOf(i),0), paid=state.items.reduce((a,i)=>a+(+i.paid||0),0), budget=+state.budget||0; return {planned,paid,budget,buffer:budget-planned}; }
+/* planned = alle udgifter, contrib = bidrag fra andre, net = det I selv skal betale. Bufferen regnes af net */
+function totals(){ const planned=state.items.reduce((a,i)=>a+plannedOf(i),0), paid=state.items.reduce((a,i)=>a+(+i.paid||0),0), budget=+state.budget||0, contrib=state.contribs.reduce((a,x)=>a+x.amount,0), net=planned-contrib; return {planned,paid,budget,contrib,net,buffer:budget-net}; }
 function guestStats(){ const s={total:0,yes:0,maybe:0,no:0,child:0,diet:0,stay:0,f:0,m:0}; const skipKids=!kidsIn();
   state.guests_list.forEach(g=>{ if(g.child&&g.rsvp!=='no') s.child++; // børn på listen tælles altid her, så vi kan vise «+ n børn»
     if(skipKids&&g.child) return; // uden for planen lige nu
@@ -1181,7 +1187,7 @@ function renderHeader(){
   let d='–'; if(state.date){ const diff=daysUntil(state.date); d=diff===1?'1 dag':diff>0?`${knum(diff)} dage`:diff===0?'I dag!':diff===-1?'I går':`${knum(-diff)} dage siden`; }
   $('days').textContent=d;
   const t=totals(), gs=guestStats(), ts=taskStats(), st=seated();
-  $('nBudget').textContent = t.budget>0?pct(t.planned,t.budget):'';
+  $('nBudget').textContent = t.budget>0?pct(Math.max(0,t.net),t.budget):'';
   $('nGuests').textContent = gs.yes+'/'+gs.total;
   $('nSeat').textContent = `${seatedGuests()}/${gs.yes+gs.maybe}`; // placeret ud af forventede (ja + afventer)
   $('nTasks').textContent = `${ts.total-ts.done} åbne`;
@@ -1210,7 +1216,7 @@ function renderOverblik(){
   const t=totals(), gs=guestStats(), ts=taskStats(), st=seated();
   const over=t.buffer<0;
   $('tiles').innerHTML = `
-    <a class="tile" href="#budget"><div class="l">Budget</div><div class="v tab">${kr(t.planned)}</div><div class="s">${t.budget>0?`${pct(t.planned,t.budget)} af rammen på ${kr(t.budget)}`:'Ingen ramme sat'} · ${over?'<span style="color:var(--crit)">overskredet</span>':`buffer ${kr(t.buffer)}`}</div><div class="mini"><span style="width:${Math.min(100,t.budget?t.planned/t.budget*100:0)}%${over?';background:var(--crit)':''}"></span></div></a>
+    <a class="tile" href="#budget"><div class="l">Budget</div><div class="v tab">${kr(t.net)}</div><div class="s">${t.contrib?`efter ${kr(t.contrib)} i bidrag · `:''}${t.budget>0?`${pct(Math.max(0,t.net),t.budget)} af rammen på ${kr(t.budget)}`:'Ingen ramme sat'} · ${over?'<span style="color:var(--crit)">overskredet</span>':`buffer ${kr(t.buffer)}`}</div><div class="mini"><span style="width:${Math.min(100,t.budget?Math.max(0,t.net)/t.budget*100:0)}%${over?';background:var(--crit)':''}"></span></div></a>
     <a class="tile" href="#gaester"><div class="l">Gæster</div><div class="v tab">${gs.yes} <span style="font-size:15px;color:var(--muted)">har sagt ja</span></div><div class="s">${gs.total} inviteret · ${gs.maybe} afventer · ${gs.no} nej${gs.child?` · ${nKids(gs.child)}${kidsIn()?'':' (ikke regnet med)'}`:''}</div><div class="mini"><span style="width:${gs.total?gs.yes/gs.total*100:0}%"></span></div></a>
     <a class="tile" href="#bordplan"><div class="l">Bordplan</div><div class="v tab">${seatedGuests()} <span style="font-size:15px;color:var(--muted)">af ${gs.yes+gs.maybe} placeret</span></div><div class="s">${seatTables().length} borde · ${state.tables.reduce((a,x)=>a+totalSeats(x),0)} pladser</div><div class="mini"><span style="width:${gs.yes+gs.maybe?Math.min(100,seatedGuests()/(gs.yes+gs.maybe)*100):0}%"></span></div></a>
     <a class="tile" href="#tidsplan"><div class="l">Tidsplan</div><div class="v tab">${ts.done} <span style="font-size:15px;color:var(--muted)">af ${ts.total} opgaver</span></div><div class="s">${ts.total-ts.done} tilbage</div><div class="mini"><span style="width:${ts.total?ts.done/ts.total*100:0}%"></span></div></a>`;
@@ -1232,32 +1238,42 @@ function renderOverblik(){
 
 /* ---------- BUDGET ---------- */
 let COLORS={};
-function renderBudget(){
-  const t=totals();
+function renderKpis(t){
   if(document.activeElement!==$('budgetTotal')) $('budgetTotal').value=knum(t.budget);
   syncGuestField(t); renderSplit();
-  $('kPlanned').textContent=kr(t.planned);
-  { const nf_=state.items.filter(i=>i.final>0).length; $('kPlannedSub').textContent=(t.budget>0?`${pct(t.planned,t.budget)} af rammen · `:'')+`${state.items.length} poster`+(nf_?` · ${nf_} med endelig pris`:''); }
+  $('kPlannedL').textContent=t.contrib?'Det koster jer':'Det koster'; $('kPlanned').textContent=kr(t.net);
+  const nf_=state.items.filter(i=>i.final>0).length;
+  $('kPlannedSub').textContent=(t.contrib?`${kr(t.planned)} − ${kr(t.contrib)} i bidrag · `:'')+(t.budget>0?`${pct(Math.max(0,t.net),t.budget)} af rammen · `:'')+`${state.items.length} poster`+(nf_?` · ${nf_} med endelig pris`:'');
   $('kPaid').textContent=kr(t.paid);
   $('kPaidSub').textContent=`${state.items.filter(i=>plannedOf(i)>0&&i.paid>=plannedOf(i)).length} af ${state.items.length} poster betalt · ${kr(Math.max(0,t.planned-t.paid))} mangler`;
-  const over=t.buffer<0, thin=!over&&t.budget>0&&t.buffer/t.budget<.08;
-  const w=$('kBufferWrap'); w.classList.toggle('over',over); w.classList.toggle('thin',thin);
+  const over=t.buffer<0, thin=!over&&t.budget>0&&t.buffer/t.budget<.08; const w=$('kBufferWrap'); w.classList.toggle('over',over); w.classList.toggle('thin',thin);
   $('kBuffer').textContent=(over?'−':'')+kr(Math.abs(t.buffer));
   const pill=$('bufPill'); pill.textContent=t.budget>0?pct(Math.abs(t.buffer),t.budget):'–'; pill.className='pill'+(over?' over':thin?' thin':'');
   $('kBufferSub').textContent=over?'Rammen er overskredet – skru ned eller hæv den':thin?'Tyndt – 10–15 % buffer anbefales':'Til det uforudsete';
-  const max=Math.max(t.budget,t.planned,1), paidW=Math.min(t.paid,t.planned)/max*100, planW=Math.max(0,t.planned-Math.min(t.paid,t.planned))/max*100;
-  $('track').innerHTML=`<span class="paid" style="width:${paidW}%"></span><span class="plan" style="width:${planW}%"></span>`+(t.buffer>=0?`<span class="buf" style="width:${t.buffer/max*100}%"></span>`:'');
+  const avail=t.budget+t.contrib, max=Math.max(avail,t.planned,1), paid=Math.min(t.paid,t.planned); // søjlen: alle penge til rådighed (ramme + bidrag) mod alle udgifter
+  $('track').innerHTML=`<span class="paid" style="width:${paid/max*100}%"></span><span class="plan" style="width:${(t.planned-paid)/max*100}%"></span>`+(t.buffer>=0?`<span class="buf" style="width:${t.buffer/max*100}%"></span>`:'');
   $('track').classList.toggle('over',over);
-  $('tickMid').textContent=kr(max/2); $('tickMax').textContent=over?`${kr(t.planned)} (ramme ${kr(t.budget)})`:kr(t.budget);
+  const lbl=t.contrib?`ramme + bidrag ${kr(avail)}`:`ramme ${kr(avail)}`;
+  $('tickMid').textContent=kr(max/2); $('tickMax').textContent=over?`${kr(t.planned)} (${lbl})`:t.contrib?`${kr(avail)} (ramme + bidrag)`:kr(avail);
+}
+function guestNames(){ let dl=$('guestnames'); if(!dl){ dl=document.createElement('datalist'); dl.id='guestnames'; document.body.appendChild(dl); } dl.innerHTML=state.guests_list.map(g=>`<option value="${esc(g.name)}">`).join(''); }
+function renderContribSum(t){ t=t||totals(); const got=state.contribs.reduce((a,x)=>a+(x.got?x.amount:0),0); $('cSum').textContent=kr(t.contrib); $('cGot').textContent=t.contrib?`${kr(got)} modtaget · ${kr(t.contrib-got)} mangler`:''; }
+function renderContribs(){ guestNames();
+  $('contribs').innerHTML=state.contribs.map(x=>`<tr data-id="${x.id}"><td class="c-name" data-l="Fra"><input data-f="from" list="guestnames" value="${esc(x.from)}" placeholder="Hvem giver?" aria-label="Fra"></td><td class="r" data-l="Beløb"><input class="money tab" data-f="amount" inputmode="numeric" value="${x.amount?knum(x.amount):''}" placeholder="kr." aria-label="Beløb"></td><td class="c-note" data-l="Note"><input class="note" data-f="note" value="${esc(x.note)}" placeholder="Fx til kjolen" aria-label="Note"></td><td class="c" data-l="Modtaget"><input type="checkbox" data-f="got" data-t="bool" ${x.got?'checked':''} aria-label="Modtaget"></td><td class="c-del"><button class="del" data-del="1" aria-label="Slet bidrag">${svgX}</button></td></tr>`).join('')
+    ||'<tr><td colspan="5"><div class="empty">Ingen bidrag endnu.</div></td></tr>';
+  renderContribSum(); }
+function renderBudget(){
+  const t=totals();
+  renderKpis(t);
   renderDonut(); renderBars();
-  renderBudgetTable(t);
+  renderBudgetTable(t); renderContribs();
 }
 function syncGuestField(t){
   const auto=state.guestsAuto&&state.guests_list.length>0, n=guestCount(); const inp=$('guests');
   $('guestsAuto').checked=!!state.guestsAuto; inp.readOnly=auto; inp.style.borderBottomStyle=auto?'solid':'dashed'; inp.title=auto?'Følger gæstelisten (ja + afventer + jer to) – slå fra for at skrive et tal selv':'Samlet antal kuverter – inkl. jer to';
   if(auto||document.activeElement!==inp) inp.value=n?knum(n):'';
   const gs=guestStats();
-  $('perGuest').textContent = n>0?`${kr(t.planned/n)} pr. gæst${state.items.some(isOut)?' – alt inkl. tøj, ringe m.m.':''}`:'sæt antal';
+  $('perGuest').textContent = n>0?`${kr(t.net/n)} pr. gæst${t.contrib?' efter bidrag':''}${state.items.some(isOut)?' – alt inkl. tøj, ringe m.m.':''}`:'sæt antal';
   if(state.guestsAuto&&!state.guests_list.length) $('perGuest').textContent += ' · gæstelisten er tom, så tallet bruges';
   else if(auto) $('perGuest').textContent += ` · ${gs.yes} ja + ${gs.maybe} afventer + jer to${kidsIn()?'':` (uden ${nKids(gs.child)})`}`;
 }
@@ -1319,16 +1335,7 @@ function renderBudgetTable(t){
 }
 function refreshBudgetLight(){
   const t=totals(); renderDonut(); renderBars();
-  if(document.activeElement!==$('budgetTotal')) $('budgetTotal').value=knum(t.budget);
-  syncGuestField(t); renderSplit();
-  $('kPlanned').textContent=kr(t.planned); $('kPlannedSub').textContent=(t.budget>0?`${pct(t.planned,t.budget)} af rammen · `:'')+`${state.items.length} poster`;
-  $('kPaid').textContent=kr(t.paid); $('kPaidSub').textContent=`${state.items.filter(i=>plannedOf(i)>0&&i.paid>=plannedOf(i)).length} af ${state.items.length} poster betalt · ${kr(Math.max(0,t.planned-t.paid))} mangler`;
-  const over=t.buffer<0, thin=!over&&t.budget>0&&t.buffer/t.budget<.08; const w=$('kBufferWrap'); w.classList.toggle('over',over); w.classList.toggle('thin',thin);
-  $('kBuffer').textContent=(over?'−':'')+kr(Math.abs(t.buffer)); const pill=$('bufPill'); pill.textContent=t.budget>0?pct(Math.abs(t.buffer),t.budget):'–'; pill.className='pill'+(over?' over':thin?' thin':'');
-  $('kBufferSub').textContent=over?'Rammen er overskredet – skru ned eller hæv den':thin?'Tyndt – 10–15 % buffer anbefales':'Til det uforudsete';
-  const max=Math.max(t.budget,t.planned,1), paidW=Math.min(t.paid,t.planned)/max*100, planW=Math.max(0,t.planned-Math.min(t.paid,t.planned))/max*100;
-  $('track').innerHTML=`<span class="paid" style="width:${paidW}%"></span><span class="plan" style="width:${planW}%"></span>`+(t.buffer>=0?`<span class="buf" style="width:${t.buffer/max*100}%"></span>`:''); $('track').classList.toggle('over',over);
-  $('tickMid').textContent=kr(max/2); $('tickMax').textContent=over?`${kr(t.planned)} (ramme ${kr(t.budget)})`:kr(t.budget);
+  renderKpis(t); renderContribSum(t);
   $('brows').querySelectorAll('tr[data-id]').forEach(tr=>{ const i=state.items.find(x=>x.id===tr.dataset.id); if(!i) return; const p=plannedOf(i);
     tr.querySelector('.pct').textContent=pct(p,t.planned); tr.querySelector('.sw').style.background=COLORS[i.id]||'var(--other)';
     const calc=tr.querySelector('.calc'); if(calc) calc.textContent=calcTxt(i,p);
@@ -1610,7 +1617,7 @@ function renderGifts(){
   const list=state.gifts.filter(g=>ui.giftFilter==='all'||!g.thanked);
   $('gifts').innerHTML=list.map(g=>`<tr data-id="${g.id}"><td class="c-name" data-l="Fra"><input data-f="from" list="guestnames" value="${esc(g.from)}" placeholder="Hvem"></td><td data-l="Gave"><input data-f="gift" value="${esc(g.gift)}" placeholder="Hvad"></td><td class="c-note" data-l="Note"><input class="note" data-f="note" value="${esc(g.note)}" placeholder="Note"></td><td class="c" data-l="Takkekort sendt"><input type="checkbox" data-f="thanked" data-t="bool" ${g.thanked?'checked':''}></td><td class="c-del"><button class="del" data-del="1" aria-label="Slet">${svgX}</button></td></tr>`).join('')
     ||`<tr><td colspan="5"><div class="empty">${state.gifts.length?'Alle takkekort er sendt 💌':'Ingen gaver registreret endnu.'}</div></td></tr>`;
-  let dl=$('guestnames'); if(!dl){ dl=document.createElement('datalist'); dl.id='guestnames'; document.body.appendChild(dl); } dl.innerHTML=state.guests_list.map(g=>`<option value="${esc(g.name)}">`).join('');
+  guestNames();
   renderWishes();
 }
 function renderWishes(){
@@ -1667,6 +1674,9 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-add-item]
   if(ui.bFilter!=='all'){ ui.bFilter='all'; document.querySelectorAll('#bFilters .fchip').forEach(c=>c.classList.toggle('on',c.dataset.f==='all')); }
   const it={id:uid(),name,planned:0,perGuest:null,paid:0,owner:'',supplier:'',note:'',scope:guessScope(name),u:Date.now()}; state.items.unshift(it); if(!name) AUTO_SCOPE.add(it.id); commit();
   const tr=$('brows').querySelector(`tr[data-id="${it.id}"]`); const inp=tr.querySelector(name?'input.money':'[data-f="name"]'); inp.focus(); if(inp.classList.contains('money')) inp.select(); tr.scrollIntoView({block:'nearest'}); });
+bindEdits($('contribs'), ()=>state.contribs, ()=>'light');
+$('contribs').addEventListener('click',e=>{ const row=e.target.closest('[data-id]'); if(row&&e.target.closest('[data-del]')){ const x=state.contribs.find(y=>y.id===row.dataset.id); delWithUndo(()=>state.contribs,x.id,x.from||'Bidrag'); } });
+$('contribAdd').addEventListener('click',()=>{ const x={id:uid(),from:'',amount:0,note:'',got:false,u:Date.now()}; state.contribs.push(x); commit('full','nyt bidrag'); $('contribs').querySelector(`[data-id="${x.id}"] input`).focus(); });
 bindFilters($('bFilters'),'bFilter',render);
 bindSort($('btbl').querySelector('thead'),'bSort','bDir',{planned:-1,paid:-1,name:1},render);
 $('budgetTotal').addEventListener('input',e=>{ state.budget=parseNum(e.target.value); commit('light'); });
@@ -1896,6 +1906,7 @@ new MutationObserver(()=>{ document.querySelectorAll('.note textarea,.ecard text
 /* ---------- global search ---------- */
 function searchAll(q){ q=q.trim().toLowerCase(); if(q.length<2) return []; const hit=(...f)=>f.some(x=>String(x||'').toLowerCase().includes(q)); const R=[];
   state.items.forEach(i=>{ if(hit(i.name,i.note,i.supplier)) R.push({page:'budget',what:'Budget',title:i.name,sub:`${kr(plannedOf(i))} · ${i.note||i.supplier||''}`}); });
+  state.contribs.forEach(x=>{ if(hit(x.from,x.note)) R.push({page:'budget',what:'Bidrag',title:x.from||'(uden navn)',sub:kr(x.amount)}); });
   state.guests_list.forEach(g=>{ if(hit(g.name,g.rel,g.diet,g.note)) R.push({page:'gaester',what:'Gæst',title:g.name,sub:`${sideName(g.side)} · ${RSVP[g.rsvp]}${g.diet?' · '+g.diet:''}`}); });
   state.vendors.forEach(v=>{ if(hit(v.name,v.cat,v.contact,v.agreed,v.missing,v.note)) R.push({page:'leverandorer',what:'Leverandør',title:v.name||v.cat,sub:`${VSTATUS[v.status]}${v.contact?' · '+v.contact:''}`}); });
   state.tasks.forEach(t=>{ if(hit(t.title)) R.push({page:'tidsplan',what:'Opgave',title:t.title,sub:`${t.due?fmtDate(t.due):''}${t.done?' · klaret':''}`}); });
@@ -1967,7 +1978,7 @@ $('toastBtn').addEventListener('click',()=>{ if(toastUndo) toastUndo(); toastUnd
 
 /* ---------- sync layer: localStorage + (artifact db | Apps Script API) ---------- */
 /* Fletning af to versioner: pr. element vinder den nyeste (u), sletninger huskes som tombstones */
-const COLLS=['items','guests_list','tables','rooms','zones','doors','wishes','planVersions','tasks','program','notes','places','vendors','speeches','photos','songs','gifts'];
+const COLLS=['items','contribs','guests_list','tables','rooms','zones','doors','wishes','planVersions','tasks','program','notes','places','vendors','speeches','photos','songs','gifts'];
 /* base = det, serveren sidst havde ifølge denne enhed. Navne, dato, ramme m.m. har intet tidsstempel hver for sig: har kun den ene ændret feltet, vinder den */
 const SCALARS=['nameA','nameB','date','guests','guestsAuto','budget','kidsIn'];
 const scalar=(s,k)=> k==='kidsIn'||k==='guestsAuto' ? s[k]!==false : k==='guests'||k==='budget' ? +s[k]||0 : s[k]||''; // ældre data kan mangle felter

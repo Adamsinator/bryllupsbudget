@@ -109,6 +109,8 @@ function plannedOf(item, guests) {
 }
 function guestsOf(s) { return Number(s.guestsEffective != null ? s.guestsEffective : s.guests) || 0; }
 
+function contribOf(s) { return (s.contribs || []).reduce((a, x) => a + (Number(x.amount) || 0), 0); } // bidrag fra andre trækkes fra udgifterne
+
 function ownerName(o, s) { return o === 'A' ? s.nameA : o === 'B' ? s.nameB : o === 'AB' ? 'Begge' : ''; }
 function sideName(o, s) { return o === 'A' ? s.nameA + 's' : o === 'B' ? s.nameB + 's' : 'Fælles'; }
 const RSVP = { yes: 'Ja', maybe: 'Afventer', no: 'Nej' };
@@ -132,7 +134,9 @@ function mirrorItems(s) {
   rows.push([]);
   rows.push(['I alt', '', planned, '', paid, Math.max(0, planned - paid)]);
   rows.push(['Ramme', '', Number(s.budget) || 0]);
-  rows.push(['Buffer', '', (Number(s.budget) || 0) - planned]);
+  (s.contribs || []).forEach(x => rows.push(['Bidrag fra ' + (x.from || '?'), '', -(Number(x.amount) || 0), '', '', '', x.got ? 'Modtaget' : '', '', x.note || '']));
+  rows.push(['Koster jer efter bidrag', '', planned - contribOf(s)]);
+  rows.push(['Buffer', '', (Number(s.budget) || 0) - planned + contribOf(s)]);
   rows.push(['Gæster (budget)', '', guestsOf(s)]);
   rows.push(['Dato', '', s.date || '']);
   writeRows('Poster', rows);
@@ -212,7 +216,7 @@ function logHistory(s) {
   if (sh.getLastRow() === 0) sh.appendRow(['Tidspunkt', 'Budget', 'Planlagt', 'Betalt', 'Buffer', 'Poster']);
   const planned = s.items.reduce((a, i) => a + plannedOf(i, guestsOf(s)), 0);
   const paid = s.items.reduce((a, i) => a + (Number(i.paid) || 0), 0);
-  const row = [new Date(), Number(s.budget) || 0, planned, paid, (Number(s.budget) || 0) - planned, s.items.length];
+  const row = [new Date(), Number(s.budget) || 0, planned, paid, (Number(s.budget) || 0) - planned + contribOf(s), s.items.length];
   const last = sh.getLastRow();
   if (last > 1) {
     const prev = sh.getRange(last, 2, 1, 5).getValues()[0];
