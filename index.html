@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2f5d5a">
-<meta name="build" content="2026-12-22 17:17">
+<meta name="build" content="2026-12-22 17:24">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Bryllup">
@@ -437,6 +437,7 @@ select.rsvp{font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 20p
 .ecard textarea{resize:none;min-height:44px;font-size:13.5px;line-height:1.45;color:var(--ink-2);field-sizing:content}
 .ecard input:hover,.ecard select:hover,.ecard textarea:hover{border-color:var(--hair)}
 .ecard input:focus,.ecard select:focus,.ecard textarea:focus{outline:none;border-color:var(--accent)}
+.picf{display:flex;align-items:center;gap:8px;min-width:0} .picf input{flex:1} .picf .up{flex:1;padding:4px 6px;color:var(--muted)} .picf .linkbtn{border:0;background:none;padding:4px;cursor:pointer;white-space:nowrap}
 .ecard .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .ecard .links a{font-size:12.5px;text-decoration:none;border:1px solid var(--hair);border-radius:999px;padding:3px 10px;color:var(--ink-2)}
 .ecard .links a:hover{border-color:var(--accent);color:var(--accent)}
@@ -457,7 +458,6 @@ select.rsvp{font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 20p
 .venue .ph,.ecard .ph{margin:-16px -18px 12px;height:170px;overflow:hidden;border-radius:var(--r) var(--r) 0 0}
 .ecard .ph{margin:-14px -16px 10px;height:150px}
 .venue .ph img,.ecard .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ph img[src="havehuset.jpg"]{object-position:66% 30%} /* huset står i højre del af billedet – beskær mod det, ikke mod grusstien */
 .ecard .ph.two{display:grid;grid-template-columns:1fr 1fr;gap:2px}
 .venue .l{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600}
 .venue .n{font-family:Fraunces,Georgia,serif;font-size:22px;margin-top:4px;line-height:1.1}
@@ -868,6 +868,11 @@ const ZONES = { dance:'Dansegulv', lounge:'Lounge', bar:'Bar', dj:'DJ / scene', 
 const PXM = 50; // px pr. meter på plantegningen
 const m = px => (Math.round(px/PXM*10)/10).toString().replace('.',',');
 
+/* Receptionen holdes privat. Repoet er offentligt: adresse og billede skrives ind på siden (Steder) og ligger kun i jeres eget ark – aldrig her */
+const RECEP={ name:'Hos Mies morfar', item:'Reception – hos Mies morfar', itemNote:'Betales af Mies morfar',
+  note:'Receptionen holdes hos Mies morfar, som også betaler den. Skriv adressen ovenfor, så kort og ruter virker.',
+  prog:'14:30–17:00 – hos Mies morfar' };
+
 /* ---------- sample data ---------- */
 function makeSample(){
   const g = (name, side, rel, rsvp='maybe', child=false, diet='', sex='') => ({id:uid(), name, side, rel, rsvp, child, diet, sex: sex || guessSex(name), note:''});
@@ -906,13 +911,13 @@ function makeSample(){
   ];
   const s = (time,title,desc='') => ({id:uid(), time, title, desc});
   const program = [
-    s('13:00','Vielse i Frederiksborg Slotskirke','13–14 – gæsterne møder 12:30'), s('14:00','Ris og lykønskninger ved kirken',''), s('14:30','Reception','14:30–17:00 – Café Havehuset, på græsset ved Hesteskodammen. Bobler, sandwichs og bryllupskage'), s('15:00','Fotografering','Brudeparret med fotografen under receptionen'), s('17:00','Transport til Odd Fellow Palæet','Ca. 30 min fra Havehuset – gæsterne ankommer 17:30'),
+    s('13:00','Vielse i Frederiksborg Slotskirke','13–14 – gæsterne møder 12:30'), s('14:00','Ris og lykønskninger ved kirken',''), s('14:30','Reception',RECEP.prog), s('15:00','Fotografering','Brudeparret med fotografen under receptionen'), s('17:00','Transport til Odd Fellow Palæet','Ca. 30 min fra receptionen – gæsterne ankommer 17:30'),
     s('17:30','Velkomst på Odd Fellow Palæet','Gæsterne finder deres pladser – toastmaster byder velkommen'), s('18:00','Middagen starter','Taler undervejs – brudens far, gommen, toastmaster'),
     s('22:00','Kaffe',''), s('23:30','Brudevals','Skal danses inden midnat!'), s('23:45','Klip i sokker og slips',''), s('00:30','Natmad','Pølsevogn'), s('03:00','Tak for i aften','Festen slutter'),
   ];
   const places = [
     {id:uid(), name:'Frederiksborg Slotskirke', role:'Vielse', address:'Frederiksborg Slot, 3400 Hillerød', time:'kl. 13–14', contact:'', phone:'', url:'', photo:'frederiksborg-slot.jpg', photo2:'frederiksborg-slotskirke.jpg', note:'Gæsterne møder 12:30. Aftal med kirketjeneren: blomster, ris/konfetti udenfor, fotografering under vielsen.'},
-    {id:uid(), name:'Café Havehuset', role:'Reception', address:'Rendelæggerbakken 2, 3400 Hillerød', time:'14:30–17:00', contact:'', phone:'', url:'https://cafehavehuset.dk/selskaber/', photo:'havehuset.jpg', note:'Bryllupsreception på græsset ved Hesteskodammen, søen bag caféen i Frederiksborg Slotshave – gåafstand fra Slotskirken. 250 kr. pr. person i 2,5 time: bobler, øl, sodavand, kaffe og små sandwichs (200 kr. uden sandwichs). Bryllupskagen medbringer vi selv. Minimum 60 personer. Reception 14:30–17:00, derefter ca. 30 min transport til Odd Fellow Palæet (ankomst 17:30). Spørg om plan B, hvis det regner.'},
+    {id:uid(), name:RECEP.name, role:'Reception', address:'', time:'14:30–17:00', contact:'', phone:'', url:'', photo:'', note:RECEP.note},
     {id:uid(), name:'Odd Fellow Palæet', role:'Fest', address:'Milnersvej, 3400 Hillerød', time:'kl. 17:30–03 – maden 18:00', contact:'', phone:'', url:'', photo:'odd-fellow-palae.jpg', note:'Middag og fest kl. 17:30–03. Gæsterne ankommer 17:30 (ca. 30 min fra receptionen), maden serveres 18:00. Aftal: hvornår har vi lokalet fra/til, må vi selv medbringe vin, og hvornår skal endeligt gæsteantal gives.'},
     {id:uid(), name:'Best Western Hotel Hillerød', role:'Overnatning', address:'Milnersvej 41, 3400 Hillerød', time:'', contact:'', phone:'', url:'https://www.hotelhillerod.dk', note:'Lige over for Palæet – spørg om gruppepris og en blok af værelser til gæsterne.'},
   ];
@@ -946,7 +951,7 @@ function makeSample(){
     i('Vin & drikkevarer',0,6000,'B','Velkomstdrink, vin, bar',350), i('Tjenere',9000,0,'AB','3 tjenere × 10 timer'), i('Brudekjole',15000,15000,'A','Inkl. tilretning'),
     i('Jakkesæt',6000,0,'B'), i('Ringe',12000,12000,'AB'), i('Fotograf',18000,5000,'A','Hele dagen + album'), i('Musik / DJ',10000,2500,'B'),
     i('Blomster & dekoration',7000,0,'A','Brudebuket, borde, æresport'), i('Invitationer & tryk',2500,2500,'A'), i('Bryllupskage',3500,0,'A'),
-    i('Frisør & makeup',3500,0,'A','Prøve + selve dagen'), i('Transport',3000,0,'B','Bil til kirken, bus til gæster'),
+    i('Frisør & makeup',3500,0,'A','Prøve + selve dagen'), i('Transport',3000,0,'B','Bil til kirken, bus til gæster'), i(RECEP.item,0,0,'',RECEP.itemNote),
   ];
   return { v:4, nameA:'Mie', nameB:'Adam', date:'2028-06-17', guests:60, budget:225000, updatedAt:0, items, guests_list:guests, tables, rooms, zones, doors:sampleDoors(), tasks, program, notes, places, vendors, speeches, photos, songs, gifts, wishes, log:[] };
 }
@@ -1102,6 +1107,16 @@ function normalize(s){
     (s.program||[]).forEach(x=>{ if(x.title==='Middagen starter'&&x.time==='18:30') x.time='18:00';
       if(x.title==='Kaffe og bryllupskage'&&x.time==='22:00'&&!x.desc) x.title='Kaffe'; });
     s.dayV5=true; }
+  if(!s.recepV3){ // receptionen flyttet fra Café Havehuset til Mies morfar, som betaler den. Egne noter og beløb, der allerede er betalt, bevares
+    const now=Date.now(), HH=/havehuset/i;
+    const r=(s.places||[]).find(x=>x.role==='Reception'&&HH.test(x.name||''));
+    if(r){ const own=[r.contact,r.phone,/^(Bryllupsreception på græsset|Café Havehuset i Frederiksborg)/.test(r.note||'')?'':r.note].filter(Boolean).join(' · ');
+      Object.assign(r,{name:RECEP.name,address:'',contact:'',phone:'',url:'',photo:'',photo2:'',note:RECEP.note+(own?`\n\nFra Café Havehuset (droppet): ${own}`:''),u:now});
+      (s.items||[]).filter(i=>HH.test(i.name||'')).forEach(i=>{ const paid=+i.paid||0; // er der betalt depositum, står det stadig i regnskabet
+        Object.assign(i,{name:RECEP.item,supplier:'Mies morfar',perGuest:null,minGuests:0,final:0,planned:paid,note:RECEP.itemNote+(paid?' – beløbet her er allerede betalt til Café Havehuset':''),u:now}); });
+      (s.program||[]).forEach(p=>{ if(!HH.test(p.desc||'')) return;
+        p.desc = p.title==='Reception' ? RECEP.prog : p.desc.replace(/(Café )?Havehuset/g,'receptionen'); p.u=now; }); }
+    s.recepV3=true; }
   const ROLES=['Vielse','Reception','Fest','Overnatning','Andet'];
   s.places = (s.places||[]).map(x=>({ id:x.id||uid(), name:x.name||'', role:ROLES.includes(x.role)?x.role:'Andet', address:x.address||'', time:x.time||'', contact:x.contact||'', phone:x.phone||'', url:x.url||'', photo:x.photo||'', photo2:x.photo2||'', note:x.note||'', u:+x.u||0 }));
   s.vendors = (s.vendors||[]).map(x=>({ id:x.id||uid(), name:x.name||'', cat:x.cat||'', status:['idea','contacted','booked'].includes(x.status)?x.status:'idea', contact:x.contact||'', phone:x.phone||'', email:x.email||'', agreed:x.agreed||'', missing:x.missing||'', note:x.note||'', u:+x.u||0 }));
@@ -1218,9 +1233,9 @@ function renderOverblik(){
   $('ovTasks').innerHTML = open.map(x=>{ const d=x.due?daysUntil(x.due):null; const cls=d==null?'':d<0?'late':d<=14?'soon':'';
     return `<li class="${cls}"><span class="d"><b>${x.due?fmtDate(x.due):'–'}</b>${d==null?'':rel(d)}</span><span class="n">${esc(x.title)}${x.owner?`<span class="tag">${esc(ownerName(x.owner))}</span>`:''}</span><span></span></li>`; }).join('') || '<li><span></span><span class="n" style="color:var(--muted)">Alle opgaver er klaret 🎉</span><span></span></li>';
   const church=state.places.find(x=>x.role==='Vielse'), recep=state.places.find(x=>x.role==='Reception'), party=state.places.find(x=>x.role==='Fest');
-  const vcard=(pl,label)=> pl ? `<div class="venue${photoOf(pl)?' haspic':''}">${photoOf(pl)?`<div class="ph"><img src="${esc(photoOf(pl))}" alt="${esc(pl.name)}"></div>`:''}<div class="l">${label}${pl.time?` · ${esc(pl.time)}`:''}</div><div class="n">${esc(pl.name)}</div><div class="a">${esc(pl.address)}</div><div class="links"><a href="${mapsUrl(pl)}" target="_blank" rel="noopener">Kort</a><a href="#steder">Detaljer</a>${pl.note?`<span style="font-size:12px;color:var(--muted);align-self:center">${esc(pl.note.split('\n')[0].slice(0,70))}</span>`:''}</div></div>` : `<div class="venue"><div class="l">${label}</div><div class="n" style="color:var(--muted)">Ikke valgt endnu</div><div class="a"><a href="#steder">Tilføj under Steder</a></div></div>`;
+  const vcard=(pl,label)=> pl ? `<div class="venue${photoOf(pl)?' haspic':''}">${photoOf(pl)?`<div class="ph"><img src="${esc(photoOf(pl))}" alt="${esc(pl.name)}"></div>`:''}<div class="l">${label}${pl.time?` · ${esc(pl.time)}`:''}</div><div class="n">${esc(pl.name)}</div><div class="a">${esc(pl.address)}</div><div class="links">${pl.address?`<a href="${mapsUrl(pl)}" target="_blank" rel="noopener">Kort</a>`:''}<a href="#steder">${pl.address?'Detaljer':'Tilføj adresse'}</a>${pl.note?`<span style="font-size:12px;color:var(--muted);align-self:center">${esc(pl.note.split('\n')[0].slice(0,70))}</span>`:''}</div></div>` : `<div class="venue"><div class="l">${label}</div><div class="n" style="color:var(--muted)">Ikke valgt endnu</div><div class="a"><a href="#steder">Tilføj under Steder</a></div></div>`;
   const q=pl=>encodeURIComponent(pl.name+', '+pl.address);
-  const arrow=(a,b)=>`<div class="between"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>${a&&b&&!/mangler/i.test(b.name)?`<a href="https://www.google.com/maps/dir/?api=1&origin=${q(a)}&destination=${q(b)}" target="_blank" rel="noopener" style="font-size:12px">Rute</a>`:''}</div>`;
+  const arrow=(a,b)=>`<div class="between"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>${a&&b&&a.address&&b.address&&!/mangler/i.test(b.name)?`<a href="https://www.google.com/maps/dir/?api=1&origin=${q(a)}&destination=${q(b)}" target="_blank" rel="noopener" style="font-size:12px">Rute</a>`:''}</div>`;
   $('venues').innerHTML = vcard(church,'Vielse') + arrow(church,recep) + vcard(recep,'Reception') + arrow(recep,party) + vcard(party,'Middag og fest');
   const PAGE_NAMES={overblik:'Overblik',budget:'Budget',gaester:'Gæster',bordplan:'Bordplan',tidsplan:'Tidsplan',program:'Program',steder:'Steder',leverandorer:'Leverandører',indslag:'Taler & indslag',gaver:'Gaver',noter:'Noter'};
   const log=[...state.log].reverse().slice(0,10);
@@ -1290,7 +1305,7 @@ function renderBars(){
 function budgetItems(){
   let list=state.items.filter(i=> SCOPES.includes(ui.bFilter)?i.scope===ui.bFilter: ui.bFilter==='unpaid'?i.paid<plannedOf(i): ui.bFilter==='A'||ui.bFilter==='B'?(i.owner===ui.bFilter||i.owner==='AB'):true);
   const cmp={name:(a,b)=>a.name.localeCompare(b.name,'da'),planned:(a,b)=>plannedOf(a)-plannedOf(b),paid:(a,b)=>a.paid-b.paid}[ui.bSort];
-  const isNew=i=>plannedOf(i)===0&&!i.paid ? 1:0;
+  const isNew=i=>plannedOf(i)===0&&!i.paid&&!i.note ? 1:0; // en post til 0 kr. med note er bevidst gratis (fx betalt af andre)
   return list.sort((a,b)=>(isNew(b)-isNew(a))||cmp(a,b)*ui.bDir);
 }
 /* summerne i bunden følger filteret – og andelen viser, hvor stor en del af det hele de viste poster er */
@@ -1547,23 +1562,29 @@ function monthsBefore(k){ const [y,m]=k.split('-').map(Number); const [wy,wm]=st
 
 /* ---------- STEDER ---------- */
 const ROLES=['Vielse','Reception','Fest','Overnatning','Andet'];
-const PHOTOS = { 'havehuset': ['havehuset.jpg',''], 'odd fellow': ['odd-fellow-palae.jpg',''], 'frederiksborg': ['frederiksborg-slot.jpg','frederiksborg-slotskirke.jpg'] };
+const PHOTOS = { 'odd fellow': ['odd-fellow-palae.jpg',''], 'frederiksborg': ['frederiksborg-slot.jpg','frederiksborg-slotskirke.jpg'] };
 const known = pl => (Object.entries(PHOTOS).find(([k])=>(pl.name||'').toLowerCase().includes(k))||[])[1] || ['',''];
 const photoOf = pl => pl.photo || known(pl)[0];
 const photo2Of = pl => pl.photo2 || known(pl)[1];
 const mapsUrl = pl => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((pl.name+', '+pl.address).trim())}`;
+// uploadede billeder ligger som data:-URL i jeres egen plan (arket), ikke i det offentlige repo
+const picField=(pl,f,ph)=>`<span class="picf">${/^data:/.test(pl[f])?'<span class="up">Uploadet billede</span><button class="linkbtn" data-picdel="'+f+'">Fjern</button>':`<input data-f="${f}" value="${esc(pl[f])}" placeholder="${ph}"><button class="linkbtn" data-pic="${f}">Vælg…</button>`}</span>`;
+async function shrinkImage(file){ const url=URL.createObjectURL(file); try{ const im=new Image(); im.src=url; await im.decode();
+    let w=Math.min(900,im.naturalWidth), out=''; const c=document.createElement('canvas');
+    for(let q=.75;;){ c.width=w; c.height=Math.round(w*im.naturalHeight/im.naturalWidth); const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height); out=c.toDataURL('image/jpeg',q);
+      if(out.length<130000||w<300) return out; if(q>.5) q-=.12; else w=Math.round(w*.8); } } finally{ URL.revokeObjectURL(url); } } // højst ca. 130 kB, så hvert gem stadig er hurtigt
 function renderPlaces(){
   const order={Vielse:0,Reception:1,Fest:2,Overnatning:3,Andet:4};
   const list=[...state.places].sort((a,b)=>order[a.role]-order[b.role]);
   $('places').innerHTML=list.map(pl=>`<div class="ecard" data-id="${pl.id}">
     ${photoOf(pl)?`<div class="ph${photo2Of(pl)?' two':''}"><img src="${esc(photoOf(pl))}" alt="${esc(pl.name)}">${photo2Of(pl)?`<img src="${esc(photo2Of(pl))}" alt="${esc(pl.name)} – indvendig">`:''}</div>`:''}
     <div class="h"><input class="t" data-f="name" value="${esc(pl.name)}" placeholder="Navn på sted" aria-label="Navn"><select class="role sel" data-f="role" aria-label="Rolle">${opts(ROLES,pl.role,x=>x)}</select><button class="iconbtn" data-del="1" aria-label="Slet sted">${svgX}</button></div>
-    <div class="f"><label>Adresse</label><input data-f="address" value="${esc(pl.address)}" placeholder="Vej, postnr. by"><label>Tid</label><input data-f="time" value="${esc(pl.time)}" placeholder="13:00 / fra 14:00"><label>Kontakt</label><input data-f="contact" value="${esc(pl.contact)}" placeholder="Navn"><label>Telefon</label><input data-f="phone" value="${esc(pl.phone)}" placeholder="12 34 56 78"><label>Link</label><input data-f="url" value="${esc(pl.url)}" placeholder="https://…"><label>Billede</label><input data-f="photo" value="${esc(pl.photo)}" placeholder="URL eller filnavn i repoet"><label>Billede 2</label><input data-f="photo2" value="${esc(pl.photo2)}" placeholder="valgfrit"></div>
+    <div class="f"><label>Adresse</label><input data-f="address" value="${esc(pl.address)}" placeholder="Vej, postnr. by"><label>Tid</label><input data-f="time" value="${esc(pl.time)}" placeholder="13:00 / fra 14:00"><label>Kontakt</label><input data-f="contact" value="${esc(pl.contact)}" placeholder="Navn"><label>Telefon</label><input data-f="phone" value="${esc(pl.phone)}" placeholder="12 34 56 78"><label>Link</label><input data-f="url" value="${esc(pl.url)}" placeholder="https://…"><label>Billede</label>${picField(pl,'photo','URL eller filnavn i repoet')}<label>Billede 2</label>${picField(pl,'photo2','valgfrit')}</div>
     <textarea data-f="note" placeholder="Aftaler, praktisk, spørgsmål…">${esc(pl.note)}</textarea>
-    <div class="links"><a href="${mapsUrl(pl)}" target="_blank" rel="noopener">Kort</a>${pl.url?`<a href="${esc(pl.url)}" target="_blank" rel="noopener">Hjemmeside</a>`:''}${pl.phone?`<a href="tel:${esc(pl.phone.replace(/\s/g,''))}">Ring</a>`:''}</div></div>`).join('')
+    <div class="links">${pl.address?`<a href="${mapsUrl(pl)}" target="_blank" rel="noopener">Kort</a>`:''}${pl.url?`<a href="${esc(pl.url)}" target="_blank" rel="noopener">Hjemmeside</a>`:''}${pl.phone?`<a href="tel:${esc(pl.phone.replace(/\s/g,''))}">Ring</a>`:''}</div></div>`).join('')
     ||'<p class="empty">Ingen steder endnu.</p>';
   const church=state.places.find(x=>x.role==='Vielse'), party=state.places.find(x=>x.role==='Fest');
-  const recep=state.places.find(x=>x.role==='Reception'&&x.name&&!/mangler/i.test(x.name));
+  const recep=state.places.find(x=>x.role==='Reception'&&x.name&&x.address&&!/mangler/i.test(x.name));
   const rl=$('routeLink'); if(church&&party){ rl.hidden=false; rl.href=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(church.name+', '+church.address)}&destination=${encodeURIComponent(party.name+', '+party.address)}${recep?`&waypoints=${encodeURIComponent(recep.name+', '+recep.address)}`:''}`; } else rl.hidden=true;
   const stay=state.guests_list.filter(g=>g.stay&&g.rsvp!=='no');
   $('stayList').innerHTML = stay.length ? `<b>${stay.length}</b> skal overnatte: ${stay.map(g=>esc(g.name)+(g.rsvp==='maybe'?' <span class="tag">afventer</span>':'')).join(', ')}` : '<span style="color:var(--muted)">Ingen har hak i overnatning endnu.</span>';
@@ -1848,6 +1869,11 @@ $('slotAdd').addEventListener('click',()=>{ const last=[...state.program].sort((
 bindEdits($('places'), ()=>state.places, (pl,f)=>f==='role'?'full':'none');
 $('places').addEventListener('change',e=>{ if(['photo','photo2','url','phone','address','name'].includes(e.target.dataset.f)) renderPlaces(); });
 $('places').addEventListener('click',e=>{ const row=e.target.closest('[data-id]'); if(row&&e.target.closest('[data-del]')){ const x=state.places.find(y=>y.id===row.dataset.id); delWithUndo(()=>state.places,x.id,x.name||'Sted'); } });
+$('places').addEventListener('click',e=>{ const row=e.target.closest('[data-id]'), pick=e.target.closest('[data-pic]'), rm=e.target.closest('[data-picdel]'); if(!row||!(pick||rm)) return; const id=row.dataset.id;
+  const set=(f,v,msg)=>{ const x=state.places.find(y=>y.id===id); if(!x) return; x[f]=v; x.u=Date.now(); commit('full',x.name||'sted'); toast(msg); };
+  if(rm){ set(rm.dataset.picdel,'','Billedet er fjernet'); return; }
+  const inp=document.createElement('input'); inp.type='file'; inp.accept='image/*'; inp.id='picFile'; inp.hidden=true; $('picFile')?.remove(); document.body.appendChild(inp);
+  inp.addEventListener('change',async()=>{ const f=inp.files[0]; inp.remove(); if(!f) return; try{ set(pick.dataset.pic,await shrinkImage(f),'Billedet er gemt'); }catch(err){ toast('Kunne ikke læse billedet'); } }); inp.click(); });
 $('placeAdd').addEventListener('click',()=>{ const x={id:uid(),name:'',role:'Andet',address:'',time:'',contact:'',phone:'',url:'',note:''}; state.places.push(x); commit('full','nyt sted'); $('places').querySelector(`[data-id="${x.id}"] .t`).focus(); });
 $('copyAddr').addEventListener('click',()=>{ const txt=state.places.filter(p=>p.role!=='Andet'||p.name).map(p=>`${p.role}: ${p.name}${p.address?', '+p.address:''}${p.time?' – '+p.time:''}`).join('\n'); navigator.clipboard?.writeText(txt).then(()=>toast('Adresser kopieret')).catch(()=>toast('Kunne ikke kopiere')); });
 
@@ -1975,12 +2001,12 @@ function mergeStates(local, remote, base){
 const Sync=(()=>{
   let mode='local', dbDoc=null, timer=null, pending=null, code=''; const CODE_KEY=KEY+'.code', ACTIVE_KEY=KEY+'.active', IDLE_MS=60*60000, DIRTY_KEY=KEY+'.dirty', BASE_KEY=KEY+'.base';
   // dirty = der er rettelser, serveren ikke har. Huskes på enheden, så de overlever, at siden lukkes
-  let dirty=false, base={t:0}, replace=false, gen=0, needRender=false;
+  let dirty=false, base={t:-1}, replace=false, gen=0, needRender=false;
   function setDirty(v){ dirty=v; try{ v?localStorage.setItem(DIRTY_KEY,'1'):localStorage.removeItem(DIRTY_KEY); }catch(e){} }
   function setBase(s){ base={t:+s.updatedAt||0, s:Object.fromEntries(SCALARS.map(k=>[k,scalar(s,k)]))}; try{ localStorage.setItem(BASE_KEY,JSON.stringify(base)); }catch(e){} }
   if(!FRESH){ try{ dirty=localStorage.getItem(DIRTY_KEY)==='1'; base=JSON.parse(localStorage.getItem(BASE_KEY))||base; }catch(e){} } else { try{ localStorage.removeItem(DIRTY_KEY); localStorage.removeItem(BASE_KEY); }catch(e){} }
   // glem alt lokalt (log ud). Tilstanden er derefter eksempeldata og må aldrig flettes ind i jeres plan
-  function wipe(){ gen++; clearTimeout(timer); pending=null; replace=false; again=false; fails=0; setDirty(false); base={t:0}; try{ [KEY,BASE_KEY].forEach(k=>localStorage.removeItem(k)); }catch(e){} state=normalize(makeSample()); render(); }
+  function wipe(){ gen++; clearTimeout(timer); pending=null; replace=false; again=false; fails=0; setDirty(false); base={t:-1}; try{ [KEY,BASE_KEY].forEach(k=>localStorage.removeItem(k)); }catch(e){} state=normalize(makeSample()); render(); }
   // tegn siden igen – men ikke mens nogen skriver, så feltet ikke mister fokus
   function show(){ if(editing()) needRender=true; else { needRender=false; render(); } }
   function absorb(remote){ state=normalize(mergeStates(state,remote,base)); state.guestsEffective=guestCount(); setBase(remote); localSave(); show(); }
@@ -2033,7 +2059,7 @@ const Sync=(()=>{
   $('codeForm').addEventListener('submit',async e=>{ e.preventDefault(); code=$('codeInput').value.trim(); $('codeErr').textContent='';
     try{ const j=await api({action:'get'}); try{ localStorage.setItem(CODE_KEY,code); }catch(x){} touch(); unlock(); $('codeInput').value=''; if(location.hash&&location.hash!=='#overblik') location.hash='#overblik'; if(!WHO) askWho();
       fails=0;
-      if(j.state&&Array.isArray(j.state.items)){ if(!dirty&&!base.t&&localLoad()&&(+j.state.updatedAt||0)<(state.updatedAt||0)) setDirty(true); // gemt af en ældre udgave af siden
+      if(j.state&&Array.isArray(j.state.items)){ if(!dirty&&base.t<0&&localLoad()&&(+j.state.updatedAt||0)<(state.updatedAt||0)) setDirty(true); // gemt af en ældre udgave af siden
         if(dirty) pushNow(); else { apply(j.state); status('ok','Synkroniseret'); } }
       else { setDirty(true); pushNow(); }
       toast('Forbundet – I deler nu planlægningen'); }
