@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2f5d5a">
-<meta name="build" content="2026-12-22 17:51">
+<meta name="build" content="2026-12-22 18:06">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Bryllup">
@@ -19,7 +19,7 @@
 <style>
 :root{
   color-scheme:light;
-  --ground:#eff3ef; --surface:#ffffff; --surface-2:#f5f8f5; --surface-3:#e6ece7;
+  --ground:#fafbf9; --surface:#ffffff; --surface-2:#f2f5f2; --surface-3:#e6ece7;
   --ink:#1b2624; --ink-2:#47544f; --muted:#5f6c66;
   --hair:rgba(28,37,40,.10);
   --accent:#26574f; --accent-ink:#ffffff; --accent-soft:#dcebe5; --blush:#b9546f; --blush-soft:#f8e6ea;
@@ -29,7 +29,7 @@
   --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4;--s6:#008300;--s7:#4a3aa7;--s8:#e34948;
   --other:#b7bcb6;
   --shadow:0 1px 2px rgba(28,37,40,.05),0 8px 24px -12px rgba(28,37,40,.18);
-  --r:16px;
+  --r:12px;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]):not([data-theme="rose"]){
@@ -55,7 +55,7 @@
 }
 :root[data-theme="rose"]{ /* lyst rosa tema – blush i stedet for gråt, dyb rosentræ som accent */
   color-scheme:light;
-  --ground:#fbeef1; --surface:#fffafb; --surface-2:#fdf1f4; --surface-3:#f8e4ea;
+  --ground:#fff8f9; --surface:#fffafb; --surface-2:#fdf1f4; --surface-3:#f8e4ea;
   --ink:#3b222b; --ink-2:#6e4a58; --muted:#7e616d;
   --hair:rgba(90,40,58,.13);
   --accent:#a8406a; --accent-ink:#ffffff; --accent-soft:#fbdfe8; --blush:#a8406a; --blush-soft:#fbdfe8;
@@ -77,39 +77,34 @@ a{color:var(--accent)}
 .tab{font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
 
-/* ---- header ---- */
-.top{position:relative;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
-.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-h1{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(34px,4.6vw,52px);line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance;font-variation-settings:"opsz" 144}
+/* ---- top: navne, 6 faner, værktøjer på én linje ---- */
+.top{position:sticky;top:0;z-index:8;background:var(--surface);border-bottom:1px solid var(--hair);padding-top:env(safe-area-inset-top)}
+.topin{max-width:1480px;margin:0 auto;padding:0 max(24px,env(safe-area-inset-right)) 0 max(24px,env(safe-area-inset-left));display:flex;align-items:center;gap:28px;height:60px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:28px;line-height:1;letter-spacing:-.01em;margin:0;white-space:nowrap}
 h1 .amp{font-style:italic;font-weight:300;color:var(--blush)}
 h1 a.home{color:inherit;text-decoration:none}
-h1 a.home:hover .amp{color:var(--ink)}
-.meta{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding-right:88px}
-.field{display:flex;flex-direction:column;gap:3px}
-.field label,.lbl{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.field input{background:transparent;border:0;border-bottom:1px solid var(--hair);padding:2px 0 4px;min-width:0;font-size:16px}
-.field input:focus{border-bottom-color:var(--accent);outline:none}
-.field input[type=date]{width:150px}
-.themebtn{position:absolute;top:0;right:0;border:1px solid var(--hair);background:var(--surface);border-radius:999px;width:34px;height:34px;display:grid;place-items:center;color:var(--ink-2)}
-.themebtn svg{width:16px;height:16px}
-.sync{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;letter-spacing:.04em;text-transform:none;font-weight:500;color:var(--muted)}
+.eyebrow{font-size:13px;color:var(--muted);margin:0 0 6px;display:flex}
+.nav{display:flex;align-self:stretch;gap:2px}
+.nav a{display:flex;align-items:center;padding:0 13px;text-decoration:none;color:var(--ink-2);border-bottom:2px solid transparent;border-top:2px solid transparent}
+.nav a svg{display:none;width:23px;height:23px}
+.nav a:hover{color:var(--ink)} .nav a.on{color:var(--ink);font-weight:600;border-bottom-color:var(--blush)}
+.tools{margin-left:auto;display:flex;align-items:center;gap:8px}
+.themebtn{border:0;background:transparent;border-radius:999px;width:36px;height:36px;display:grid;place-items:center;color:var(--ink-2);flex:none} .themebtn:hover{background:var(--surface-3)} .themebtn svg{width:18px;height:18px}
+.sync{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);white-space:nowrap}
 .sync i{width:7px;height:7px;border-radius:50%;background:var(--muted)}
 .sync.ok i{background:var(--good)} .sync.saving i{background:#fab219} .sync.error i{background:var(--crit)}
-
-/* ---- nav ---- */
-.nav{display:flex;gap:2px;margin-top:16px;padding:6px;position:sticky;top:max(8px,env(safe-area-inset-top));z-index:8;background:var(--surface);border:1px solid var(--hair);border-radius:999px;box-shadow:var(--shadow);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.nav::-webkit-scrollbar{display:none}
-.nav a{flex:none;white-space:nowrap;text-decoration:none;color:var(--ink-2);padding:7px 13px;border-radius:999px;font-size:14px;display:inline-flex;gap:7px;align-items:center}
-.nav a:hover{background:var(--surface-2);color:var(--ink)}
-.nav a.on{background:var(--accent);color:var(--accent-ink)}
-.nav a .c{font-size:11.5px;opacity:.75}
+.subnav{display:flex;gap:22px;margin-bottom:22px;border-bottom:1px solid var(--hair);overflow-x:auto;scrollbar-width:none}
+.subnav a{flex:none;white-space:nowrap;padding:4px 0 10px;text-decoration:none;color:var(--muted);font-family:Fraunces,Georgia,serif;font-size:20px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.subnav a:hover{color:var(--ink)} .subnav a.on{color:var(--ink);border-bottom-color:var(--ink)} .subnav a span{font:400 13px Karla,sans-serif;color:var(--muted);vertical-align:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body.locked .top{display:none}
 
 /* ---- KPI band ---- */
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);margin-top:20px;background:var(--surface);border:1px solid var(--hair);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
 .kpi{padding:18px 20px 16px;border-right:1px solid var(--hair);min-width:0}
 .kpi:last-child{border-right:0}
-.kpi .l{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.kpi .v{font-family:Fraunces,Georgia,serif;font-size:clamp(21px,2.4vw + 8px,30px);line-height:1.1;margin-top:8px;font-weight:400;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .l{font-size:13px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.kpi .v{font-family:Fraunces,Georgia,serif;font-size:28px;line-height:1.1;margin-top:8px;font-weight:400;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi .v small{font-family:Karla,sans-serif;font-size:13px;color:var(--muted);margin-left:4px;letter-spacing:0}
 .kpi .sub{font-size:13px;color:var(--ink-2);margin-top:4px}
 .kpi.budget .v{display:flex;align-items:baseline;gap:4px}
@@ -117,53 +112,53 @@ h1 a.home:hover .amp{color:var(--ink)}
 .kpi input.inl:focus{outline:none;border-bottom:1px solid var(--accent)}
 .kpi .sub input.inl{width:52px;max-width:52px;font-size:13px;text-align:right}
 .kpi.buffer .v{color:var(--good-text)} .kpi.buffer.thin .v{color:var(--warn-text)} .kpi.buffer.over .v{color:var(--crit)}
-.pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;letter-spacing:.02em;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);text-transform:none;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;letter-spacing:.02em;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);text-transform:none;white-space:nowrap}
 .pill.over{background:var(--crit-soft);color:var(--crit)} .pill.thin{background:var(--warn-soft);color:var(--warn-text)}
-.linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;font-size:12.5px;cursor:pointer}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;font-size:13px;cursor:pointer}
 
 .bsplit{margin-top:14px;display:grid;grid-template-columns:1.25fr 1fr 1fr;background:var(--surface);border:1px solid var(--hair);border-radius:var(--r);overflow:hidden}
 .bsplit>div{padding:14px 20px 15px;min-width:0}
 .bsplit>div+div{border-left:1px solid var(--hair);background:var(--surface-2)}
-.bsplit .l{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.bsplit .v{font-family:Fraunces,Georgia,serif;font-size:clamp(20px,2vw + 8px,26px);line-height:1.15;margin-top:6px}
-.bsplit .sub{font-size:12.5px;color:var(--ink-2);margin-top:3px}
-.scopebtn{display:inline-block;border:1px solid var(--hair);background:transparent;border-radius:999px;padding:1px 8px;margin:3px 0 0 6px;font-size:11px;color:var(--muted);white-space:nowrap}
+.bsplit .l{font-size:13px;color:var(--muted);font-weight:600}
+.bsplit .v{font-family:Fraunces,Georgia,serif;font-size:20px;line-height:1.15;margin-top:6px}
+.bsplit .sub{font-size:13px;color:var(--ink-2);margin-top:3px}
+.scopebtn{display:inline-block;border:1px solid var(--hair);background:transparent;border-radius:999px;padding:1px 8px;margin:3px 0 0 6px;font-size:13px;color:var(--muted);white-space:nowrap}
 .scopebtn:hover{border-color:var(--accent);color:var(--accent)}
 .scopebtn.sted{background:var(--accent-soft);color:var(--accent);border-color:transparent}
 .scopebtn.udenom{background:var(--warn-soft);color:var(--warn-text);border-color:transparent}
 .bufbar{margin-top:14px;background:var(--surface);border:1px solid var(--hair);border-radius:var(--r);padding:14px 20px 16px}
 .bufbar .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 h2{margin:0;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:20px;letter-spacing:-.005em}
-h3{margin:0;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:17px}
-.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2)}
+h3{margin:0;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:20px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
 .legend i,.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
-.track{display:flex;height:18px;border-radius:5px;overflow:hidden;margin-top:12px;background:var(--surface-2);gap:2px}
+.track{display:flex;height:18px;border-radius:8px;overflow:hidden;margin-top:12px;background:var(--surface-2);gap:2px}
 .track>span{display:block;height:100%;transition:width .35s ease}
 .track .paid{background:var(--accent)} .track .plan{background:var(--accent);opacity:.38}
 .track .buf{background:repeating-linear-gradient(135deg,var(--accent-soft) 0 5px,transparent 5px 9px);border:1px dashed var(--accent);border-radius:0 5px 5px 0}
 .track.over{box-shadow:inset 0 0 0 2px var(--crit)}
-.ticks{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:6px}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
 
 /* ---- cards & grids ---- */
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
 .grid2.wide{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 .card{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r);padding:18px 20px 20px;min-width:0}
 .card.full{margin-top:18px}
-.hint{font-size:12.5px;color:var(--muted);margin:2px 0 0}
+.hint{font-size:13px;color:var(--muted);margin:2px 0 0}
 .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-.empty{padding:22px 8px;text-align:center;color:var(--muted);font-size:13.5px}
+.empty{padding:22px 8px;text-align:center;color:var(--muted);font-size:15px}
 
 /* donut */
 .donut-wrap{display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:center;margin-top:12px}
 .donut{width:100%;aspect-ratio:1;display:block;overflow:visible}
 .donut path{transition:opacity .15s}
 .donut.hov path:not(.on){opacity:.35}
-.dlegend{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;font-size:12.5px}
-.dlegend li{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:center;padding:2px 6px;border-radius:5px;cursor:default}
+.dlegend{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;font-size:13px}
+.dlegend li{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:center;padding:2px 6px;border-radius:8px;cursor:default}
 .dlegend li:hover,.dlegend li.on{background:var(--surface-2)}
 .dlegend i{width:10px;height:10px;border-radius:2px}
 .dlegend .n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dlegend .p{color:var(--ink-2);font-size:12px}
+.dlegend .p{color:var(--ink-2);font-size:13px}
 .centre{font-family:Fraunces,Georgia,serif}
 
 /* bar rows */
@@ -175,17 +170,17 @@ h3{margin:0;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:17px}
 .bar .plan{background:var(--accent);opacity:.32} .bar .paid{background:var(--accent)}
 .bar .v{text-align:right;color:var(--ink-2);white-space:nowrap}
 .bar.over .paid{background:var(--crit)}
-.bar-legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.bar-legend{display:flex;gap:16px;font-size:13px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
 
 /* chips, filters */
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.stpill{display:inline-flex;gap:6px;align-items:center;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--hair);color:var(--ink-2)}
+.stpill{display:inline-flex;gap:6px;align-items:center;font-size:13px;padding:3px 9px;border-radius:999px;border:1px solid var(--hair);color:var(--ink-2)}
 .stpill b{font-weight:700;color:var(--ink)}
 .st-yes{background:var(--good-soft);color:var(--good-text);border-color:transparent}
 .st-maybe{background:var(--warn-soft);color:var(--warn-text);border-color:transparent}
 .st-no{background:var(--crit-soft);color:var(--crit);border-color:transparent}
 .filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.fchip{border:1px solid var(--hair);background:transparent;border-radius:999px;padding:4px 11px;font-size:12.5px;color:var(--ink-2)}
+.fchip{border:1px solid var(--hair);background:transparent;border-radius:999px;padding:4px 11px;font-size:13px;color:var(--ink-2)}
 .fchip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .fchip:hover:not(.on){border-color:var(--accent);color:var(--accent)}
 .search{border:1px solid var(--hair);background:var(--surface-2);border-radius:999px;padding:5px 12px;font-size:13px;width:160px}
@@ -193,13 +188,13 @@ h3{margin:0;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:17px}
 
 /* tables */
 .tblwrap{overflow-x:auto;margin-top:12px}
-.tbl{width:100%;border-collapse:collapse;font-size:14px}
-.tbl th{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:left;padding:6px 6px;border-bottom:1px solid var(--hair);white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{font-size:13px;color:var(--muted);font-weight:600;text-align:left;padding:6px 6px;border-bottom:1px solid var(--hair);white-space:nowrap}
 .tbl th.sort{cursor:pointer;user-select:none} .tbl th.sort:hover{color:var(--accent)} .tbl th.sort.on{color:var(--ink)}
 .tbl th.r,.tbl td.r{text-align:right}
 .tbl td{padding:5px 6px;border-bottom:1px solid var(--hair);vertical-align:middle}
 .tbl tbody tr:hover{background:var(--surface-2)}
-.tbl input,.tbl select{width:100%;background:transparent;border:1px solid transparent;border-radius:5px;padding:5px 7px;min-width:0}
+.tbl input,.tbl select{width:100%;background:transparent;border:1px solid transparent;border-radius:8px;padding:5px 7px;min-width:0}
 .tbl input:hover,.tbl select:hover{border-color:var(--hair)}
 .tbl input:focus,.tbl select:focus{outline:none;border-color:var(--accent);background:var(--surface)}
 .tbl input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);padding:0;margin:0 auto;display:block}
@@ -207,60 +202,49 @@ h3{margin:0;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:17px}
 select.sel{appearance:none;-webkit-appearance:none;padding-right:20px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 11px) 55%,calc(100% - 7px) 55%;background-size:4px 4px;background-repeat:no-repeat;cursor:pointer}
 #gtbl select[data-f=side],#gtbl select[data-f=sex]{min-width:84px} #gtbl select.rsvp{min-width:92px}
 #songtbl select.sel{min-width:116px}
-select.rsvp{font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 20px 3px 9px}
+select.rsvp{font-size:13px;font-weight:600;border-radius:999px;padding:3px 20px 3px 9px}
 .tbl input.money{text-align:right;width:104px}
-.tbl input.money.dim::placeholder{color:var(--muted);font-size:11.5px}
-.tbl input.sup{color:var(--muted);font-size:12px;padding-top:1px;padding-bottom:2px}
+.tbl input.money.dim::placeholder{color:var(--muted);font-size:13px}
+.tbl input.sup{color:var(--muted);font-size:13px;padding-top:1px;padding-bottom:2px}
 .tbl input.note{color:var(--ink-2);font-size:13px}
-.tbl .del,.iconbtn{border:0;background:transparent;color:var(--muted);width:28px;height:28px;border-radius:6px;display:grid;place-items:center;flex:none}
+.tbl .del,.iconbtn{border:0;background:transparent;color:var(--muted);width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none}
 .tbl .del:hover,.iconbtn:hover{background:var(--crit-soft);color:var(--crit)}
 .tbl .del svg,.iconbtn svg{width:14px;height:14px}
 .tbl tfoot td{font-weight:700;padding:10px 6px;border-bottom:0}
-.tbl .pct{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
+.tbl .pct{font-size:13px;color:var(--muted);text-align:right;white-space:nowrap}
 .pg{display:flex;align-items:center;justify-content:flex-end;gap:4px}
-.pgbtn{border:1px solid transparent;background:transparent;border-radius:5px;width:26px;height:26px;display:grid;place-items:center;color:var(--muted);flex:none}
+.pgbtn{border:1px solid transparent;background:transparent;border-radius:8px;width:26px;height:26px;display:grid;place-items:center;color:var(--muted);flex:none}
 .pgbtn:hover{border-color:var(--hair);color:var(--accent)}
 .pgbtn.on{background:var(--accent-soft);color:var(--accent)}
 .pgbtn.ok.on{background:var(--good-soft);color:var(--good-text)}
 .pgbtn svg{width:14px;height:14px}
-.pg .calc{font-size:11.5px;color:var(--muted);white-space:nowrap;text-align:right}
-.minp{display:flex;align-items:center;justify-content:flex-end;gap:4px;font-size:11.5px;color:var(--muted)} .minp input.money{width:44px;padding:1px 4px;font-size:11.5px}
+.pg .calc{font-size:13px;color:var(--muted);white-space:nowrap;text-align:right}
+.minp{display:flex;align-items:center;justify-content:flex-end;gap:4px;font-size:13px;color:var(--muted)} .minp input.money{width:44px;padding:1px 4px;font-size:13px}
 .pgcell{display:flex;flex-direction:column;align-items:flex-end}
 .addrow td{padding-top:10px}
-.addbtn{display:inline-flex;align-items:center;gap:8px;border:1px dashed var(--muted);background:transparent;border-radius:7px;padding:7px 12px;color:var(--ink-2);font-size:13.5px}
+.addbtn{display:inline-flex;align-items:center;gap:8px;border:1px dashed var(--muted);background:transparent;border-radius:8px;padding:7px 12px;color:var(--ink-2);font-size:15px}
 .addbtn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
 .suggest{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.suggest span{font-size:12px;color:var(--muted);align-self:center;margin-right:2px}
-.chip{border:1px solid var(--hair);background:var(--surface-2);border-radius:999px;padding:3px 10px;font-size:12.5px;color:var(--ink-2)}
+.suggest span{font-size:13px;color:var(--muted);align-self:center;margin-right:2px}
+.chip{border:1px solid var(--hair);background:var(--surface-2);border-radius:999px;padding:3px 10px;font-size:13px;color:var(--ink-2)}
 .chip:hover{border-color:var(--accent);color:var(--accent)}
-.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:4px;background:var(--surface-2);color:var(--ink-2);margin-left:6px;vertical-align:1px}
+.tag{display:inline-block;font-size:13px;padding:1px 6px;border-radius:4px;background:var(--surface-2);color:var(--ink-2);margin-left:6px;vertical-align:1px}
 
 /* ---- overview ---- */
-.hero{margin-top:20px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);gap:18px;align-items:stretch}
-.count{background:var(--accent);color:var(--accent-ink);border-radius:var(--r);padding:24px 26px;display:flex;flex-direction:column;justify-content:center;min-height:170px}
-.count .n{font-family:Fraunces,Georgia,serif;font-size:clamp(48px,6vw,76px);line-height:1;font-weight:300}
-.count .n small{font-family:Karla,sans-serif;font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-left:8px;opacity:.85}
-.count .d{margin-top:8px;font-size:15px;opacity:.9}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--hair);border-radius:var(--r);padding:14px 16px;min-width:0}
-.tile:hover{border-color:var(--accent)}
-.tile .l{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.tile .v{font-family:Fraunces,Georgia,serif;font-size:24px;margin-top:4px;line-height:1.1}
-.tile .s{font-size:12.5px;color:var(--ink-2);margin-top:3px}
 .mini{height:5px;border-radius:3px;background:var(--surface-3);margin-top:10px;overflow:hidden}
 .mini>span{display:block;height:100%;background:var(--accent);border-radius:3px}
 .list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column}
-.list li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--hair);font-size:13.5px}
+.list li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--hair);font-size:15px}
 .list li:last-child{border-bottom:0}
-.list .d{font-size:12px;color:var(--muted);width:82px;white-space:nowrap}
-.list .d b{display:block;font-size:14px;color:var(--ink);font-weight:500}
+.list .d{font-size:13px;color:var(--muted);width:82px;white-space:nowrap}
+.list .d b{display:block;font-size:15px;color:var(--ink);font-weight:500}
 .list .n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.list .n small{display:block;color:var(--muted);font-size:12px;white-space:normal}
+.list .n small{display:block;color:var(--muted);font-size:13px;white-space:normal}
 .list li.late .d b{color:var(--crit)} .list li.soon .d b{color:var(--warn-text)}
 /* gemte bordplaner: navnet kan være langt, så rækken ombrydes i stedet for at lade teksterne løbe ind i hinanden */
 .list.verlist li{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:10px 0}
 .list.verlist .d{flex:1 1 190px;width:auto;min-width:0;white-space:normal;overflow-wrap:anywhere}
-.list.verlist .n{flex:0 1 auto;min-width:0;white-space:normal;overflow:visible;color:var(--muted);font-size:12.5px}
+.list.verlist .n{flex:0 1 auto;min-width:0;white-space:normal;overflow:visible;color:var(--muted);font-size:13px}
 .list.verlist .btns{margin-left:auto;display:flex;gap:6px;flex:0 0 auto}
 
 /* ---- tasks / timeline ---- */
@@ -268,27 +252,27 @@ select.rsvp{font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 20p
 .progress .mini{flex:1;margin:0;height:8px}
 .month{margin-top:18px}
 .month h3{display:flex;align-items:baseline;gap:10px;padding-bottom:6px;border-bottom:1px solid var(--hair)}
-.month h3 small{font-family:Karla,sans-serif;font-size:12px;color:var(--muted)}
+.month h3 small{font-family:Karla,sans-serif;font-size:13px;color:var(--muted)}
 .task{display:grid;grid-template-columns:22px 1fr auto auto 28px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--hair)}
 .task:last-child{border-bottom:0}
 .task input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);margin:0}
-.task input.t{border:1px solid transparent;background:transparent;border-radius:5px;padding:4px 7px;width:100%;min-width:0}
+.task input.t{border:1px solid transparent;background:transparent;border-radius:8px;padding:4px 7px;width:100%;min-width:0}
 .task input.t:hover{border-color:var(--hair)} .task input.t:focus{outline:none;border-color:var(--accent);background:var(--surface)}
 .task.done input.t{color:var(--muted);text-decoration:line-through}
-.task input[type=date]{border:1px solid transparent;background:transparent;border-radius:5px;padding:3px 6px;font-size:12.5px;color:var(--ink-2);width:126px}
+.task input[type=date]{border:1px solid transparent;background:transparent;border-radius:8px;padding:3px 6px;font-size:13px;color:var(--ink-2);width:126px}
 .task input[type=date]:hover{border-color:var(--hair)}
 .task.late:not(.done) input[type=date]{color:var(--crit)}
-.task select{border:1px solid transparent;background:transparent;border-radius:5px;padding:3px 20px 3px 7px;font-size:12.5px;color:var(--ink-2)}
+.task select{border:1px solid transparent;background:transparent;border-radius:8px;padding:3px 20px 3px 7px;font-size:13px;color:var(--ink-2)}
 .program{margin-top:12px;display:flex;flex-direction:column}
-.nightdiv{display:flex;align-items:center;gap:10px;margin:10px 0 4px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.nightdiv{display:flex;align-items:center;gap:10px;margin:10px 0 4px;font-size:13px;color:var(--muted);font-weight:600}
 .nightdiv::before,.nightdiv::after{content:"";flex:1;border-top:1px dashed var(--hair)}
 .slot{display:grid;grid-template-columns:70px 14px 1fr 28px;gap:12px;align-items:start;padding:8px 0;position:relative}
 .slot::before{content:"";position:absolute;left:88px;top:0;bottom:0;width:1px;background:var(--hair)}
 .slot:first-child::before{top:18px} .slot:last-child::before{bottom:auto;height:18px}
 .slot .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);margin:9px 0 0 2px;position:relative;z-index:1;border:2px solid var(--surface)}
-.slot input.time{width:100%;border:1px solid transparent;background:transparent;border-radius:5px;padding:4px 6px;font-weight:600;font-variant-numeric:tabular-nums}
-.slot input.title{width:100%;border:1px solid transparent;background:transparent;border-radius:5px;padding:4px 7px}
-.slot input.desc{width:100%;border:1px solid transparent;background:transparent;border-radius:5px;padding:2px 7px;font-size:12.5px;color:var(--muted)}
+.slot input.time{width:100%;border:1px solid transparent;background:transparent;border-radius:8px;padding:4px 6px;font-weight:600;font-variant-numeric:tabular-nums}
+.slot input.title{width:100%;border:1px solid transparent;background:transparent;border-radius:8px;padding:4px 7px}
+.slot input.desc{width:100%;border:1px solid transparent;background:transparent;border-radius:8px;padding:2px 7px;font-size:13px;color:var(--muted)}
 .slot input.bad{color:var(--crit);border-color:var(--crit)}
 .slot input:hover{border-color:var(--hair)} .slot input:focus{outline:none;border-color:var(--accent);background:var(--surface)}
 
@@ -297,7 +281,7 @@ select.rsvp{font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 20p
 .seatbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
 .seatbar .sep{width:1px;height:22px;background:var(--hair);margin:0 4px}
 .tsel{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--accent-soft);border-radius:8px;padding:8px 12px;margin-top:10px;font-size:13px}
-.tsel input,.tsel select{border:1px solid var(--hair);background:var(--surface);border-radius:6px;padding:4px 8px;font-size:13px}
+.tsel input,.tsel select{border:1px solid var(--hair);background:var(--surface);border-radius:8px;padding:4px 8px;font-size:13px}
 .tsel input.n{width:130px} .tsel input.num{width:52px;text-align:center}
 .tsel label{display:inline-flex;gap:5px;align-items:center;color:var(--ink-2)}
 .canvaswrap{margin-top:0;padding-top:46px;background:var(--surface);border:1px solid var(--hair);border-radius:var(--r);overflow:auto;position:relative;background-image:radial-gradient(var(--hair) 1px,transparent 1px);background-size:20px 20px} /* plads foroven til fortryd- og zoomknapperne, så de ikke dækker tegningen */
@@ -324,9 +308,9 @@ select.rsvp{font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 20p
 .tb .body.lounge{fill:rgba(232,123,164,.14);stroke:var(--ink-2);stroke-dasharray:4 3}
 .tb.lounge .tname{font-size:11px}
 .zoom{display:inline-flex;gap:2px;align-items:center;margin-left:auto}
-.zoom button{border:1px solid var(--hair);background:var(--surface);width:28px;height:28px;border-radius:6px;color:var(--ink-2)}
+.zoom button{border:1px solid var(--hair);background:var(--surface);width:28px;height:28px;border-radius:8px;color:var(--ink-2)}
 .zoom button:hover{border-color:var(--accent);color:var(--accent)}
-.zoom span{font-size:12px;color:var(--muted);width:44px;text-align:center}
+.zoom span{font-size:13px;color:var(--muted);width:44px;text-align:center}
 .tb .body{fill:var(--surface-2);stroke:var(--ink-2);stroke-width:1.5;cursor:grab}
 .tb.sel .body{stroke:var(--accent);stroke-width:2.5}
 .tb .tname{font-family:Fraunces,Georgia,serif;font-size:13px;fill:var(--ink);pointer-events:none}
@@ -356,14 +340,14 @@ select.rsvp{font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 20p
 .ghost.kidsbtn.on,.ghost.kidsbtn.on:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)} /* skal slå .ghost:hover, ellers bliver teksten usynlig under markøren */
 .tbl tbody tr.excl{opacity:.6}
 .seat.excl circle:not(.hit){opacity:.4} .seat.excl text{opacity:.45}
-.tlist li.excl{opacity:.6} .tlist li small{color:var(--muted);font-size:11px}
+.tlist li.excl{opacity:.6} .tlist li small{color:var(--muted);font-size:13px}
 /* fortryd/gentag + fokuseret bordplan */
 .histfloat{position:absolute;top:8px;left:8px;z-index:2;display:inline-flex;gap:3px;background:var(--surface);border:1px solid var(--hair);border-radius:8px;padding:3px}
-.histfloat button{border:1px solid var(--hair);background:var(--surface);min-width:44px;height:34px;border-radius:6px;color:var(--ink-2);font-size:17px;line-height:1}
+.histfloat button{border:1px solid var(--hair);background:var(--surface);min-width:44px;height:34px;border-radius:8px;color:var(--ink-2);font-size:20px;line-height:1}
 .histfloat button:disabled{opacity:.35}
 .histfloat button:not(:disabled):hover{border-color:var(--accent);color:var(--accent)}
 .seatbar [data-hist]:disabled{opacity:.45}
-.seatbar .histhint{font-size:12px;color:var(--muted)}
+.seatbar .histhint{font-size:13px;color:var(--muted)}
 #focusBtn.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .focusonly{display:none}
 #page-bordplan.focus .focusonly{display:block}
@@ -372,7 +356,7 @@ select.rsvp{font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 20p
 #page-bordplan.focus .tb .body{cursor:default}
 .cards{display:none}
 @media print{
-  .top,.nav,.foot,.seatbar,.tsel,.pool,.zoom,.histfloat,.card-head .filters,.addbtn,.iconbtn,.del,.themebtn,.toast,.tip{display:none!important}
+  .top,.nav,.subnav,.foot,.seatbar,.tsel,.pool,.zoom,.histfloat,.card-head .filters,.addbtn,.iconbtn,.del,.themebtn,.toast,.tip{display:none!important}
   body{background:#fff;color:#000} .wrap{max-width:none;padding:0}
   .card,.canvaswrap{border:0;box-shadow:none;background:#fff;overflow:visible;padding-top:0}
   .canvaswrap{min-height:0!important} .planhint,.focusonly{display:none!important}
@@ -380,7 +364,7 @@ select.rsvp{font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 20p
   body.print-cards .cards{display:grid!important;grid-template-columns:repeat(3,1fr);gap:10mm;padding:10mm}
   body.print-cards.cards-2 .cards{grid-template-columns:repeat(2,1fr)} body.print-cards.cards-2 .card1{height:70mm} body.print-cards.cards-2 .card1 b{font-size:30px}
   body.print-cards.cards-fold .cards{grid-template-columns:repeat(2,1fr)} body.print-cards.cards-fold .card1{height:100mm;justify-content:flex-end;padding-bottom:12mm;position:relative} body.print-cards.cards-fold .card1::before{content:'';position:absolute;left:0;right:0;top:50%;border-top:1px dashed #bbb} body.print-cards.cards-fold .card1 b{font-size:30px}
-  .cards .card1{border:1px solid #999;border-radius:6px;height:50mm;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Fraunces,Georgia,serif;text-align:center;break-inside:avoid}
+  .cards .card1{border:1px solid #999;border-radius:8px;height:50mm;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Fraunces,Georgia,serif;text-align:center;break-inside:avoid}
   .cards .card1 b{font-size:22px;font-weight:400} .cards .card1 span{font-family:Karla,sans-serif;font-size:12px;color:#555;margin-top:6px}
   .seatgrid{grid-template-columns:1fr}
 }
@@ -390,92 +374,58 @@ select.rsvp{font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 20p
 .planbox{position:relative}
 .canvaswrap{min-height:calc(100vh - 250px)}
 .zoom.float{position:absolute;top:8px;right:8px;z-index:2;background:var(--surface);border:1px solid var(--hair);border-radius:8px;padding:3px;margin:0}
-.pool .card-head h3{font-size:16px}
+.pool .card-head h3{font-size:15px}
 .pool .names{max-height:min(66vh,760px)}
-.pool .gchip{font-size:12.5px;padding:5px 8px}
+.pool .gchip{font-size:13px;padding:5px 8px}
 .pool{padding:12px 12px 14px}
 .tlists{margin-top:18px}
 .seatgrid>*{min-width:0}
 .pool{position:sticky;top:72px}
 .pool .names{max-height:52vh}
 .pool .names{display:flex;flex-direction:column;gap:4px;margin-top:10px;max-height:60vh;overflow:auto}
-.gchip{display:flex;align-items:center;gap:8px;border:1px solid var(--hair);background:var(--surface-2);border-radius:8px;padding:6px 10px;font-size:13.5px;cursor:grab;text-align:left;width:100%}
+.gchip{display:flex;align-items:center;gap:8px;border:1px solid var(--hair);background:var(--surface-2);border-radius:8px;padding:6px 10px;font-size:15px;cursor:grab;text-align:left;width:100%}
 .gchip:hover{border-color:var(--accent)}
 .gchip.sel{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .gchip .side{width:8px;height:8px;border-radius:50%;flex:none}
-.gchip .q{margin-left:auto;font-size:11px;color:var(--warn-text);font-weight:700}
+.gchip .q{margin-left:auto;font-size:13px;color:var(--warn-text);font-weight:700}
 .gchip.sel .q{color:inherit}
 .side-A{background:var(--s2)} .side-B{background:var(--s3)} .side-AB{background:var(--accent)}
 .gchip.sex-f{background:rgba(232,123,164,.16)} .gchip.sex-m{background:rgba(42,120,214,.14)}
-.planlegend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin-top:8px;align-items:center}
+.planlegend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink-2);margin-top:8px;align-items:center}
 .planlegend i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:5px;vertical-align:-3px;border:2px solid var(--muted);background:var(--surface-3)}
-/* ---- generic entity cards (steder, leverandører) ---- */
-.ecards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:14px}
-.ecard{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:4px}
-.ecard .h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.ecard .h input.t{flex:1 1 150px;min-width:0;border:1px solid transparent;background:transparent;border-radius:5px;padding:4px 6px;font-family:Fraunces,Georgia,serif;font-size:18px}
-.ecard .role{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:0}
-.ecard .f{display:grid;grid-template-columns:96px 1fr;gap:4px 8px;align-items:center;font-size:13.5px}
-.ecard .f label{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.ecard .f input,.ecard .f select,.ecard textarea{width:100%;border:1px solid transparent;background:transparent;border-radius:5px;padding:4px 6px;min-width:0}
-.ecard textarea{resize:none;min-height:44px;font-size:13.5px;line-height:1.45;color:var(--ink-2);field-sizing:content}
-.ecard input:hover,.ecard select:hover,.ecard textarea:hover{border-color:var(--hair)}
-.ecard input:focus,.ecard select:focus,.ecard textarea:focus{outline:none;border-color:var(--accent)}
+/* ---- steder og leverandører: én række pr. stk., foldes ud for at redigere ---- */
 .picf{display:flex;align-items:center;gap:8px;min-width:0} .picf input{flex:1} .picf .up{flex:1;padding:4px 6px;color:var(--muted)} .picf .linkbtn{border:0;background:none;padding:4px;cursor:pointer;white-space:nowrap}
-.ecard .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.ecard .links a{font-size:12.5px;text-decoration:none;border:1px solid var(--hair);border-radius:999px;padding:3px 10px;color:var(--ink-2)}
-.ecard .links a:hover{border-color:var(--accent);color:var(--accent)}
-.ecard.booked{border-color:var(--good)} .ecard.contacted{border-color:#fab219}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
 @media (max-width:900px){ .split,.grid3{grid-template-columns:1fr} }
 .changes li .d{width:auto;min-width:64px}
 .who-btns{display:flex;gap:10px;justify-content:center}
-.who-btns button{flex:1;padding:14px;border-radius:10px;border:1px solid var(--hair);background:var(--surface-2);font-family:Fraunces,Georgia,serif;font-size:20px}
+.who-btns button{flex:1;padding:14px;border-radius:8px;border:1px solid var(--hair);background:var(--surface-2);font-family:Fraunces,Georgia,serif;font-size:20px}
 .who-btns button:hover{border-color:var(--accent);background:var(--accent-soft)}
-.whochip{cursor:pointer;border:0;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:600;letter-spacing:.02em;text-transform:none}
-
-/* ---- venues on overview ---- */
-.venueline{font-size:13.5px;color:var(--ink-2);margin:8px 0 0}
-.venueline .arrow{color:var(--accent);margin:0 6px}
-.venues{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:stretch;margin-top:18px}
-.venue{display:block;background:var(--surface);border:1px solid var(--hair);border-radius:var(--r);padding:16px 18px;min-width:0}
-.venue .ph,.ecard .ph{margin:-16px -18px 12px;height:170px;overflow:hidden;border-radius:var(--r) var(--r) 0 0}
-.ecard .ph{margin:-14px -16px 10px;height:150px}
-.venue .ph img,.ecard .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ecard .ph.two{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-.venue .l{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600}
-.venue .n{font-family:Fraunces,Georgia,serif;font-size:22px;margin-top:4px;line-height:1.1}
-.venue .a{font-size:13px;color:var(--ink-2);margin-top:4px}
-.venue .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.venue .links a{font-size:12.5px;text-decoration:none;border:1px solid var(--hair);border-radius:999px;padding:3px 10px;color:var(--ink-2)}
-.venue .links a:hover{border-color:var(--accent);color:var(--accent)}
-.venues .between{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);font-size:12px;gap:4px;min-width:70px}
-.venues .between svg{width:28px;height:28px;color:var(--accent)}
-@media (max-width:760px){ .venues{grid-template-columns:1fr} .venues .between{flex-direction:row} .venues .between svg{transform:rotate(90deg)} }
+.whochip{cursor:pointer;border:0;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 9px;font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:none}
 
 /* ---- notes ---- */
 .notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:14px}
 .note{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:6px}
 .note.pin{border-color:var(--accent)}
 .note .h{display:flex;align-items:center;gap:4px}
-.note input.t{flex:1;min-width:0;border:1px solid transparent;background:transparent;border-radius:5px;padding:4px 6px;font-family:Fraunces,Georgia,serif;font-size:18px}
+.note input.t{flex:1;min-width:0;border:1px solid transparent;background:transparent;border-radius:8px;padding:4px 6px;font-family:Fraunces,Georgia,serif;font-size:20px}
 .note input.t:hover{border-color:var(--hair)} .note input.t:focus,.note textarea:focus{outline:none;border-color:var(--accent)}
-.note textarea{border:1px solid transparent;background:transparent;border-radius:5px;padding:4px 6px;resize:none;min-height:60px;font-size:14px;line-height:1.5;color:var(--ink-2);field-sizing:content}
+.note textarea{border:1px solid transparent;background:transparent;border-radius:8px;padding:4px 6px;resize:none;min-height:60px;font-size:15px;line-height:1.5;color:var(--ink-2);field-sizing:content}
 .note textarea:hover{border-color:var(--hair)}
-.note .f{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-top:auto}
-.note .f select{border:0;background:transparent;font-size:12px;color:var(--ink-2);padding:0}
+.note .f{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:auto}
+.note .f select{border:0;background:transparent;font-size:13px;color:var(--ink-2);padding:0}
 .pinbtn.on{color:var(--accent)}
 
 /* footer, misc */
-.foot{margin-top:26px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.foot{margin-top:26px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 .foot .btns{display:flex;gap:8px;flex-wrap:wrap}
-.ghost{border:1px solid var(--hair);background:var(--surface);border-radius:7px;padding:6px 12px;font-size:13px;color:var(--ink-2)}
+.ghost{border:1px solid var(--hair);background:var(--surface);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--ink-2)}
 .ghost:hover{border-color:var(--accent);color:var(--accent)}
 .ghost.danger:hover{border-color:var(--crit);color:var(--crit)}
-.primary{border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:7px;padding:7px 14px;font-size:13.5px;font-weight:600}
-.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--ground);padding:7px 10px;border-radius:6px;font-size:12.5px;line-height:1.35;box-shadow:var(--shadow);opacity:0;transform:translate(-50%,calc(-100% - 10px));transition:opacity .12s;z-index:10;white-space:nowrap}
+.primary{border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:8px;padding:7px 14px;font-size:15px;font-weight:600}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--ground);padding:7px 10px;border-radius:8px;font-size:13px;line-height:1.35;box-shadow:var(--shadow);opacity:0;transform:translate(-50%,calc(-100% - 10px));transition:opacity .12s;z-index:10;white-space:nowrap}
 .tip.show{opacity:1} .tip .m{opacity:.75}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--ground);padding:9px 14px;border-radius:8px;font-size:13.5px;opacity:0;transition:.25s;pointer-events:none;display:flex;gap:14px;align-items:center;z-index:20}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--ground);padding:9px 14px;border-radius:8px;font-size:15px;opacity:0;transition:.25s;pointer-events:none;display:flex;gap:14px;align-items:center;z-index:20}
 .toast.show{opacity:1;transform:translateX(-50%);pointer-events:auto}
 .toast button{background:transparent;border:0;color:inherit;font-weight:700;text-decoration:underline;padding:0}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;place-items:center;z-index:30;padding:20px}
@@ -485,12 +435,12 @@ body.locked .wrap{display:none}
 .modal.gate .box{max-width:360px;text-align:center}
 .modal.gate h1{font-size:clamp(30px,5vw,40px);margin-bottom:4px}
 .modal.gate .box p{margin:8px 0 18px}
-.modal.gate input{text-align:center;font-size:17px;letter-spacing:.08em}
+.modal.gate input{text-align:center;font-size:20px;letter-spacing:.08em}
 .modal.gate .row{justify-content:center}
 .modal.gate .primary{width:100%;padding:10px}
-.modal .box{background:var(--surface);border-radius:12px;padding:22px 24px;max-width:400px;width:100%;box-shadow:var(--shadow)}
-.modal .box p{margin:6px 0 14px;color:var(--ink-2);font-size:14px}
-.modal input,.modal textarea{width:100%;border:1px solid var(--hair);border-radius:7px;padding:9px 11px;background:var(--surface-2);margin-bottom:12px}
+.modal .box{background:var(--surface);border-radius:var(--r);padding:22px 24px;max-width:400px;width:100%;box-shadow:var(--shadow)}
+.modal .box p{margin:6px 0 14px;color:var(--ink-2);font-size:15px}
+.modal input,.modal textarea{width:100%;border:1px solid var(--hair);border-radius:8px;padding:9px 11px;background:var(--surface-2);margin-bottom:12px}
 .modal textarea{min-height:140px;resize:vertical}
 .modal .err{color:var(--crit);font-size:13px;margin:-6px 0 10px;min-height:1em}
 .modal .row{display:flex;gap:8px;justify-content:flex-end}
@@ -515,7 +465,7 @@ body.locked .wrap{display:none}
   .tbl tbody tr:hover{background:transparent}
   .tbl td{padding:0;border:0}
   .tbl td.r{text-align:left}
-  .tbl td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:2px}
+  .tbl td[data-l]::before{content:attr(data-l);display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:2px}
   .tbl td.c-sw,.tbl td.c-pct{display:none}
   .tbl td.c-name,.tbl td.c-note{grid-column:1/-1}
   .tbl td.c-del{position:absolute;top:10px;right:0}
@@ -533,40 +483,68 @@ body.locked .wrap{display:none}
   .wrap{padding:20px 14px 48px}
   .kpis{grid-template-columns:1fr}
   .kpi{border-right:0;border-bottom:1px solid var(--hair)} .kpi:last-child{border-bottom:0}
-  .kpi .v{font-size:26px}
+  .kpi .v{font-size:28px}
   .donut-wrap{grid-template-columns:1fr} .donut{max-width:200px;margin:0 auto}
   .tiles{grid-template-columns:1fr 1fr}
   .nav a{padding:6px 10px;font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* ---- opfriskning: hero med billede, pladsholdere, sammenfoldede rækker på telefon ---- */
-.card,.tile,.venue,.ecard,.note:not(input),.bsplit,.bufbar{box-shadow:var(--shadow);border-color:transparent}
-.ecard.booked{border-color:var(--good)} .ecard.contacted{border-color:#fab219} .note.pin{border-color:var(--blush)}
+/* ---- fælles udtryk: sider er flader med linjer; kun selvstændige ting får kant ---- */
+.wrap{padding-top:26px!important}
+.page>.card,.page>.grid2>.card,.page>.split>.card{background:none;border:0;padding:0;margin-top:0!important}
+.page>.card+.card,.page>.card+.split,.page>.grid2+.card,.page>.bufbar+.grid2,.page>.split{margin-top:44px!important}
+.page>.card-head{margin-top:0!important}
+.split,.grid2{column-gap:44px;row-gap:44px}
+.kpis,.bsplit,.bufbar{background:none;border:0;border-radius:0;margin-top:0}
+.kpis{border-block:1px solid var(--hair)} .kpi{padding:16px 24px 18px} .kpi:first-child,.bsplit>div:first-child{padding-left:0} .bsplit{border-bottom:1px solid var(--hair)} .bsplit>div{padding:16px 24px 18px;background:none!important}
+.bufbar{padding:26px 0 0}
+.note:not(input){border-color:var(--hair)} .note.pin{border-color:var(--blush)!important}
 .pinbtn.on{color:var(--blush);background:var(--blush-soft)}
-h1{font-size:clamp(30px,3.6vw,44px)}
-.meta .field input[type=date]{width:auto}
-body[data-page=overblik] .daysfield{display:none} /* nedtællingen står stort i hero */
-.count{position:relative;overflow:hidden;min-height:270px;justify-content:flex-end;color:#fff;background:var(--accent)}
+/* overblik */
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:44px}
+.count{position:relative;overflow:hidden;min-height:330px;border-radius:var(--r);display:flex;flex-direction:column;justify-content:flex-end;padding:26px 28px;color:#fff;background:var(--accent)}
 .count>*{position:relative}
 .count .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .count .bg+.veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,28,25,.05) 25%,rgba(10,28,25,.82))}
 :root[data-theme=dark] .count:not(.pic){color:var(--accent-ink)}
-.count .n{font-size:clamp(64px,7.4vw,104px)} .count .d{font-size:16px;opacity:1}
-.tiles{grid-auto-rows:1fr}
-.tile{display:flex;flex-direction:column;padding:16px 18px} .tile .v{font-size:27px} .tile .mini{margin-top:auto} .tile .s{margin-bottom:12px}
-.venue .ph.none{display:grid;place-items:center;background:var(--blush-soft);color:var(--blush)} .venue .ph.none svg{width:64px;height:64px}
-.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;color:var(--ink-2);margin-top:10px}
-#ovTasks .n{white-space:normal}
+.count .n{font-family:Fraunces,Georgia,serif;font-weight:300;line-height:1;font-size:clamp(64px,8vw,116px)} .count .n small{font:400 20px Karla,sans-serif;margin-left:10px}
+.count .d{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 20px;margin-top:8px}
+.datefix{position:relative;font-size:13px;text-decoration:underline;opacity:.9;cursor:pointer} .datefix input{position:absolute;inset:-10px;width:calc(100% + 20px);opacity:0;cursor:pointer} .datefix input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer} .datefix:focus-within{outline:2px solid #fff;outline-offset:4px}
+.need{display:flex;flex-direction:column} .needlist{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--hair)} .needlist li{border-bottom:1px solid var(--hair)} .needlist li.ok{padding:14px 0;color:var(--muted)}
+.needlist a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 2px;min-height:46px;color:inherit;text-decoration:none} .needlist a:hover{color:var(--accent)} .needlist svg{width:16px;height:16px;color:var(--muted);flex:none} .needlist .bad{color:var(--crit)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--hair);margin-top:34px}
+.tile{display:flex;flex-direction:column;color:inherit;text-decoration:none;padding:16px 24px 18px;border-left:1px solid var(--hair)} .tile:first-child{padding-left:0;border-left:0} .tile:hover .v{color:var(--accent)}
+.tile .l,.kpi .l,.bsplit .l{font-size:13px;color:var(--muted);font-weight:400} .tile .v{font-family:Fraunces,Georgia,serif;font-size:28px;line-height:1.15;margin-top:4px} .tile .v small{font:400 15px Karla,sans-serif;color:var(--muted)} .tile .s{font-size:13px;color:var(--ink-2);margin:3px 0 12px} .tile .mini{margin-top:auto}
+.grid3{gap:44px;margin-top:40px} .list li{padding:9px 0}
+.list li:has(.n:only-child){grid-template-columns:minmax(0,1fr)} #ovTasks li{grid-template-columns:22px minmax(0,1fr)} #ovTasks .n{white-space:normal} #ovTasks input{width:18px;height:18px;margin:0;accent-color:var(--accent)} #ovTasks .late small{color:var(--crit)} #ovTasks .soon small{color:var(--warn-text)}
+.list .n a{color:inherit;text-decoration:none} .list .n a:hover{color:var(--accent);text-decoration:underline}
+.dayroute{margin-top:44px} .venues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:14px}
+.venue .ph{aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;margin-bottom:12px} .venue .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.venue .ph.none{display:grid;place-items:center;background:var(--blush-soft);color:var(--blush)} .venue .ph.none svg{width:56px;height:56px}
+.venue .l,.venue .a{font-size:13px;color:var(--muted)} .venue .n{font-family:Fraunces,Georgia,serif;font-size:20px;line-height:1.2;margin:2px 0}
+.links{display:flex;gap:16px;flex-wrap:wrap} .links a{font-size:13px;color:var(--accent)} .venue .links{margin-top:8px}
+.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;color:var(--ink-2);margin-top:8px}
+/* rækker */
+.erows{margin-top:16px;border-top:1px solid var(--hair)} .erow{border-bottom:1px solid var(--hair)} .hit{background:var(--blush-soft)!important;transition:background .4s}
+.ehead{display:flex;align-items:center;gap:16px} .esum{flex:1;min-width:0;display:flex;align-items:center;gap:14px;text-align:left;border:0;background:none;padding:13px 0;min-height:62px} .esum:hover b{color:var(--accent)}
+.etxt{min-width:0} .etxt b{display:block;font:400 20px/1.25 Fraunces,Georgia,serif} .etxt small{display:block;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ethumb{width:84px;height:58px;object-fit:cover;border-radius:8px;flex:none;background:var(--blush-soft)}
+.echev{width:36px;height:36px;border:0;background:none;color:var(--muted);display:grid;place-items:center;flex:none} .echev svg{width:18px;height:18px;transition:transform .15s} .open .echev svg{transform:rotate(180deg)}
+.vst{border:0;border-radius:999px;padding:5px 26px 5px 12px;font-size:13px;width:auto;flex:none} .enote{margin:-4px 52px 14px 98px;font-size:13px;color:var(--ink-2);max-width:90ch;white-space:pre-line}
+.ebody{padding:4px 0 20px} .ebody .f{display:grid;grid-template-columns:84px minmax(0,1fr) 84px minmax(0,1fr);gap:8px 14px;align-items:center} .ebody .f label{font-size:13px;color:var(--muted)}
+.ebody :is(input,select,textarea){width:100%;min-width:0;border:1px solid var(--hair);background:var(--surface);border-radius:8px;padding:7px 10px} .ebody textarea{margin:10px 0;min-height:76px;resize:none;field-sizing:content;line-height:1.45} .ebody :is(input,select,textarea):focus{outline:none;border-color:var(--accent)}
+.linkbtn.danger{color:var(--crit)}
 .grid2.wide{align-items:stretch} .donut-wrap{grid-template-columns:minmax(150px,230px) 1fr;gap:22px} .donutcard{display:flex;flex-direction:column} .donutcard .donut-wrap{margin-block:auto}
-.st-idea{background:var(--surface-3)!important;color:var(--ink-2)!important}
+
+.st-idea{background-color:var(--surface-3)!important;color:var(--ink-2)!important}
 .ecard .h input.t{flex:1 1 calc(100% - 44px)} .ecard .h .role{order:3;flex:none;width:auto;margin:0 0 6px 6px;padding-right:22px}
 .tbl th.sort.on::after{content:' ↓'} .tbl th.sort.on.asc::after{content:' ↑'}
-.slot .dot{background:var(--blush)} .slot textarea{display:block;width:100%;border:1px solid transparent;background:transparent;border-radius:5px;padding:4px 7px;resize:none;overflow:hidden;line-height:1.35;field-sizing:content}
-.slot textarea.title{font-size:16px;font-weight:600} .slot textarea.desc{padding:2px 7px;font-size:13.5px;color:var(--ink-2)}
+.slot .dot{background:var(--blush)} .slot textarea{display:block;width:100%;border:1px solid transparent;background:transparent;border-radius:8px;padding:4px 7px;resize:none;overflow:hidden;line-height:1.35;field-sizing:content}
+.slot textarea.title{font-size:15px;font-weight:600} .slot textarea.desc{padding:2px 7px;font-size:15px;color:var(--ink-2)}
 .slot textarea:hover{border-color:var(--hair)} .slot textarea:focus{outline:none;border-color:var(--accent);background:var(--surface)}
 .modal.gate{background:linear-gradient(rgba(10,28,25,.35),rgba(10,28,25,.6)),url(frederiksborg-slot.jpg) center/cover}
-.modal.gate .box{padding:32px 28px;border-radius:20px}
+.modal.gate .box{padding:32px 28px;border-radius:var(--r)}
 .tb .body{fill:var(--surface);rx:14px;filter:drop-shadow(0 2px 3px rgba(20,40,36,.16))} .tb circle.body{fill:var(--surface)}
 .room .body{stroke-width:2.5} .tb .tname{font-size:14px} .tb .tcount{font-size:11.5px;fill:var(--ink-2)}
 .seat text.ini{font-size:10px;font-weight:700;fill:var(--ink)} .seat.couple text.ini{font-size:15px;fill:var(--blush)}
@@ -577,8 +555,6 @@ body[data-page=overblik] .daysfield{display:none} /* nedtællingen står stort i
 #stbl tr,.tbl tr,.task,.slot,.card{scroll-margin-top:84px} /* den faste menu må ikke dække det, der hoppes til */
 @media (min-width:761px) and (max-width:1180px){ #gtbl{table-layout:fixed} #gtbl th:nth-child(1){width:19%} #gtbl th:nth-child(2),#gtbl th:nth-child(3){width:90px} #gtbl th:nth-child(4){width:12%} #gtbl th:nth-child(5){width:102px} #gtbl th:nth-child(6){width:46px!important} #gtbl th:nth-child(7){width:66px!important;letter-spacing:0} #gtbl td{padding-inline:3px} }
 @media (max-width:760px){
-  body:not([data-page=overblik]) .top :is(.venueline,.meta .field){display:none}
-  .meta{padding-right:0} .nav{margin-inline:-6px} .daysfield{display:none}
   .count{min-height:300px}
   .canvaswrap{min-height:0} /* ellers et stort tomt felt under tegningen */
   .fold tbody tr[data-id]:not(.open){grid-template-columns:minmax(0,1fr) auto 40px;gap:6px 8px;align-items:center;padding:8px 0}
@@ -587,10 +563,10 @@ body[data-page=overblik] .daysfield{display:none} /* nedtællingen står stort i
   .fold tbody tr[data-id]:not(.open) .c-name input[data-f]{border-color:transparent;background:transparent;font-weight:600;padding-left:4px;text-overflow:ellipsis}
   .fold tbody tr[data-id]:not(.open) select.rsvp{width:98px;min-width:0} .fold tbody tr[data-id]:not(.open) input.money{width:92px}
   #stbl.fold tbody tr[data-id]:not(.open){grid-template-columns:minmax(0,1fr) 40px}
-  .fold tbody tr.open{background:var(--surface-2)!important;border-radius:12px;padding:14px 12px;border-bottom:0;margin:6px -8px} .fold tbody tr.open .c-del{top:auto;bottom:10px;right:8px}
+  .fold tbody tr.open{background:var(--surface-2)!important;border-radius:var(--r);padding:14px 12px;border-bottom:0;margin:6px -8px} .fold tbody tr.open .c-del{top:auto;bottom:10px;right:8px}
   .fold tbody tr.open .c-more{position:absolute;top:8px;right:8px;z-index:1} .fold tbody tr.open .c-name{padding-right:44px}
   .c-more{display:block!important} .c-more button{width:40px;height:40px;border:0;background:transparent;color:var(--muted);display:grid;place-items:center;border-radius:999px} .c-more svg{width:18px;height:18px;transition:transform .15s} tr.open .c-more svg{transform:rotate(180deg)}
-  .fold tbody tr:not(.open) .peek{display:block;font-size:12.5px;color:var(--muted);padding:0 4px;margin-top:-6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fold tbody tr:not(.open) .peek{display:block;font-size:13px;color:var(--muted);padding:0 4px;margin-top:-6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .task{grid-template-columns:24px minmax(0,1fr) auto 38px} .task input.t{grid-column:2/4} .task .iconbtn{grid-column:4;grid-row:1} .task input[type=date]{grid-column:2;grid-row:2;width:100%} .task select{grid-column:3;grid-row:2}
   .slot{grid-template-columns:62px 14px minmax(0,1fr) 28px;gap:8px} .slot::before{left:76px} .slot input.time{padding-inline:2px}
 }
@@ -598,7 +574,7 @@ body[data-page=overblik] .daysfield{display:none} /* nedtællingen står stort i
 @media (pointer:coarse){ .tb .body{filter:none} } /* skygger på SVG gør træk hakkende på iPad */
 @media print{ .tb .body{filter:none} .planlegend i{-webkit-print-color-adjust:exact;print-color-adjust:exact} }
 .tlist{background:var(--surface);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow)}
-@media (max-width:560px){ .tile{padding:14px} .tile .v{font-size:23px} }
+
 
 /* ---- touch (iPad / iPhone): større mål, synlige felter, ingen hover-afhængighed ---- */
 .wrap{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right));padding-top:max(28px,env(safe-area-inset-top));padding-bottom:max(64px,env(safe-area-inset-bottom))}
@@ -607,18 +583,17 @@ body[data-page=overblik] .daysfield{display:none} /* nedtællingen står stort i
   .tbl td{padding:6px 5px}
   .tbl input,.tbl select{padding:8px 9px;min-height:40px}
   .tbl input[type=checkbox],.task input[type=checkbox]{width:24px;height:24px}
-  .fchip{padding:8px 14px;font-size:13.5px;min-height:38px}
-  .nav a{padding:10px 15px;min-height:40px}
+  .fchip{padding:8px 14px;font-size:15px;min-height:38px}
   .del,.iconbtn,.pgbtn{width:38px;height:38px}
   .addbtn,.ghost,.primary{min-height:40px;padding-top:9px;padding-bottom:9px}
-  .gchip{padding:10px 12px;font-size:14.5px;min-height:44px}
+  .gchip{padding:10px 12px;font-size:15px;min-height:44px}
   .seat circle:not(.hit){r:17px} .seat circle.hit{r:27px}
   .seat text{font-size:12.5px}
   .chip{padding:6px 12px;min-height:34px}
   .dlegend li{padding:5px 8px}
   .sync:not(.error){display:none} /* på touch vises kun fejl – fx når noget ikke er gemt */
   .themebtn{width:40px;height:40px}
-  .field input{font-size:16px;min-height:36px}
+  .field input{font-size:15px;min-height:36px}
   .tsel input,.tsel select{min-height:38px}
   .zoom button{width:38px;height:38px}
   .canvaswrap{-webkit-overflow-scrolling:touch}
@@ -628,16 +603,38 @@ body[data-page=overblik] .daysfield{display:none} /* nedtællingen står stort i
 }
 /* iPad stående (768–900): to kolonner hvor det giver mening */
 @media (min-width:700px) and (max-width:900px){
-  .tiles{grid-template-columns:1fr 1fr 1fr 1fr}
-  .grid3{grid-template-columns:1fr 1fr} .grid3 .card:first-child{grid-column:1/-1}
-  .venues{grid-template-columns:1fr auto 1fr auto 1fr}
   .who{grid-template-columns:1fr 1fr}
   .seatgrid{grid-template-columns:1fr}
   .page.wide{margin-left:0;margin-right:0}
   .pool .names{max-height:180px}
 }
 /* standalone (lagt på hjemmeskærmen): lidt luft til statusbaren */
-@media (display-mode:standalone){ .top{padding-top:6px} }
+
+.kpis{box-shadow:none;overflow:visible}
+.fchip[data-n]::after{content:' ' attr(data-n);opacity:.65} .primary{font-size:13px;padding:7px 14px}
+.ethumb.none{display:grid;place-items:center;color:var(--blush)} .ethumb.none svg{width:24px;height:24px}
+.card-head:has(>h2+.linkbtn){align-items:baseline}
+/* deadline og ansvarlig står ved siden af opgaven, ikke en skærmbredde væk */
+@media (min-width:761px){ #taskGroups .task{grid-template-columns:22px 132px 96px minmax(0,1fr) 28px} #taskGroups .task input[type=date]{order:1} #taskGroups .task select{order:2} #taskGroups .task .t{order:3} #taskGroups .task .iconbtn{order:4} }
+@media (pointer:coarse){ .ghost,.primary,.addbtn{font-size:15px} .search{min-height:38px;font-size:15px} }
+/* under 900 px: fanerne ligger fast i bunden, som i en app */
+@media (max-width:900px){
+  .top{position:static} .topin{height:54px;gap:10px}
+  .nav{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--surface);border-top:1px solid var(--hair);padding:0 4px env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(6,1fr)}
+  .nav a{flex-direction:column;justify-content:center;gap:3px;padding:8px 0 7px;font-size:12px;border:0;min-height:54px} .nav a svg{display:block} .nav a.on{color:var(--blush)}
+  .wrap{padding-top:16px!important;padding-bottom:calc(84px + env(safe-area-inset-bottom))!important} .toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+  .hero,.grid3{grid-template-columns:minmax(0,1fr);gap:28px} .count{min-height:290px} .figs{grid-template-columns:1fr 1fr} .tile{padding:14px 16px} .tile:nth-child(odd){padding-left:0;border-left:0} .tile:nth-child(n+3){border-top:1px solid var(--hair)}
+  .pool{position:static}
+}
+/* smal skærm: kun prikken, når alt er gemt – men en fejl ligger fast over fanerne, så den ses, uanset hvor langt der er rullet */
+@media (max-width:900px){ .sync:not(.error) #syncText{display:none} }
+@media (max-width:900px){ .sync.error{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(64px + env(safe-area-inset-bottom));z-index:9;background:var(--crit);color:#fff;padding:7px 14px;border-radius:999px;box-shadow:var(--shadow)} .sync.error i{background:#fff} }
+@media (max-width:760px){
+  .venues{grid-template-columns:1fr} .subnav{gap:18px} .subnav a{font-size:17px} .kpi,.bsplit>div{padding-inline:0!important}
+  .ebody .f{grid-template-columns:84px minmax(0,1fr)} .ehead{gap:8px;flex-wrap:nowrap} .ehead .links{display:none} .ethumb{width:60px;height:46px} .etxt small{white-space:normal} .enote{margin-left:74px;margin-right:0}
+}
+.vst.st-idea{background-color:var(--surface-3);color:var(--ink-2)}
+@media (max-width:760px){ .fold tbody tr.open{padding-bottom:54px} }
 </style>
 </head>
 <body>
@@ -647,54 +644,41 @@ body[data-page=overblik] .daysfield{display:none} /* nedtællingen står stort i
 window.__errs=[]; window.addEventListener('error',e=>{ window.__errs.push((e.message||'')+' @'+(e.lineno||'')+':'+(e.colno||'')); if(location.search.includes('debug')){ let d=document.getElementById('dbg'); if(!d){ d=document.createElement('pre'); d.id='dbg'; d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#d03b3b;color:#fff;padding:10px;border-radius:8px;font:12px/1.4 ui-monospace,monospace;white-space:pre-wrap;max-height:40vh;overflow:auto'; document.body.appendChild(d); } d.textContent='Fejl:\n'+window.__errs.join('\n')+'\n\nBuild: '+(document.querySelector('meta[name=build]')?.content||'?'); } });
 window.addEventListener('unhandledrejection',e=>{ window.__errs.push('promise: '+(e.reason&&e.reason.message||e.reason)); });
 </script>
+<header class="top"><div class="topin">
+  <h1><a href="#overblik" class="home" title="Til forsiden"><span id="nameA">Mie</span> <span class="amp">&amp;</span> <span id="nameB">Adam</span></a></h1>
+  <nav class="nav" id="nav" aria-label="Hovedmenu">
+    <a data-tab="overblik" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Overblik</a>
+    <a data-tab="opgaver" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l1.5 1.5L8 5M4 13l1.5 1.5L8 12M4 20l1.5 1.5L8 19M12 6h8M12 13h8M12 20h8"/></svg>Opgaver</a>
+    <a data-tab="budget" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 7a2 2 0 0 1 2-2h10v2M16 13.500h.01"/></svg>Budget</a>
+    <a data-tab="gaester" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c.6-3.800 3-5.500 6-5.500s5.400 1.700 6 5.500M16 5a3.300 3.300 0 0 1 0 6M17.500 14.800c2 .6 3.200 2.300 3.500 5.200"/></svg>Gæster</a>
+    <a data-tab="bordplan" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M3.500 7v2M3.500 11v2M3.500 15v2M20.500 7v2M20.500 11v2M20.500 15v2"/></svg>Bordplan</a>
+    <a data-tab="dagen" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9.500h16M8 3v4M16 3v4M12 17s-2.800-1.600-2.800-3.300a1.500 1.500 0 0 1 2.800-.8 1.500 1.500 0 0 1 2.800.8C14.800 15.400 12 17 12 17z"/></svg>Dagen</a>
+  </nav>
+  <div class="tools"><span class="sync" id="sync"><i></i><span id="syncText">Gemt lokalt</span></span><button class="whochip" id="whoChip" title="Skift hvem der er logget ind"></button><button class="themebtn" id="searchBtn" title="Søg på tværs (⌘K)" aria-label="Søg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><button class="themebtn" id="theme" title="Skift lys/mørk" aria-label="Skift lys/mørk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9c0-.5 0-1-.1-1.4A5.5 5.5 0 0 1 12.4 3.1C12.3 3 12.1 3 12 3z"/></svg></button></div>
+</div></header>
 <div class="wrap">
 
-<header class="top">
-  <div>
-    <p class="eyebrow">Bryllupsplanlægning <span class="sync" id="sync"><i></i><span id="syncText">Gemt lokalt</span></span> <button class="whochip" id="whoChip" title="Skift hvem der er logget ind"></button></p>
-    <h1><a href="#overblik" class="home" title="Til forsiden"><span id="nameA">Mie</span> <span class="amp">&amp;</span> <span id="nameB">Adam</span></a></h1>
-    <p class="venueline" id="venueLine"></p>
-  </div>
-  <div class="meta">
-    <div class="field"><label for="date">Dato</label><input type="date" id="date"></div>
-    <div class="field daysfield"><span class="lbl">Dage til</span><div id="days" class="tab" style="font-size:16px;padding:2px 0 4px">–</div></div>
-    <button class="themebtn" id="searchBtn" title="Søg på tværs (⌘K)" aria-label="Søg" style="right:44px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
-    <button class="themebtn" id="theme" title="Skift lys/mørk" aria-label="Skift lys/mørk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9c0-.5 0-1-.1-1.4A5.5 5.5 0 0 1 12.4 3.1C12.3 3 12.1 3 12 3z"/></svg></button>
-  </div>
-</header>
-
-<nav class="nav" id="nav">
-  <a href="#overblik" data-p="overblik">Overblik</a>
-  <a href="#budget" data-p="budget">Budget <span class="c" id="nBudget"></span></a>
-  <a href="#gaester" data-p="gaester">Gæster <span class="c" id="nGuests"></span></a>
-  <a href="#bordplan" data-p="bordplan">Bordplan <span class="c" id="nSeat"></span></a>
-  <a href="#tidsplan" data-p="tidsplan">Tidsplan <span class="c" id="nTasks"></span></a>
-  <a href="#program" data-p="program">Program <span class="c" id="nProg"></span></a>
-  <a href="#steder" data-p="steder">Steder</a>
-  <a href="#leverandorer" data-p="leverandorer">Leverandører <span class="c" id="nVend"></span></a>
-  <a href="#indslag" data-p="indslag">Taler &amp; indslag <span class="c" id="nSpeech"></span></a>
-  <a href="#gaver" data-p="gaver">Gaver <span class="c" id="nGifts"></span></a>
-  <a href="#noter" data-p="noter">Noter <span class="c" id="nNotes"></span></a>
-</nav>
+<nav class="subnav" id="subnav" aria-label="Undermenu" hidden></nav>
 
 <!-- ============ OVERBLIK ============ -->
 <section class="page" id="page-overblik" hidden>
   <div class="hero">
-    <div class="count" id="ovHero"><div id="ovPic" style="display:contents"></div><div class="n"><span id="ovDays">–</span><small>dage</small></div><div class="d" id="ovDate"></div></div>
-    <div class="tiles" id="tiles"></div>
+    <div class="count" id="ovHero"><div id="ovPic" style="display:contents"></div><div class="n"><span id="ovDays">–</span><small>dage</small></div><div class="d"><span id="ovDate"></span><label class="datefix">Ret dato <input type="date" id="date"></label></div></div>
+    <section class="need"><h2>Det mangler I</h2><ul class="needlist" id="ovNeed"></ul></section>
   </div>
-  <div class="venues" id="venues"></div>
+  <div class="figs" id="tiles"></div>
   <div class="grid3">
-    <section class="card"><div class="card-head"><div><h2>Seneste ændringer</h2><p class="hint">Hvad I hver især har rettet.</p></div></div><ul class="list changes" id="ovChanges"></ul></section>
-    <section class="card"><div class="card-head"><div><h2>Næste opgaver</h2><p class="hint">Fra tidsplanen – det der ligger først for.</p></div><a href="#tidsplan" class="linkbtn">Se alle</a></div><ul class="list" id="ovTasks"></ul></section>
-    <section class="card"><div class="card-head"><div><h2>Seneste noter</h2><p class="hint">Fastgjorte noter først.</p></div><a href="#noter" class="linkbtn">Se alle</a></div><ul class="list" id="ovNotes"></ul></section>
+    <section><div class="card-head"><h2>Næste opgaver</h2><a href="#tidsplan" class="linkbtn">Se alle</a></div><ul class="list" id="ovTasks"></ul></section>
+    <section><div class="card-head"><h2>Noter</h2><a href="#noter" class="linkbtn">Se alle</a></div><ul class="list" id="ovNotes"></ul></section>
+    <section><div class="card-head"><h2>Seneste ændringer</h2></div><ul class="list changes" id="ovChanges"></ul></section>
   </div>
+  <section class="dayroute"><div class="card-head"><h2>Dagen</h2><a href="#program" class="linkbtn">Se programmet</a></div><div class="venues" id="venues"></div></section>
 </section>
 
 <!-- ============ BUDGET ============ -->
 <section class="page" id="page-budget" hidden>
   <section class="kpis" aria-label="Overblik">
-    <div class="kpi budget"><div class="l">Samlet ramme</div><div class="v"><input id="budgetTotal" class="inl tab" inputmode="numeric" aria-label="Samlet budget i kroner"><small>kr.</small></div><div class="sub"><input id="guests" class="inl tab" inputmode="numeric" aria-label="Antal gæster"> gæster · <span id="perGuest">–</span><br><label style="display:inline-flex;gap:5px;align-items:center;font-size:12.5px;color:var(--muted);margin-top:4px;cursor:pointer"><input type="checkbox" id="guestsAuto" style="accent-color:var(--accent);margin:0"> Følg gæstelisten (ja + afventer + jer to)</label></div></div>
+    <div class="kpi budget"><div class="l">Samlet ramme</div><div class="v"><input id="budgetTotal" class="inl tab" inputmode="numeric" aria-label="Samlet budget i kroner"><small>kr.</small></div><div class="sub"><input id="guests" class="inl tab" inputmode="numeric" aria-label="Antal gæster"> gæster · <span id="perGuest">–</span><br><label style="display:inline-flex;gap:5px;align-items:center;font-size:13px;color:var(--muted);margin-top:4px;cursor:pointer"><input type="checkbox" id="guestsAuto" style="accent-color:var(--accent);margin:0"> Følg gæstelisten (ja + afventer + jer to)</label></div></div>
     <div class="kpi"><div class="l" id="kPlannedL">Det koster</div><div class="v" id="kPlanned">–</div><div class="sub" id="kPlannedSub">–</div></div>
     <div class="kpi"><div class="l">Betalt</div><div class="v" id="kPaid">–</div><div class="sub" id="kPaidSub">–</div></div>
     <div class="kpi buffer" id="kBufferWrap"><div class="l">Buffer <span class="pill" id="bufPill">–</span></div><div class="v" id="kBuffer">–</div><div class="sub" id="kBufferSub">–</div></div>
@@ -711,11 +695,11 @@ window.addEventListener('unhandledrejection',e=>{ window.__errs.push('promise: '
   </section>
   <div class="grid2 wide">
     <section class="card donutcard">
-      <div class="card-head"><div><h2>Hvad fylder mest?</h2><p class="hint">Andel af det samlede projekt. De mindste poster samles under Øvrige.</p></div></div>
+      <div class="card-head"><div><h2>Hvad fylder mest?</h2><p class="hint">De mindste poster er samlet under Øvrige.</p></div></div>
       <div class="donut-wrap"><svg class="donut" id="donut" viewBox="0 0 200 200" role="img" aria-label="Fordeling af udgifter pr. post"></svg><ul class="dlegend" id="dlegend"></ul></div>
     </section>
     <section class="card">
-      <div class="card-head"><div><h2>Pris og betalt pr. post</h2><p class="hint">Fyldt = betalt. Rød hvis der er betalt mere end prisen.</p></div></div>
+      <div class="card-head"><h2>Pris og betalt pr. post</h2></div>
       <div class="bars" id="bars"></div>
       <div class="bar-legend"><span><i class="sw" style="background:var(--accent);opacity:.32"></i>Pris</span><span><i class="sw" style="background:var(--accent)"></i>Betalt</span></div>
     </section>
@@ -742,14 +726,13 @@ window.addEventListener('unhandledrejection',e=>{ window.__errs.push('promise: '
 <section class="page" id="page-gaester" hidden>
   <section class="card" style="margin-top:20px">
     <div class="card-head">
-      <div><h2>Gæsteliste</h2><p class="hint">Hvem der er inviteret, og hvem der har svaret.</p></div>
-      <div class="filters"><input class="search" id="gSearch" placeholder="Søg navn, kost…" aria-label="Søg"><button class="fchip on" data-f="all">Alle</button><button class="fchip" data-f="yes">Ja</button><button class="fchip" data-f="maybe">Afventer</button><button class="fchip" data-f="no">Nej</button><button class="fchip" data-f="A">Mies</button><button class="fchip" data-f="B">Adams</button><button class="fchip" data-f="kids">Børn</button><button class="ghost kidsbtn" data-kids="1"></button></div>
+      <h2 class="sr">Gæsteliste</h2>
+      <div class="filters"><button class="primary" id="gAdd">+ Tilføj gæst</button><button class="ghost" id="gBulk">Tilføj flere</button><button class="ghost" id="gDiet">Kost-liste</button><input class="search" id="gSearch" placeholder="Søg navn, kost…" aria-label="Søg"><button class="fchip on" data-f="all">Alle</button><button class="fchip" data-f="yes">Ja</button><button class="fchip" data-f="maybe">Afventer</button><button class="fchip" data-f="no">Nej</button><button class="fchip" data-f="A">Mies</button><button class="fchip" data-f="B">Adams</button><button class="fchip" data-f="kids">Børn</button><button class="fchip" data-f="stay">Overnatter</button><button class="ghost kidsbtn" data-kids="1"></button></div>
     </div>
     <div class="chips" id="gChips"></div>
     <div class="tblwrap"><table class="tbl fold" id="gtbl">
       <thead><tr><th class="sort on" data-s="name">Navn</th><th class="sort" data-s="side">Side</th><th class="sort" data-s="sex">Køn</th><th class="sort" data-s="rel">Relation</th><th class="sort" data-s="rsvp">Svar</th><th class="c" style="width:52px">Barn</th><th class="c" style="width:52px">Overnat.</th><th>Kost / allergi</th><th>Note</th><th style="width:30px"></th></tr></thead>
       <tbody id="grows"></tbody>
-      <tfoot><tr class="addrow"><td colspan="10"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="addbtn" id="gAdd"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Tilføj gæst</button><button class="addbtn" id="gBulk">Tilføj flere ad gangen</button><button class="addbtn" id="gDiet">Kost-liste til kokken</button></div></td></tr></tfoot>
     </table></div>
     <datalist id="relations"><option value="Familie"><option value="Venner"><option value="Kolleger"><option value="Studiekammerater"><option value="Naboer"><option value="Barndomsvenner"></datalist>
   </section>
@@ -769,7 +752,7 @@ window.addEventListener('unhandledrejection',e=>{ window.__errs.push('promise: '
     <div class="planarea">
       <div class="planbox"><div class="canvaswrap" id="canvaswrap"><svg id="plan" xmlns="http://www.w3.org/2000/svg"></svg></div>
         <span class="histfloat"><button data-hist="undo" disabled aria-label="Fortryd">↶</button><button data-hist="redo" disabled aria-label="Gentag">↷</button></span>
-        <span class="zoom float"><button id="zoomOut" title="Zoom ud">−</button><span id="zoomPct">100 %</span><button id="zoomIn" title="Zoom ind">+</button><button id="zoomFit" title="Tilpas bredden" style="width:auto;padding:0 8px;font-size:12px">Tilpas</button></span>
+        <span class="zoom float"><button id="zoomOut" title="Zoom ud">−</button><span id="zoomPct">100 %</span><button id="zoomIn" title="Zoom ind">+</button><button id="zoomFit" title="Tilpas bredden" style="width:auto;padding:0 8px;font-size:13px">Tilpas</button></span>
       </div>
       <div class="tsel" id="tsel" hidden></div>
       <div class="seatbar">
@@ -795,10 +778,9 @@ window.addEventListener('unhandledrejection',e=>{ window.__errs.push('promise: '
 <section class="page" id="page-tidsplan" hidden>
   <div class="grid2 wide">
     <section class="card" style="grid-column:1/-1">
-      <div class="card-head"><div><h2>Frem mod dagen</h2><p class="hint">Opgaver med deadline. Sæt hak, når de er klaret.</p></div><div class="filters"><button class="fchip on" data-f="open">Åbne</button><button class="fchip" data-f="all">Alle</button><button class="fchip" data-f="A">Mie</button><button class="fchip" data-f="B">Adam</button></div></div>
+      <div class="card-head"><h2>Frem mod dagen</h2><div class="filters"><button class="primary" id="taskAdd">+ Tilføj opgave</button><button class="fchip on" data-f="open">Åbne</button><button class="fchip" data-f="all">Alle</button><button class="fchip" data-f="A">Mie</button><button class="fchip" data-f="B">Adam</button></div></div>
       <div class="progress"><span id="taskPct" class="tab"></span><div class="mini"><span id="taskBar" style="width:0"></span></div></div>
       <div id="taskGroups"></div>
-      <div style="margin-top:14px"><button class="addbtn" id="taskAdd">+ Tilføj opgave</button></div>
     </section>
   </div>
 </section>
@@ -806,39 +788,37 @@ window.addEventListener('unhandledrejection',e=>{ window.__errs.push('promise: '
 <!-- ============ PROGRAM ============ -->
 <section class="page" id="page-program" hidden>
   <section class="card" style="margin-top:20px">
-    <div class="card-head"><div><h2>Dagens program</h2><p class="hint" id="progHint">Sådan skal selve dagen forløbe. Punkter efter midnat hører til natten – de ligger sidst.</p></div><button class="addbtn" id="slotAdd">+ Tilføj punkt</button></div>
+    <div class="card-head"><div><h2>Dagens program</h2><p class="hint" id="progHint">Punkter efter midnat ligger sidst.</p></div><button class="primary" id="slotAdd">+ Tilføj punkt</button></div>
     <div class="program" id="program"></div>
   </section>
 </section>
 
 <!-- ============ STEDER ============ -->
 <section class="page" id="page-steder" hidden>
-  <div class="card-head" style="margin-top:20px;align-items:center"><div><h2>Steder</h2><p class="hint">Kirke, reception, fest og overnatning – adresser, aftaler og ruter.</p></div><div class="filters"><a class="ghost" id="routeLink" href="#" target="_blank" rel="noopener" style="text-decoration:none">Rute kirke → fest</a><button class="ghost" id="copyAddr">Kopiér adresser</button><button class="primary" id="placeAdd">+ Tilføj sted</button></div></div>
-  <div class="ecards" id="places"></div>
-  <section class="card" style="margin-top:18px"><div class="card-head"><div><h2>Overnatning</h2><p class="hint">Gæster med hak i "Overnat." på gæstelisten.</p></div></div><div id="stayList" style="margin-top:10px;font-size:13.5px"></div></section>
+  <div class="card-head" style="margin-top:20px;align-items:center"><h2 class="sr">Steder</h2><div class="filters"><button class="primary" id="placeAdd">+ Tilføj sted</button><a class="ghost" id="routeLink" href="#" target="_blank" rel="noopener" style="text-decoration:none">Rute kirke → fest</a><button class="ghost" id="copyAddr">Kopiér adresser</button></div></div>
+  <div class="erows" id="places"></div>
 </section>
 
 <!-- ============ LEVERANDØRER ============ -->
 <section class="page" id="page-leverandorer" hidden>
-  <div class="card-head" style="margin-top:20px;align-items:center"><div><h2>Leverandører</h2><p class="hint">Hvem I har fat i, hvad der er aftalt, og hvad der mangler.</p></div><div class="filters"><button class="fchip on" data-f="all">Alle</button><button class="fchip" data-f="idea">Ikke kontaktet</button><button class="fchip" data-f="contacted">I dialog</button><button class="fchip" data-f="booked">Booket</button><button class="primary" id="vendorAdd">+ Tilføj leverandør</button></div></div>
-  <div class="chips" id="vChips"></div>
-  <div class="ecards" id="vendors"></div>
+  <div class="card-head" style="margin-top:20px;align-items:center"><h2 class="sr">Leverandører</h2><div class="filters"><button class="primary" id="vendorAdd">+ Tilføj leverandør</button><button class="fchip on" data-f="all">Alle</button><button class="fchip" data-f="idea">Ikke kontaktet</button><button class="fchip" data-f="contacted">I dialog</button><button class="fchip" data-f="booked">Booket</button></div></div>
+  <div class="erows" id="vendors"></div>
 </section>
 
 <!-- ============ TALER & INDSLAG ============ -->
 <section class="page" id="page-indslag" hidden>
   <section class="card" style="margin-top:20px">
-    <div class="card-head"><div><h2>Taler og indslag</h2><p class="hint">Toastmasterens køreseddel – hvem, hvornår og hvor længe.</p></div><button class="addbtn" id="speechAdd">+ Tilføj tale/indslag</button></div>
+    <div class="card-head"><h2>Taler og indslag</h2><button class="primary" id="speechAdd">+ Tilføj tale/indslag</button></div>
     <p class="hint" id="speechSum" style="margin-top:8px"></p>
     <div class="tblwrap"><table class="tbl fold" id="stbl"><thead><tr><th>Hvem</th><th>Hvad</th><th>Hvornår</th><th class="r" style="width:70px">Minutter</th><th>Note</th><th class="c" style="width:52px">Aftalt</th><th style="width:30px"></th></tr></thead><tbody id="speeches"></tbody></table></div>
   </section>
   <div class="split">
     <section class="card">
-      <div class="card-head"><div><h2>Fotoliste</h2><p class="hint">Billeder fotografen skal have – fx ved kirken.</p></div><button class="addbtn" id="photoAdd">+ Tilføj</button></div>
+      <div class="card-head"><h2>Fotoliste</h2><button class="ghost" id="photoAdd">+ Tilføj</button></div>
       <div id="photos" style="margin-top:10px"></div>
     </section>
     <section class="card">
-      <div class="card-head"><div><h2>Sange til DJ'en</h2><p class="hint">Første dans, must-plays og no-gos.</p></div><button class="addbtn" id="songAdd">+ Tilføj sang</button></div>
+      <div class="card-head"><h2>Sange til DJ'en</h2><button class="ghost" id="songAdd">+ Tilføj sang</button></div>
       <div class="tblwrap"><table class="tbl" id="songtbl"><thead><tr><th>Sang</th><th>Kunstner</th><th>Type</th><th style="width:30px"></th></tr></thead><tbody id="songs"></tbody></table></div>
     </section>
   </div>
@@ -847,12 +827,12 @@ window.addEventListener('unhandledrejection',e=>{ window.__errs.push('promise: '
 <!-- ============ GAVER ============ -->
 <section class="page" id="page-gaver" hidden>
   <section class="card" style="margin-top:20px">
-    <div class="card-head"><div><h2>Gaver og takkekort</h2><p class="hint">Hvem gav hvad – og om takkekortet er sendt.</p></div><div class="filters"><button class="fchip on" data-f="all">Alle</button><button class="fchip" data-f="open">Mangler takkekort</button><button class="addbtn" id="giftAdd">+ Tilføj gave</button></div></div>
+    <div class="card-head"><h2>Gaver og takkekort</h2><div class="filters"><button class="fchip on" data-f="all">Alle</button><button class="fchip" data-f="open">Mangler takkekort</button><button class="primary" id="giftAdd">+ Tilføj gave</button></div></div>
     <div class="chips" id="giftChips"></div>
     <div class="tblwrap"><table class="tbl" id="gifttbl"><thead><tr><th>Fra</th><th>Gave</th><th>Note</th><th class="c" style="width:90px">Takkekort sendt</th><th style="width:30px"></th></tr></thead><tbody id="gifts"></tbody></table></div>
   </section>
   <section class="card" style="margin-top:18px">
-    <div class="card-head"><div><h2>Ønskeseddel</h2><p class="hint">Det I ønsker jer – med link, ca. pris og hvem der har sagt, de tager den.</p></div><div class="filters"><button class="fchip on" data-f="all">Alle</button><button class="fchip" data-f="free">Ledige</button><button class="addbtn" id="wishAdd">+ Tilføj ønske</button></div></div>
+    <div class="card-head"><h2>Ønskeseddel</h2><div class="filters"><button class="fchip on" data-f="all">Alle</button><button class="fchip" data-f="free">Ledige</button><button class="primary" id="wishAdd">+ Tilføj ønske</button></div></div>
     <div class="chips" id="wishChips"></div>
     <div class="tblwrap"><table class="tbl" id="wishtbl"><thead><tr><th>Ønske</th><th>Hvor / link</th><th class="r" style="width:110px">Ca. pris</th><th>Reserveret af</th><th>Note</th><th style="width:30px"></th></tr></thead><tbody id="wishes"></tbody></table></div>
   </section>
@@ -860,7 +840,7 @@ window.addEventListener('unhandledrejection',e=>{ window.__errs.push('promise: '
 
 <!-- ============ NOTER ============ -->
 <section class="page" id="page-noter" hidden>
-  <div class="card-head" style="margin-top:20px;align-items:center"><div><h2>Noter</h2><p class="hint">Idéer, aftaler, ting I ikke må glemme.</p></div><div class="filters"><input class="search" id="nSearch" placeholder="Søg i noter…" aria-label="Søg"><button class="primary" id="noteAdd">+ Ny note</button></div></div>
+  <div class="card-head" style="margin-top:20px;align-items:center"><h2 class="sr">Noter</h2><div class="filters"><button class="primary" id="noteAdd">+ Ny note</button><input class="search" id="nSearch" placeholder="Søg i noter…" aria-label="Søg"></div></div>
   <div class="notes" id="notes"></div>
 </section>
 
@@ -890,7 +870,7 @@ window.addEventListener('unhandledrejection',e=>{ window.__errs.push('promise: '
   <div class="box" style="text-align:center"><h2>Hvem er du?</h2><p>Så kan I se, hvem der har rettet hvad.</p><div class="who-btns"><button id="whoA">Mie</button><button id="whoB">Adam</button></div></div>
 </div>
 <div class="modal" id="dietModal" role="dialog" aria-modal="true">
-  <div class="box" style="max-width:520px"><h2>Kost-liste til kokken</h2><p>Kuverter, børn og særlige hensyn – klar til at sende.</p><textarea id="dietText" readonly style="min-height:260px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px"></textarea><div class="row"><button type="button" class="ghost" id="dietClose">Luk</button><button type="button" class="primary" id="dietCopy">Kopiér</button></div></div>
+  <div class="box" style="max-width:520px"><h2>Kost-liste til kokken</h2><p>Kuverter, børn og særlige hensyn – klar til at sende.</p><textarea id="dietText" readonly style="min-height:260px;font-family:ui-monospace,Menlo,monospace;font-size:13px"></textarea><div class="row"><button type="button" class="ghost" id="dietClose">Luk</button><button type="button" class="primary" id="dietCopy">Kopiér</button></div></div>
 </div>
 <div class="cards" id="cards"></div>
 <div class="modal" id="bulkModal" role="dialog" aria-modal="true">
@@ -1219,25 +1199,21 @@ let WHO=''; try{ WHO=localStorage.getItem('bryllup.who')||sessionStorage.getItem
 function taskStats(){ const total=state.tasks.length, done=state.tasks.filter(t=>t.done).length; return {total,done}; }
 
 /* ---------- header / nav ---------- */
+/* 6 faner. Hver af de gamle sider findes stadig med sin egen adresse (#tidsplan, #gaver …), så gamle links og ændringsloggen virker */
+const TABS={overblik:['overblik'],opgaver:['tidsplan','noter'],budget:['budget','leverandorer'],gaester:['gaester','gaver'],bordplan:['bordplan'],dagen:['program','steder','indslag']};
+const PAGE_NAMES={overblik:'Overblik',budget:'Budget',gaester:'Gæsteliste',bordplan:'Bordplan',tidsplan:'Opgaver',program:'Program',steder:'Steder',leverandorer:'Leverandører',indslag:'Taler, foto og musik',gaver:'Gaver og ønsker',noter:'Noter'};
+const tabOf=p=>Object.keys(TABS).find(k=>TABS[k].includes(p)), lastSub={};
+function renderNav(){
+  const tab=tabOf(page); lastSub[tab]=page;
+  document.querySelectorAll('#nav a').forEach(a=>{ const k=a.dataset.tab, on=k===tab; a.href='#'+(on?TABS[k][0]:lastSub[k]||TABS[k][0]); a.classList.toggle('on',on); on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'); });
+  const subs=TABS[tab], ts=taskStats(), gs=guestStats(); const count={tidsplan:()=>ts.total-ts.done,noter:()=>state.notes.length,leverandorer:()=>state.vendors.length,gaester:()=>gs.total,gaver:()=>state.gifts.length+state.wishes.length}; const n=$('subnav'); n.hidden=subs.length<2;
+  n.innerHTML=subs.length<2?'':subs.map(p=>`<a href="#${p}"${p===page?' class="on" aria-current="page"':''}>${PAGE_NAMES[p]}${count[p]&&count[p]()?` <span>${count[p]()}</span>`:''}</a>`).join('');
+}
 function renderHeader(){
   $('nameA').textContent=state.nameA; $('nameB').textContent=state.nameB;
   $('date').value=state.date||'';
-  let d='–'; if(state.date){ const diff=daysUntil(state.date); d=diff===1?'1 dag':diff>0?`${knum(diff)} dage`:diff===0?'I dag!':diff===-1?'I går':`${knum(-diff)} dage siden`; }
-  $('days').textContent=d;
-  const t=totals(), gs=guestStats(), ts=taskStats(), st=seated();
-  $('nBudget').textContent = t.budget>0?pct(Math.max(0,t.net),t.budget):'';
-  $('nGuests').textContent = gs.yes+'/'+gs.total;
-  $('nSeat').textContent = `${seatedGuests()}/${gs.yes+gs.maybe}`; // placeret ud af forventede (ja + afventer)
-  $('nTasks').textContent = `${ts.total-ts.done} åbne`;
-  $('nNotes').textContent = state.notes.length;
-  $('nProg').textContent = state.program.length;
-  $('nVend').textContent = state.vendors.filter(v=>v.status==='booked').length+'/'+state.vendors.length;
-  $('nSpeech').textContent = state.speeches.length;
-  $('nGifts').textContent = state.gifts.length ? `${state.gifts.filter(g=>!g.thanked).length} mangler` : '';
   $('whoChip').textContent = WHO ? ownerName(WHO) : 'Hvem er du?';
-  const ch=state.places.find(x=>x.role==='Vielse'), pa=state.places.find(x=>x.role==='Fest');
-  $('venueLine').innerHTML = (ch||pa) ? `${ch?esc(ch.name):''}${ch&&pa?'<span class="arrow">→</span>':''}${pa?esc(pa.name):''}${(pa||ch)?.address?` · ${esc(((pa||ch).address.split(',').pop()||'').trim())}`:''}` : '';
-  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===page));
+  renderNav();
   document.title = `${state.nameA} & ${state.nameB}`;
   document.querySelectorAll('#bFilters .fchip[data-f="A"],#page-tidsplan .fchip[data-f="A"]').forEach(b=>b.textContent=state.nameA);
   document.querySelectorAll('#bFilters .fchip[data-f="B"],#page-tidsplan .fchip[data-f="B"]').forEach(b=>b.textContent=state.nameB);
@@ -1250,37 +1226,47 @@ function renderHeader(){
 function renderOverblik(){
   const diff = state.date?daysUntil(state.date):null;
   $('ovDays').textContent = diff==null?'–':diff<0?0:knum(diff);
-  $('ovDate').textContent = state.date ? (diff<0?`Bryllup den ${fmtLong(state.date)} – tillykke!`:diff===0?'Det er i dag – tillykke!':`til brylluppet den ${fmtLong(state.date)}`) : 'Sæt datoen øverst';
+  $('ovDate').textContent = state.date ? (diff<0?`Bryllup den ${fmtLong(state.date)} – tillykke!`:diff===0?'Det er i dag – tillykke!':`til brylluppet den ${fmtLong(state.date)}`) : 'Sæt datoen her';
   const t=totals(), gs=guestStats(), ts=taskStats(), st=seated();
   const none=!(t.budget>0), over=!none&&t.buffer<0;
   $('tiles').innerHTML = `
     <a class="tile" href="#budget"><div class="l">Budget</div><div class="v tab">${kr(t.net)}</div><div class="s">${t.contrib?`efter ${kr(t.contrib)} i bidrag · `:''}${t.budget>0?`${pct(Math.max(0,t.net),t.budget)} af rammen på ${kr(t.budget)}`:'Ingen ramme sat'}${none?'':over?' · <span style="color:var(--crit)">overskredet</span>':` · buffer ${kr(t.buffer)}`}</div><div class="mini"><span style="width:${Math.min(100,t.budget?Math.max(0,t.net)/t.budget*100:0)}%${over?';background:var(--crit)':''}"></span></div></a>
-    <a class="tile" href="#gaester"><div class="l">Gæster</div><div class="v tab">${gs.yes} <span style="font-size:15px;color:var(--muted)">har sagt ja</span></div><div class="s">${gs.total} inviteret · ${gs.maybe} afventer · ${gs.no} nej${gs.child?` · ${nKids(gs.child)}${kidsIn()?'':' (ikke regnet med)'}`:''}</div><div class="mini"><span style="width:${gs.total?gs.yes/gs.total*100:0}%"></span></div></a>
-    <a class="tile" href="#bordplan"><div class="l">Bordplan</div><div class="v tab">${seatedGuests()} <span style="font-size:15px;color:var(--muted)">af ${gs.yes+gs.maybe} placeret</span></div><div class="s">${seatTables().length} borde · ${state.tables.reduce((a,x)=>a+totalSeats(x),0)} pladser</div><div class="mini"><span style="width:${gs.yes+gs.maybe?Math.min(100,seatedGuests()/(gs.yes+gs.maybe)*100):0}%"></span></div></a>
-    <a class="tile" href="#tidsplan"><div class="l">Tidsplan</div><div class="v tab">${ts.done} <span style="font-size:15px;color:var(--muted)">af ${ts.total} opgaver</span></div><div class="s">${ts.total-ts.done} tilbage</div><div class="mini"><span style="width:${ts.total?ts.done/ts.total*100:0}%"></span></div></a>`;
-  const open = state.tasks.filter(x=>!x.done).sort((a,b)=>(a.due||'9999')<(b.due||'9999')?-1:1).slice(0,6);
+    <a class="tile" href="#gaester"><div class="l">Gæster</div><div class="v tab">${gs.yes} <small>har sagt ja</small></div><div class="s">${gs.total} inviteret · ${gs.maybe} afventer · ${gs.no} nej${gs.child?` · ${nKids(gs.child)}${kidsIn()?'':' (ikke regnet med)'}`:''}</div><div class="mini"><span style="width:${gs.total?gs.yes/gs.total*100:0}%"></span></div></a>
+    <a class="tile" href="#bordplan"><div class="l">Bordplan</div><div class="v tab">${seatedGuests()} <small>af ${gs.yes+gs.maybe} placeret</small></div><div class="s">${seatTables().length} borde · ${state.tables.reduce((a,x)=>a+totalSeats(x),0)} pladser</div><div class="mini"><span style="width:${gs.yes+gs.maybe?Math.min(100,seatedGuests()/(gs.yes+gs.maybe)*100):0}%"></span></div></a>
+    <a class="tile" href="#tidsplan"><div class="l">Opgaver</div><div class="v tab">${ts.done} <small>af ${ts.total} opgaver</small></div><div class="s">${ts.total-ts.done} tilbage</div><div class="mini"><span style="width:${ts.total?ts.done/ts.total*100:0}%"></span></div></a>`;
+  { const today=todayStr(), late=state.tasks.filter(x=>!x.done&&x.due&&x.due<today).length, idle=state.vendors.filter(v=>v.status==='idea').length, unseated=gs.yes+gs.maybe-seatedGuests(), noAddr=state.places.filter(p=>['Vielse','Reception','Fest'].includes(p.role)&&!p.address), thanks=state.gifts.filter(g=>!g.thanked).length, n=(k,en,fl)=>`<b>${k}</b> ${k===1?en:fl}`;
+    const L=[ late&&['bad',n(late,'opgave er over tiden','opgaver er over tiden'),'#tidsplan'], over&&['bad',`Budgettet er overskredet med <b>${kr(-t.buffer)}</b>`,'#budget'], none&&['','Sæt en samlet ramme for budgettet','#budget'],
+      idle>0&&['',n(idle,'leverandør er ikke kontaktet','leverandører er ikke kontaktet'),'#leverandorer','v:idea'], gs.maybe>0&&['',n(gs.maybe,'gæst har ikke svaret','gæster har ikke svaret'),'#gaester','g:maybe'], unseated>0&&['',n(unseated,'gæst har ingen plads ved bordet','gæster har ingen plads ved bordet'),'#bordplan'],
+      ...noAddr.map(p=>['',`${esc(p.name||p.role)} mangler adresse`,'#steder']), thanks>0&&['',n(thanks,'takkekort er ikke sendt','takkekort er ikke sendt'),'#gaver'] ].filter(Boolean);
+    $('ovNeed').innerHTML=L.slice(0,6).map(([c,h,to,f])=>`<li class="${c}"><a href="${to}"${f?` data-setf="${f}"`:''}><span>${h}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>`).join('')||'<li class="ok">Intet lige nu. Tag en kop kaffe.</li>'; }
+  const open = state.tasks.filter(x=>!x.done).sort((a,b)=>(a.due||'9999')<(b.due||'9999')?-1:1).slice(0,5);
   $('ovTasks').innerHTML = open.map(x=>{ const d=x.due?daysUntil(x.due):null; const cls=d==null?'':d<0?'late':d<=14?'soon':'';
-    return `<li class="${cls}"><span class="d"><b>${x.due?fmtDate(x.due):'–'}</b>${d==null?'':rel(d)}</span><span class="n">${esc(x.title)}${x.owner?`<span class="tag">${esc(ownerName(x.owner))}</span>`:''}</span><span></span></li>`; }).join('') || '<li><span></span><span class="n" style="color:var(--muted)">Alle opgaver er klaret 🎉</span><span></span></li>';
+    return `<li class="${cls}"><input type="checkbox" data-tick="${x.id}" aria-label="Klaret: ${esc(x.title)}"><span class="n">${esc(x.title)}<small>${[x.due?fmtDate(x.due):'uden dato',d==null?'':rel(d),ownerName(x.owner)].filter(Boolean).map(esc).join(' · ')}</small></span></li>`; }).join('') || '<li><span class="n" style="color:var(--muted)">Alle opgaver er klaret 🎉</span></li>';
   const church=state.places.find(x=>x.role==='Vielse'), recep=state.places.find(x=>x.role==='Reception'), party=state.places.find(x=>x.role==='Fest');
   { const pic=church?photoOf(church):''; $('ovHero').classList.toggle('pic',!!pic); const h=pic?`<img class="bg" src="${esc(pic)}" alt=""><span class="veil"></span>`:''; if($('ovPic').dataset.h!==h){ $('ovPic').dataset.h=h; $('ovPic').innerHTML=h; } }
   const cardPic=pl=> pl===church&&photo2Of(pl) || photoOf(pl); // kirkens første billede står allerede i hero
   const HOUSE='<div class="ph none" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 23 24 8l18 15M11 19v21h26V19M20 40V29h8v11"/><path d="M24 25.5s-4-2.4-4-5a2.2 2.2 0 0 1 4-1.2 2.2 2.2 0 0 1 4 1.2c0 2.6-4 5-4 5z" fill="currentColor" stroke="none"/></svg></div>';
-  const vcard=(pl,label)=> pl ? `<div class="venue">${cardPic(pl)?`<div class="ph"><img src="${esc(cardPic(pl))}" alt="${esc(pl.name)}"></div>`:HOUSE}<div class="l">${label}${pl.time?` · ${esc(pl.time)}`:''}</div><div class="n">${esc(pl.name)}</div><div class="a">${esc(pl.address)}</div><div class="links">${pl.address?`<a href="${mapsUrl(pl)}" target="_blank" rel="noopener">Kort</a>`:''}<a href="#steder">${pl.address?'Detaljer':'Tilføj adresse'}</a></div>${pl.note?`<div class="clamp">${esc(pl.note.split('\n')[0])}</div>`:''}</div>` : `<div class="venue"><div class="l">${label}</div><div class="n" style="color:var(--muted)">Ikke valgt endnu</div><div class="a"><a href="#steder">Tilføj under Steder</a></div></div>`;
+  const vcard=(pl,label,next)=> pl ? `<div class="venue">${cardPic(pl)?`<div class="ph"><img src="${esc(cardPic(pl))}" alt="${esc(pl.name)}"></div>`:HOUSE}<div class="l">${label}${pl.time?` · ${esc(pl.time)}`:''}</div><div class="n">${esc(pl.name)}</div><div class="a">${esc(pl.address)}</div><div class="links">${pl.address?`<a href="${mapsUrl(pl)}" target="_blank" rel="noopener">Kort</a>`:''}<a href="#steder">${pl.address?'Detaljer':'Tilføj adresse'}</a>${next}</div>${pl.note?`<div class="clamp">${esc(pl.note.split('\n')[0])}</div>`:''}</div>` : `<div class="venue"><div class="l">${label}</div><div class="n" style="color:var(--muted)">Ikke valgt endnu</div><div class="a"><a href="#steder">Tilføj under Steder</a></div></div>`;
   const q=pl=>encodeURIComponent(pl.name+', '+pl.address);
-  const arrow=(a,b)=>`<div class="between"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>${a&&b&&a.address&&b.address&&!/mangler/i.test(b.name)?`<a href="https://www.google.com/maps/dir/?api=1&origin=${q(a)}&destination=${q(b)}" target="_blank" rel="noopener" style="font-size:12px">Rute</a>`:''}</div>`;
-  $('venues').innerHTML = vcard(church,'Vielse') + arrow(church,recep) + vcard(recep,'Reception') + arrow(recep,party) + vcard(party,'Middag og fest');
-  const PAGE_NAMES={overblik:'Overblik',budget:'Budget',gaester:'Gæster',bordplan:'Bordplan',tidsplan:'Tidsplan',program:'Program',steder:'Steder',leverandorer:'Leverandører',indslag:'Taler & indslag',gaver:'Gaver',noter:'Noter'};
-  const log=[...state.log].reverse().slice(0,10);
-  $('ovChanges').innerHTML = log.map(l=>`<li><span class="d"><b>${esc(ownerName(l.who)||'?')}</b>${ago(l.t)}</span><span class="n"><a href="#${l.page}" style="text-decoration:none;color:inherit">${esc(PAGE_NAMES[l.page]||l.page)}</a>${l.label?`<small>${esc(l.label)}</small>`:''}</span><span></span></li>`).join('')
-    || '<li><span></span><span class="n" style="color:var(--muted)">Ingen ændringer endnu.</span><span></span></li>';
-  const notes = [...state.notes].sort((a,b)=>(b.pin-a.pin)||(b.updated-a.updated)).slice(0,4);
-  $('ovNotes').innerHTML = notes.map(n=>`<li><span class="d"><b>${n.pin?'📌':''}</b>${esc(ownerName(n.who))}</span><span class="n">${esc(n.title||'(uden titel)')}<small>${esc(n.body.split('\n')[0].slice(0,90))}</small></span><span></span></li>`).join('') || '<li><span></span><span class="n" style="color:var(--muted)">Ingen noter endnu.</span><span></span></li>';
+  const route=(a,b)=>a&&b&&a.address&&b.address&&!/mangler/i.test(b.name)?`<a href="https://www.google.com/maps/dir/?api=1&origin=${q(a)}&destination=${q(b)}" target="_blank" rel="noopener">Rute videre</a>`:'';
+  $('venues').innerHTML = vcard(church,'Vielse',route(church,recep)) + vcard(recep,'Reception',route(recep,party)) + vcard(party,'Middag og fest','');
+  const log=[...state.log].reverse().slice(0,5);
+  $('ovChanges').innerHTML = log.map(l=>`<li><span class="n"><a href="#${l.page}">${esc(l.label||PAGE_NAMES[l.page]||l.page)}</a><small>${esc(ownerName(l.who)||'?')} · ${esc(PAGE_NAMES[l.page]||l.page)} · ${ago(l.t)}</small></span></li>`).join('')
+    || '<li><span class="n" style="color:var(--muted)">Ingen ændringer endnu.</span></li>';
+  const notes = [...state.notes].sort((a,b)=>(b.pin-a.pin)||(b.updated-a.updated)).slice(0,5);
+  $('ovNotes').innerHTML = notes.map(n=>`<li><span class="n"><a href="#noter">${esc(n.title||'(uden titel)')}</a><small>${esc(n.body.split('\n')[0].slice(0,90))}</small></span></li>`).join('') || '<li><span class="n" style="color:var(--muted)">Ingen noter endnu.</span></li>';
 }
 
 /* På telefon viser lange lister én linje pr. række; pilen folder resten ud. OPEN huskes kun, mens siden er åben */
 const OPEN=new Set();
 const moreCell=id=>`<td class="c-more"><button data-more="${id}" aria-expanded="${OPEN.has(id)}" aria-label="Vis eller skjul detaljer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></td>`;
-document.addEventListener('click',e=>{ const b=e.target.closest('[data-more]'); if(!b) return; const id=b.dataset.more, on=!OPEN.has(id); on?OPEN.add(id):OPEN.delete(id); b.closest('tr').classList.toggle('open',on); b.setAttribute('aria-expanded',on); });
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-more]'); if(!b) return; const id=b.dataset.more, on=!OPEN.has(id); on?OPEN.add(id):OPEN.delete(id); const er=b.closest('.erow'); if(er){ PAGES[page](); document.querySelector(`.erow [data-more="${id}"]`)?.focus({preventScroll:true}); return; } b.closest('tr').classList.toggle('open',on); b.setAttribute('aria-expanded',on); });
+// genveje fra overblikket: filter på gæster/leverandører, og hak på en opgave
+document.addEventListener('click',e=>{ const a=e.target.closest('[data-setf]'); if(!a) return; const [k,f]=a.dataset.setf.split(':'); ui[k==='g'?'gFilter':'vFilter']=f; if(k==='g'){ ui.gSearch=''; $('gSearch').value=''; } document.querySelectorAll((k==='g'?'#page-gaester':'#page-leverandorer')+' .fchip').forEach(c=>c.classList.toggle('on',c.dataset.f===f)); });
+document.addEventListener('change',e=>{ const id=e.target.dataset?.tick; if(!id) return; const t=state.tasks.find(x=>x.id===id); if(!t) return; t.done=true; t.u=Date.now(); commit('full',t.title); toast(`«${t.title}» er klaret`,()=>{ t.done=false; t.u=Date.now(); commit('full',t.title); }); });
+// fra søgningen direkte til den rigtige række
+document.addEventListener('click',e=>{ const a=e.target.closest('[data-oid]'); if(!a) return; const id=a.dataset.oid; OPEN.add(id); ui.gFilter=ui.vFilter=ui.bFilter='all'; ui.tFilter='all'; ui.gSearch=ui.nSearch=''; $('gSearch').value=$('nSearch').value=''; document.querySelectorAll('#bFilters,#page-gaester .filters,#page-leverandorer .filters,#page-tidsplan .filters').forEach(b=>b.querySelectorAll('.fchip').forEach(c=>c.classList.toggle('on',c.dataset.f==='all')));
+  setTimeout(()=>{ render(); const row=document.querySelector(`.page:not([hidden]) [data-id="${id}"]`); if(row){ row.scrollIntoView({block:'center'}); row.classList.add('hit'); setTimeout(()=>row.classList.remove('hit'),1800); } },80); });
 function sortMark(th,key,dir){ const on=th.dataset.s===key; th.classList.toggle('on',on); th.classList.toggle('asc',on&&dir>0); }
 
 /* ---------- BUDGET ---------- */
@@ -1392,11 +1378,12 @@ function refreshBudgetLight(){
 }
 
 /* ---------- GÆSTER ---------- */
+const chipCounts=(sel,o)=>Object.entries(o).forEach(([k,n])=>{ const b=document.querySelector(`${sel} .fchip[data-f="${k}"]`); if(b) b.dataset.n=n; }); // antal står i selve filterknappen
 const peek=g=>[sideName(g.side),g.rel,g.child?'barn':'',g.stay?'overnatter':'',g.diet].filter(Boolean).join(' · ');
 function guestRows(){
   const q=ui.gSearch.toLowerCase();
   let list=state.guests_list.filter(g=>{ if(q&&!(g.name+' '+g.rel+' '+g.diet+' '+g.note).toLowerCase().includes(q)) return false;
-    if(ui.gFilter==='kids') return !!g.child;
+    if(ui.gFilter==='kids') return !!g.child; if(ui.gFilter==='stay') return !!g.stay&&g.rsvp!=='no';
     if(['yes','maybe','no'].includes(ui.gFilter)) return g.rsvp===ui.gFilter; if(ui.gFilter==='A'||ui.gFilter==='B') return g.side===ui.gFilter||g.side==='AB'; return true; });
   const order={yes:0,maybe:1,no:2};
   const byName=(a,b)=>a.name.localeCompare(b.name,'da'); const so={A:0,B:1,AB:2}, sx={f:0,m:1,'':2};
@@ -1405,7 +1392,7 @@ function guestRows(){
 }
 function renderGuests(){
   const gs=guestStats();
-  $('gChips').innerHTML=`<span class="stpill"><b>${gs.total}</b> inviteret</span><span class="stpill st-yes"><b>${gs.yes}</b> ja</span><span class="stpill st-maybe"><b>${gs.maybe}</b> afventer</span><span class="stpill st-no"><b>${gs.no}</b> nej</span><span class="stpill${kidsIn()?'':' st-maybe'}"><b>${gs.child}</b> ${gs.child===1?'barn':'børn'}${kidsIn()?'':' – ikke regnet med'}</span><span class="stpill"><b>${gs.stay}</b> overnatter</span><span class="stpill"><b>${gs.f}</b> kvinder · <b>${gs.m}</b> mænd</span><span class="stpill"><b>${gs.diet}</b> særlig kost</span>`;
+  renderGuests_chipsOnly();
   const list=guestRows();
   $('grows').innerHTML=list.map(g=>`<tr data-id="${g.id}" class="${OPEN.has(g.id)?'open ':''}${!kidsIn()&&g.child?'excl':''}"${!kidsIn()&&g.child?' title="Barn – regnes ikke med, mens planen er uden børn"':''}>
     <td class="c-name" data-l="Navn"><input data-f="name" value="${esc(g.name)}" placeholder="Navn" aria-label="Navn"><span class="peek">${esc(peek(g))}</span></td>
@@ -1534,7 +1521,7 @@ function drawPlan(){
 }
 function renderTlists(){
   $('tlists').innerHTML = seatTables().map(t=>{ const names=t.seatMap.map((id,i)=>id?`<li${outOfPlan(id)?' class="excl"':''}>${esc(guestName(id))}${outOfPlan(id)?' <small>barn – ikke talt med</small>':''}</li>`:'').filter(Boolean).join('');
-    return `<div class="tlist"><h3>${esc(t.name)} <small style="color:var(--muted);font-family:Karla,sans-serif;font-size:12px">${seatedAt(t)}/${totalSeats(t)}</small></h3>${names?`<ol>${names}</ol>`:'<div class="e">Ingen placeret endnu</div>'}</div>`; }).join('');
+    return `<div class="tlist"><h3>${esc(t.name)} <small style="color:var(--muted);font-family:Karla,sans-serif;font-size:13px">${seatedAt(t)}/${totalSeats(t)}</small></h3>${names?`<ol>${names}</ol>`:'<div class="e">Ingen placeret endnu</div>'}</div>`; }).join('');
 }
 function planData(){ return JSON.parse(JSON.stringify({tables:state.tables})); } // versioner gemmer kun bordene (inkl. loungeborde) og placeringerne – rum, områder og døre er fælles for alle versioner
 function versionStats(d){ const seated=(d.tables||[]).reduce((a,t)=>a+(t.lounge?0:(t.seatMap||[]).filter(x=>x&&x!=='A'&&x!=='B').length),0); const cap=(d.tables||[]).reduce((a,t)=>a+(t.lounge?0:(t.type==='long'?t.seats*2+(t.ends?2:0):t.seats)),0); return {seated,cap,tables:(d.tables||[]).filter(t=>!t.lounge).length}; }
@@ -1625,34 +1612,34 @@ async function shrinkImage(file){ const url=URL.createObjectURL(file); try{ cons
     let w=Math.min(900,im.naturalWidth), out=''; const c=document.createElement('canvas');
     for(let q=.75;;){ c.width=w; c.height=Math.round(w*im.naturalHeight/im.naturalWidth); const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height); out=c.toDataURL('image/jpeg',q);
       if(out.length<130000||w<300) return out; if(q>.5) q-=.12; else w=Math.round(w*.8); } } finally{ URL.revokeObjectURL(url); } } // højst ca. 130 kB, så hvert gem stadig er hurtigt
+const erowHead=(id,pic,title,sub,right)=>`<div class="ehead"><button class="esum" data-more="${id}" aria-expanded="${OPEN.has(id)}">${pic}<span class="etxt"><b>${title}</b><small>${sub}</small></span></button>${right}<button class="echev" data-more="${id}" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>`;
 function renderPlaces(){
   const order={Vielse:0,Reception:1,Fest:2,Overnatning:3,Andet:4};
   const list=[...state.places].sort((a,b)=>order[a.role]-order[b.role]);
-  $('places').innerHTML=list.map(pl=>`<div class="ecard" data-id="${pl.id}">
-    ${photoOf(pl)?`<div class="ph${photo2Of(pl)?' two':''}"><img src="${esc(photoOf(pl))}" alt="${esc(pl.name)}">${photo2Of(pl)?`<img src="${esc(photo2Of(pl))}" alt="${esc(pl.name)} – indvendig">`:''}</div>`:''}
-    <div class="h"><input class="t" data-f="name" value="${esc(pl.name)}" placeholder="Navn på sted" aria-label="Navn"><select class="role sel" data-f="role" aria-label="Rolle">${opts(ROLES,pl.role,x=>x)}</select><button class="iconbtn" data-del="1" aria-label="Slet sted">${svgX}</button></div>
-    <div class="f"><label>Adresse</label><input data-f="address" value="${esc(pl.address)}" placeholder="Vej, postnr. by"><label>Tid</label><input data-f="time" value="${esc(pl.time)}" placeholder="13:00 / fra 14:00"><label>Kontakt</label><input data-f="contact" value="${esc(pl.contact)}" placeholder="Navn"><label>Telefon</label><input data-f="phone" value="${esc(pl.phone)}" placeholder="12 34 56 78"><label>Link</label><input data-f="url" value="${esc(pl.url)}" placeholder="https://…"><label>Billede</label>${picField(pl,'photo','URL eller filnavn i repoet')}<label>Billede 2</label>${picField(pl,'photo2','valgfrit')}</div>
+  $('places').innerHTML=list.map(pl=>`<div class="erow${OPEN.has(pl.id)?' open':''}" data-id="${pl.id}">
+    ${erowHead(pl.id, photoOf(pl)?`<img class="ethumb" src="${esc(photoOf(pl))}" alt="">`:'<span class="ethumb none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0 1 13 0c0 5-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/></svg></span>', esc(pl.name||'Nyt sted'), [pl.role,pl.time,pl.address||'adresse mangler'].filter(Boolean).map(esc).join(' · '), `<span class="links">${pl.address?`<a href="${mapsUrl(pl)}" target="_blank" rel="noopener">Kort</a>`:''}${pl.url?`<a href="${esc(pl.url)}" target="_blank" rel="noopener">Hjemmeside</a>`:''}${pl.phone?`<a href="tel:${esc(pl.phone.replace(/\s/g,''))}">Ring</a>`:''}</span>`)}
+    ${OPEN.has(pl.id)?'':pl.note?`<p class="enote">${esc(pl.note)}</p>`:''}
+    <div class="ebody"${OPEN.has(pl.id)?'':' hidden'}><div class="f"><label>Navn</label><input class="t" data-f="name" value="${esc(pl.name)}" placeholder="Navn på sted" aria-label="Navn"><label>Type</label><select class="sel" data-f="role" aria-label="Rolle">${opts(ROLES,pl.role,x=>x)}</select>
+    <label>Adresse</label><input data-f="address" value="${esc(pl.address)}" placeholder="Vej, postnr. by"><label>Tid</label><input data-f="time" value="${esc(pl.time)}" placeholder="13:00 / fra 14:00"><label>Kontakt</label><input data-f="contact" value="${esc(pl.contact)}" placeholder="Navn"><label>Telefon</label><input data-f="phone" value="${esc(pl.phone)}" placeholder="12 34 56 78"><label>Link</label><input data-f="url" value="${esc(pl.url)}" placeholder="https://…"><label>Billede</label>${picField(pl,'photo','URL eller filnavn i repoet')}<label>Billede 2</label>${picField(pl,'photo2','valgfrit')}</div>
     <textarea data-f="note" placeholder="Aftaler, praktisk, spørgsmål…">${esc(pl.note)}</textarea>
-    <div class="links">${pl.address?`<a href="${mapsUrl(pl)}" target="_blank" rel="noopener">Kort</a>`:''}${pl.url?`<a href="${esc(pl.url)}" target="_blank" rel="noopener">Hjemmeside</a>`:''}${pl.phone?`<a href="tel:${esc(pl.phone.replace(/\s/g,''))}">Ring</a>`:''}</div></div>`).join('')
+    <button class="linkbtn danger" data-del="1">Slet sted</button></div></div>`).join('')
     ||'<p class="empty">Ingen steder endnu.</p>';
   const church=state.places.find(x=>x.role==='Vielse'), party=state.places.find(x=>x.role==='Fest');
   const recep=state.places.find(x=>x.role==='Reception'&&x.name&&x.address&&!/mangler/i.test(x.name));
   const rl=$('routeLink'); if(church&&party){ rl.hidden=false; rl.href=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(church.name+', '+church.address)}&destination=${encodeURIComponent(party.name+', '+party.address)}${recep?`&waypoints=${encodeURIComponent(recep.name+', '+recep.address)}`:''}`; } else rl.hidden=true;
-  const stay=state.guests_list.filter(g=>g.stay&&g.rsvp!=='no');
-  $('stayList').innerHTML = stay.length ? `<b>${stay.length}</b> skal overnatte: ${stay.map(g=>esc(g.name)+(g.rsvp==='maybe'?' <span class="tag">afventer</span>':'')).join(', ')}` : '<span style="color:var(--muted)">Ingen har hak i overnatning endnu.</span>';
 }
 
 /* ---------- LEVERANDØRER ---------- */
 const VSTATUS={idea:'Ikke kontaktet',contacted:'I dialog',booked:'Booket'};
+const vendorSub=v=>[v.name?v.cat:'',v.contact,v.agreed?'aftalt: '+v.agreed:'',v.missing?'mangler: '+v.missing:'',v.note.split('\n')[0]].filter(Boolean).join(' · ')||'intet noteret endnu';
 function renderVendors(){
-  const c={idea:0,contacted:0,booked:0}; state.vendors.forEach(v=>c[v.status]++);
-  $('vChips').innerHTML=`<span class="stpill"><b>${state.vendors.length}</b> leverandører</span><span class="stpill st-yes"><b>${c.booked}</b> booket</span><span class="stpill st-maybe"><b>${c.contacted}</b> i dialog</span><span class="stpill"><b>${c.idea}</b> ikke kontaktet</span>`;
+  renderVendors_chips();
   const list=state.vendors.filter(v=>ui.vFilter==='all'||v.status===ui.vFilter);
-  $('vendors').innerHTML=list.map(v=>`<div class="ecard ${v.status}" data-id="${v.id}">
-    <div class="h"><input class="t" data-f="name" value="${esc(v.name)}" placeholder="${esc(v.cat||'Leverandør')}" aria-label="Navn"><select class="role sel st-${v.status==='booked'?'yes':v.status==='contacted'?'maybe':'idea'}" data-f="status" aria-label="Status">${opts(Object.keys(VSTATUS),v.status,x=>VSTATUS[x])}</select><button class="iconbtn" data-del="1" aria-label="Slet leverandør">${svgX}</button></div>
-    <div class="f"><label>Kategori</label><input data-f="cat" value="${esc(v.cat)}" placeholder="Fotograf, DJ, blomster…"><label>Kontakt</label><input data-f="contact" value="${esc(v.contact)}" placeholder="Navn"><label>Telefon</label><input data-f="phone" value="${esc(v.phone)}" placeholder="12 34 56 78"><label>E-mail</label><input data-f="email" value="${esc(v.email)}" placeholder="navn@firma.dk"><label>Aftalt</label><input data-f="agreed" value="${esc(v.agreed)}" placeholder="Hvad er på plads?"><label>Mangler</label><input data-f="missing" value="${esc(v.missing)}" placeholder="Hvad udestår?"></div>
+  $('vendors').innerHTML=list.map(v=>`<div class="erow${OPEN.has(v.id)?' open':''}" data-id="${v.id}">
+    ${erowHead(v.id,'',esc(v.name||v.cat||'Ny leverandør'),esc(vendorSub(v)),`<span class="links">${v.phone?`<a href="tel:${esc(v.phone.replace(/\s/g,''))}">Ring</a>`:''}${v.email?`<a href="mailto:${esc(v.email)}">Skriv</a>`:''}</span><select class="sel vst st-${v.status==='booked'?'yes':v.status==='contacted'?'maybe':'idea'}" data-f="status" aria-label="Status">${opts(Object.keys(VSTATUS),v.status,x=>VSTATUS[x])}</select>`)}
+    <div class="ebody"${OPEN.has(v.id)?'':' hidden'}><div class="f"><label>Navn</label><input class="t" data-f="name" value="${esc(v.name)}" placeholder="${esc(v.cat||'Leverandør')}" aria-label="Navn"><label>Kategori</label><input data-f="cat" value="${esc(v.cat)}" placeholder="Fotograf, DJ, blomster…"><label>Kontakt</label><input data-f="contact" value="${esc(v.contact)}" placeholder="Navn"><label>Telefon</label><input data-f="phone" value="${esc(v.phone)}" placeholder="12 34 56 78"><label>E-mail</label><input data-f="email" value="${esc(v.email)}" placeholder="navn@firma.dk"><label>Aftalt</label><input data-f="agreed" value="${esc(v.agreed)}" placeholder="Hvad er på plads?"><label>Mangler</label><input data-f="missing" value="${esc(v.missing)}" placeholder="Hvad udestår?"></div>
     <textarea data-f="note" placeholder="Priser, tilbud, noter…">${esc(v.note)}</textarea>
-    <div class="links">${v.phone?`<a href="tel:${esc(v.phone.replace(/\s/g,''))}">Ring</a>`:''}${v.email?`<a href="mailto:${esc(v.email)}">Skriv</a>`:''}</div></div>`).join('')
+    <button class="linkbtn danger" data-del="1">Slet leverandør</button></div></div>`).join('')
     ||`<p class="empty">${state.vendors.length?'Ingen matcher filteret.':'Ingen leverandører endnu.'}</p>`;
 }
 
@@ -1701,8 +1688,7 @@ function fmtStamp(ms){ const d=new Date(ms); return `${d.getDate()}. ${MONTHS[d.
 /* ---------- orchestration ---------- */
 const PAGES={overblik:renderOverblik,budget:renderBudget,gaester:renderGuests,bordplan:renderSeating,tidsplan:renderTasks,program:renderProgram,steder:renderPlaces,leverandorer:renderVendors,indslag:renderIndslag,gaver:renderGifts,noter:renderNotes};
 function render(){ renderHeader(); PAGES[page](); }
-function route(){ const h=(location.hash||'#overblik').slice(1); page=PAGES[h]?h:'overblik'; document.body.dataset.page=page; document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!=='page-'+page); ui.selGuest=null; ui.sel=null; render(); window.scrollTo({top:0});
-  { const nav=$('nav'), a=nav.querySelector('.on'); if(a) nav.scrollLeft=a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2; } } // den aktive fane skal altid kunne ses
+function route(){ const h=(location.hash||'#overblik').slice(1); page=PAGES[h]?h:TABS[h]?TABS[h][0]:'overblik'; document.body.dataset.page=page; document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!=='page-'+page); ui.selGuest=null; ui.sel=null; render(); window.scrollTo({top:0}); { const n=$('subnav'), a=n.querySelector('.on'); if(a) n.scrollLeft=a.offsetLeft-20; } }
 window.addEventListener('hashchange',route);
 function logChange(label){ const now=Date.now(); const last=state.log[state.log.length-1]; label=(label||'').trim().slice(0,60);
   if(last && last.who===WHO && last.page===page && last.label===label && now-last.t<10*60000){ last.t=now; return; }
@@ -1750,7 +1736,8 @@ $('guestsAuto').addEventListener('change',e=>{ const n=guestCount(); state.guest
 bindEdits($('grows'), ()=>state.guests_list, (g,f,el,row)=>{ row.querySelector('.peek').textContent=peek(g); if(f==='rsvp'){ const was=(el.className.match(/st-(\w+)/)||[])[1]; el.className='sel rsvp st-'+g.rsvp;
   if(g.rsvp==='no'){ const spot=seated().get(g.id); unseat(g.id); if(spot) toast(`${g.name||'Gæsten'} har mistet sin plads ved ${spot.table.name}`,()=>{ g.rsvp=was||'yes'; g.u=Date.now(); const t=state.tables.find(t=>t.id===spot.table.id); if(t&&!t.seatMap[spot.seat]&&spot.seat<t.seatMap.length&&!seated().has(g.id)){ t.seatMap[spot.seat]=g.id; t.u=Date.now(); } commit('full',`${g.name}: svar fortrudt`); }); } } if(f==='name'&&!g.sex){ const gs=guessSex(g.name); if(gs){ g.sex=gs; const sel=row.querySelector('[data-f="sex"]'); if(sel) sel.value=gs; } } return 'none'; });
 $('grows').addEventListener('input',e=>{ const f=e.target.dataset.f; if(['rsvp','child','diet','sex','stay'].includes(f)) renderGuests_chipsOnly(); });
-function renderGuests_chipsOnly(){ const gs=guestStats(); $('gChips').innerHTML=`<span class="stpill"><b>${gs.total}</b> inviteret</span><span class="stpill st-yes"><b>${gs.yes}</b> ja</span><span class="stpill st-maybe"><b>${gs.maybe}</b> afventer</span><span class="stpill st-no"><b>${gs.no}</b> nej</span><span class="stpill${kidsIn()?'':' st-maybe'}"><b>${gs.child}</b> ${gs.child===1?'barn':'børn'}${kidsIn()?'':' – ikke regnet med'}</span><span class="stpill"><b>${gs.stay}</b> overnatter</span><span class="stpill"><b>${gs.f}</b> kvinder · <b>${gs.m}</b> mænd</span><span class="stpill"><b>${gs.diet}</b> særlig kost</span>`; }
+function renderGuests_chipsOnly(){ const gs=guestStats(); chipCounts('#page-gaester',{all:gs.total,yes:gs.yes,maybe:gs.maybe,no:gs.no,kids:gs.child,stay:state.guests_list.filter(g=>g.stay&&g.rsvp!=='no').length});
+  $('gChips').innerHTML=`<span class="stpill"><b>${gs.f}</b> kvinder · <b>${gs.m}</b> mænd</span><span class="stpill"><b>${gs.diet}</b> særlig kost</span>${!kidsIn()&&gs.child?`<span class="stpill st-maybe"><b>${gs.child}</b> ${gs.child===1?'barn':'børn'} er ikke regnet med</span>`:''}`; }
 $('grows').addEventListener('click',e=>{ const row=e.target.closest('tr[data-id]'); if(row&&e.target.closest('[data-del]')){ const g=state.guests_list.find(x=>x.id===row.dataset.id); const spot=seated().get(g.id); unseat(g.id);
     delWithUndo(()=>state.guests_list,g.id,g.name,()=>{ const t=spot&&state.tables.find(x=>x.id===spot.table.id); if(t&&spot.seat<t.seatMap.length&&!t.seatMap[spot.seat]&&!seated().has(g.id)){ t.seatMap[spot.seat]=g.id; t.u=Date.now(); } }); } });
 $('gAdd').addEventListener('click',()=>{ const g={id:uid(),name:'',side:'AB',rel:'',rsvp:'maybe',child:false,diet:'',sex:'',note:''}; state.guests_list.push(g); OPEN.add(g.id); ui.gFilter='all'; ui.gSearch=''; $('gSearch').value=''; document.querySelectorAll('#page-gaester .fchip').forEach(c=>c.classList.toggle('on',c.dataset.f==='all')); commit(); const tr=$('grows').querySelector(`tr[data-id="${g.id}"]`); tr.querySelector('[data-f="name"]').focus(); tr.scrollIntoView({block:'nearest'}); });
@@ -1931,13 +1918,13 @@ $('places').addEventListener('click',e=>{ const row=e.target.closest('[data-id]'
   if(rm){ set(rm.dataset.picdel,'','Billedet er fjernet'); return; }
   const inp=document.createElement('input'); inp.type='file'; inp.accept='image/*'; inp.id='picFile'; inp.hidden=true; $('picFile')?.remove(); document.body.appendChild(inp);
   inp.addEventListener('change',async()=>{ const f=inp.files[0]; inp.remove(); if(!f) return; try{ set(pick.dataset.pic,await shrinkImage(f),'Billedet er gemt'); }catch(err){ toast('Kunne ikke læse billedet'); } }); inp.click(); });
-$('placeAdd').addEventListener('click',()=>{ const x={id:uid(),name:'',role:'Andet',address:'',time:'',contact:'',phone:'',url:'',note:''}; state.places.push(x); commit('full','nyt sted'); $('places').querySelector(`[data-id="${x.id}"] .t`).focus(); });
+$('placeAdd').addEventListener('click',()=>{ const x={id:uid(),name:'',role:'Andet',address:'',time:'',contact:'',phone:'',url:'',note:''}; state.places.push(x); OPEN.add(x.id); commit('full','nyt sted'); $('places').querySelector(`[data-id="${x.id}"] .t`).focus(); });
 $('copyAddr').addEventListener('click',()=>{ const txt=state.places.filter(p=>p.role!=='Andet'||p.name).map(p=>`${p.role}: ${p.name}${p.address?', '+p.address:''}${p.time?' – '+p.time:''}`).join('\n'); navigator.clipboard?.writeText(txt).then(()=>toast('Adresser kopieret')).catch(()=>toast('Kunne ikke kopiere')); });
 
-bindEdits($('vendors'), ()=>state.vendors, (v,f,el)=>{ if(f==='status'){ el.className='role sel st-'+(v.status==='booked'?'yes':v.status==='contacted'?'maybe':'idea'); el.closest('.ecard').className='ecard '+v.status; renderVendors_chips(); } return 'none'; });
-function renderVendors_chips(){ const c={idea:0,contacted:0,booked:0}; state.vendors.forEach(v=>c[v.status]++); $('vChips').innerHTML=`<span class="stpill"><b>${state.vendors.length}</b> leverandører</span><span class="stpill st-yes"><b>${c.booked}</b> booket</span><span class="stpill st-maybe"><b>${c.contacted}</b> i dialog</span><span class="stpill"><b>${c.idea}</b> ikke kontaktet</span>`; }
+bindEdits($('vendors'), ()=>state.vendors, (v,f,el)=>{ if(f==='status'){ el.className='sel vst st-'+(v.status==='booked'?'yes':v.status==='contacted'?'maybe':'idea'); renderVendors_chips(); } const h=el.closest('.erow'); h.querySelector('.etxt b').textContent=v.name||v.cat||'Ny leverandør'; h.querySelector('.etxt small').textContent=vendorSub(v); return 'none'; });
+function renderVendors_chips(){ const c={idea:0,contacted:0,booked:0}; state.vendors.forEach(v=>c[v.status]++); chipCounts('#page-leverandorer',{all:state.vendors.length,...c}); }
 $('vendors').addEventListener('click',e=>{ const row=e.target.closest('[data-id]'); if(row&&e.target.closest('[data-del]')){ const x=state.vendors.find(y=>y.id===row.dataset.id); delWithUndo(()=>state.vendors,x.id,x.name||x.cat||'Leverandør'); } });
-$('vendorAdd').addEventListener('click',()=>{ ui.vFilter='all'; document.querySelectorAll('#page-leverandorer .fchip').forEach(c=>c.classList.toggle('on',c.dataset.f==='all')); const x={id:uid(),name:'',cat:'',status:'idea',contact:'',phone:'',email:'',agreed:'',missing:'',note:''}; state.vendors.push(x); commit('full','ny leverandør'); $('vendors').querySelector(`[data-id="${x.id}"] .t`).focus(); });
+$('vendorAdd').addEventListener('click',()=>{ ui.vFilter='all'; document.querySelectorAll('#page-leverandorer .fchip').forEach(c=>c.classList.toggle('on',c.dataset.f==='all')); const x={id:uid(),name:'',cat:'',status:'idea',contact:'',phone:'',email:'',agreed:'',missing:'',note:''}; state.vendors.push(x); OPEN.add(x.id); commit('full','ny leverandør'); $('vendors').querySelector(`[data-id="${x.id}"] .t`).focus(); });
 bindFilters($('page-leverandorer').querySelector('.filters'),'vFilter',renderVendors);
 
 bindEdits($('speeches'), ()=>state.speeches, (x,f,el,row)=>{ if(f==='minutes'||f==='done'){ const tot=state.speeches.reduce((a,y)=>a+(+y.minutes||0),0); $('speechSum').textContent=`${state.speeches.length} indslag · ca. ${tot} minutter i alt · ${state.speeches.filter(y=>y.done).length} aftalt`; } return 'none'; });
@@ -1969,21 +1956,21 @@ new MutationObserver(()=>{ document.querySelectorAll('.note textarea,.ecard text
 
 /* ---------- global search ---------- */
 function searchAll(q){ q=q.trim().toLowerCase(); if(q.length<2) return []; const hit=(...f)=>f.some(x=>String(x||'').toLowerCase().includes(q)); const R=[];
-  state.items.forEach(i=>{ if(hit(i.name,i.note,i.supplier)) R.push({page:'budget',what:'Budget',title:i.name,sub:`${kr(plannedOf(i))} · ${i.note||i.supplier||''}`}); });
-  state.contribs.forEach(x=>{ if(hit(x.from,x.note)) R.push({page:'budget',what:'Bidrag',title:x.from||'(uden navn)',sub:kr(x.amount)}); });
-  state.guests_list.forEach(g=>{ if(hit(g.name,g.rel,g.diet,g.note)) R.push({page:'gaester',what:'Gæst',title:g.name,sub:`${sideName(g.side)} · ${RSVP[g.rsvp]}${g.diet?' · '+g.diet:''}`}); });
-  state.vendors.forEach(v=>{ if(hit(v.name,v.cat,v.contact,v.agreed,v.missing,v.note)) R.push({page:'leverandorer',what:'Leverandør',title:v.name||v.cat,sub:`${VSTATUS[v.status]}${v.contact?' · '+v.contact:''}`}); });
-  state.tasks.forEach(t=>{ if(hit(t.title)) R.push({page:'tidsplan',what:'Opgave',title:t.title,sub:`${t.due?fmtDate(t.due):''}${t.done?' · klaret':''}`}); });
-  state.program.forEach(p=>{ if(hit(p.title,p.desc)) R.push({page:'program',what:'Program',title:`${p.time} ${p.title}`,sub:p.desc}); });
-  state.places.forEach(p=>{ if(hit(p.name,p.address,p.note,p.contact)) R.push({page:'steder',what:'Sted',title:p.name,sub:p.address}); });
-  state.speeches.forEach(x=>{ if(hit(x.who,x.what,x.note)) R.push({page:'indslag',what:'Indslag',title:`${x.who} – ${x.what}`,sub:x.when}); });
-  state.songs.forEach(x=>{ if(hit(x.title,x.artist)) R.push({page:'indslag',what:'Sang',title:x.title,sub:x.artist}); });
-  state.gifts.forEach(x=>{ if(hit(x.from,x.gift,x.note)) R.push({page:'gaver',what:'Gave',title:`${x.from} – ${x.gift}`,sub:x.thanked?'takkekort sendt':'mangler takkekort'}); });
-  state.wishes.forEach(x=>{ if(hit(x.text,x.note,x.by)) R.push({page:'gaver',what:'Ønske',title:x.text,sub:x.by?'reserveret af '+x.by:'ledig'}); });
-  state.notes.forEach(n=>{ if(hit(n.title,n.body)) R.push({page:'noter',what:'Note',title:n.title||'(uden titel)',sub:n.body.split('\n')[0].slice(0,80)}); });
+  state.items.forEach(i=>{ if(hit(i.name,i.note,i.supplier)) R.push({id:i.id,page:'budget',what:'Budget',title:i.name,sub:`${kr(plannedOf(i))} · ${i.note||i.supplier||''}`}); });
+  state.contribs.forEach(x=>{ if(hit(x.from,x.note)) R.push({id:x.id,page:'budget',what:'Bidrag',title:x.from||'(uden navn)',sub:kr(x.amount)}); });
+  state.guests_list.forEach(g=>{ if(hit(g.name,g.rel,g.diet,g.note)) R.push({id:g.id,page:'gaester',what:'Gæst',title:g.name,sub:`${sideName(g.side)} · ${RSVP[g.rsvp]}${g.diet?' · '+g.diet:''}`}); });
+  state.vendors.forEach(v=>{ if(hit(v.name,v.cat,v.contact,v.agreed,v.missing,v.note)) R.push({id:v.id,page:'leverandorer',what:'Leverandør',title:v.name||v.cat,sub:`${VSTATUS[v.status]}${v.contact?' · '+v.contact:''}`}); });
+  state.tasks.forEach(t=>{ if(hit(t.title)) R.push({id:t.id,page:'tidsplan',what:'Opgave',title:t.title,sub:`${t.due?fmtDate(t.due):''}${t.done?' · klaret':''}`}); });
+  state.program.forEach(p=>{ if(hit(p.title,p.desc)) R.push({id:p.id,page:'program',what:'Program',title:`${p.time} ${p.title}`,sub:p.desc}); });
+  state.places.forEach(p=>{ if(hit(p.name,p.address,p.note,p.contact)) R.push({id:p.id,page:'steder',what:'Sted',title:p.name,sub:p.address}); });
+  state.speeches.forEach(x=>{ if(hit(x.who,x.what,x.note)) R.push({id:x.id,page:'indslag',what:'Indslag',title:`${x.who} – ${x.what}`,sub:x.when}); });
+  state.songs.forEach(x=>{ if(hit(x.title,x.artist)) R.push({id:x.id,page:'indslag',what:'Sang',title:x.title,sub:x.artist}); });
+  state.gifts.forEach(x=>{ if(hit(x.from,x.gift,x.note)) R.push({id:x.id,page:'gaver',what:'Gave',title:`${x.from} – ${x.gift}`,sub:x.thanked?'takkekort sendt':'mangler takkekort'}); });
+  state.wishes.forEach(x=>{ if(hit(x.text,x.note,x.by)) R.push({id:x.id,page:'gaver',what:'Ønske',title:x.text,sub:x.by?'reserveret af '+x.by:'ledig'}); });
+  state.notes.forEach(n=>{ if(hit(n.title,n.body)) R.push({id:n.id,page:'noter',what:'Note',title:n.title||'(uden titel)',sub:n.body.split('\n')[0].slice(0,80)}); });
   return R.slice(0,40); }
 function openSearch(){ $('searchModal').classList.add('show'); setTimeout(()=>{ $('searchInput').focus(); $('searchInput').select(); },30); renderSearch(); }
-function renderSearch(){ const R=searchAll($('searchInput').value); $('searchResults').innerHTML = R.map(r=>`<li><span class="d"><b>${esc(r.what)}</b></span><span class="n"><a href="#${r.page}" style="text-decoration:none;color:inherit">${esc(r.title)}</a><small>${esc(r.sub||'')}</small></span><span></span></li>`).join('') || (($('searchInput').value.trim().length>=2)?'<li><span></span><span class="n" style="color:var(--muted)">Intet fundet.</span><span></span></li>':''); }
+function renderSearch(){ const R=searchAll($('searchInput').value); $('searchResults').innerHTML = R.map(r=>`<li><span class="d"><b>${esc(r.what)}</b></span><span class="n"><a href="#${r.page}" data-oid="${r.id}">${esc(r.title)}</a><small>${esc(r.sub||'')}</small></span><span></span></li>`).join('') || (($('searchInput').value.trim().length>=2)?'<li><span class="n" style="color:var(--muted)">Intet fundet.</span></li>':''); }
 $('searchBtn').addEventListener('click',openSearch);
 $('searchInput').addEventListener('input',renderSearch);
 $('searchClose').addEventListener('click',()=>$('searchModal').classList.remove('show'));
