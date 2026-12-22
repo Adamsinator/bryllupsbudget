@@ -47,14 +47,14 @@ Herefter:
 - **Noter** – fritekstnoter med fastgørelse, forfatter og søgning
 - **Hvad er nyt** – efter login vælger man "Hvem er du?"; Overblik viser de seneste ændringer med navn
 
-Søg på tværs af alt med ⌘K / luppen øverst. Alt gemmes automatisk; sletning kan fortrydes; JSON-eksport/-import; tre temaer (lyst, rosa og mørkt – knappen øverst til højre skifter, og uden et valg følger siden systemet); fungerer på mobil.
+Søg på tværs af alt med ⌘K / luppen øverst. Alt gemmes automatisk; sletning kan fortrydes; JSON-eksport/-import; tre temaer (lyst, rosa og mørkt – knappen øverst til højre skifter, og uden et valg følger siden systemet); fungerer på mobil, hvor gæster, budgetposter og taler vises som én linje, der kan foldes ud.
 
 ## Første gang I bruger den rigtigt
 
-Tryk **Ryd eksempeldata** i bunden: fjerner de opdigtede gæster, bordplaceringer, noter og gaver og nulstiller beløb – men beholder budgetposter, rum/borde, opgaver, program, steder, leverandører, taler og fotoliste som skabelon. (**Nulstil til eksempel** lægger eksemplet tilbage.)
+Kun uden server (når planen er delt, er de to knapper skjult, så ingen kommer til at slette jeres data): Tryk **Ryd eksempeldata** i bunden: fjerner de opdigtede gæster, bordplaceringer, noter og gaver og nulstiller beløb – men beholder budgetposter, rum/borde, opgaver, program, steder, leverandører, taler og fotoliste som skabelon. (**Nulstil til eksempel** lægger eksemplet tilbage.)
 
 ## Samtidige rettelser og backup
 
 Retter I begge på samme tid, flettes rettelserne pr. element (den nyeste rettelse af et element vinder; sletninger huskes, så et slettet element ikke dukker op igen). Før hvert gem hentes den nyeste version, så den andens rettelser flettes ind i stedet for at blive overskrevet. Navne, dato og ramme flettes felt for felt. Gem sker ét ad gangen og prøver selv igen, hvis serveren er optaget. Rettelser uden forbindelse huskes på enheden – også hvis siden lukkes, eller I bliver logget ud efter en time – og sendes næste gang. Logger I selv ud med ugemte rettelser, advarer siden først.
 
-Arket gemmer de seneste 50 versioner i fanen **Backup** (højst én hvert 5. minut). Rul tilbage: åbn Apps Script, kør `restoreBackup(rækkenummer)` – eller saml JSON-bidderne fra rækken (kolonne D, E, …) til én fil og importér den i appen. De læsbare faner (Poster, Gæster, …) genskrives højst én gang i minuttet; kør `refreshMirrors()` i editoren, hvis du vil have dem opdateret med det samme.
+Arket gemmer de seneste 50 versioner i fanen **Backup** (højst én hvert 5. minut). Rul tilbage: åbn Apps Script, kør `restoreBackup(rækkenummer)` – eller saml JSON-bidderne fra rækken (kolonne D, E, …) til én fil og importér den i appen. En import erstatter hele planen, men spørger først og henter en kopi af den nuværende ned. De læsbare faner (Poster, Gæster, …) genskrives højst én gang i minuttet; kør `refreshMirrors()` i editoren, hvis du vil have dem opdateret med det samme.

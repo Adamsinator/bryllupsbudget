@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2f5d5a">
-<meta name="build" content="2026-12-22 17:34">
+<meta name="build" content="2026-12-22 17:50">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Bryllup">
@@ -19,24 +19,24 @@
 <style>
 :root{
   color-scheme:light;
-  --ground:#f1f2ef; --surface:#fbfbf9; --surface-2:#f5f6f2; --surface-3:#eceee9;
-  --ink:#1c2528; --ink-2:#4f5b5e; --muted:#84908f;
+  --ground:#eff3ef; --surface:#ffffff; --surface-2:#f5f8f5; --surface-3:#e6ece7;
+  --ink:#1b2624; --ink-2:#47544f; --muted:#5f6c66;
   --hair:rgba(28,37,40,.10);
-  --accent:#2f5d5a; --accent-ink:#ffffff; --accent-soft:#dfe9e6;
+  --accent:#26574f; --accent-ink:#ffffff; --accent-soft:#dcebe5; --blush:#b9546f; --blush-soft:#f8e6ea;
   --good:#0ca30c; --good-text:#006300; --good-soft:rgba(12,163,12,.12);
   --warn-soft:rgba(250,178,25,.18); --warn-text:#7a5200;
   --crit:#d03b3b; --crit-soft:rgba(208,59,59,.12);
   --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4;--s6:#008300;--s7:#4a3aa7;--s8:#e34948;
   --other:#b7bcb6;
   --shadow:0 1px 2px rgba(28,37,40,.05),0 8px 24px -12px rgba(28,37,40,.18);
-  --r:10px;
+  --r:16px;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]):not([data-theme="rose"]){
     color-scheme:dark;
     --ground:#121514; --surface:#1b1e1d; --surface-2:#222624; --surface-3:#2a2f2c;
-    --ink:#f3f4f1; --ink-2:#c1c7c3; --muted:#8a938f; --hair:rgba(255,255,255,.10);
-    --accent:#7fb3ad; --accent-ink:#0f1a19; --accent-soft:#233634;
+    --ink:#f3f4f1; --ink-2:#c1c7c3; --muted:#97a19c; --hair:rgba(255,255,255,.10);
+    --accent:#86bdb2; --accent-ink:#0f1a19; --accent-soft:#233634; --blush:#e79bb0; --blush-soft:#3a262c;
     --good-text:#4fd24f; --warn-text:#f5c860;
     --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#008300;--s7:#9085e9;--s8:#e66767;
     --other:#4a504c;
@@ -46,8 +46,8 @@
 :root[data-theme="dark"]{
   color-scheme:dark;
   --ground:#121514; --surface:#1b1e1d; --surface-2:#222624; --surface-3:#2a2f2c;
-  --ink:#f3f4f1; --ink-2:#c1c7c3; --muted:#8a938f; --hair:rgba(255,255,255,.10);
-  --accent:#7fb3ad; --accent-ink:#0f1a19; --accent-soft:#233634;
+  --ink:#f3f4f1; --ink-2:#c1c7c3; --muted:#97a19c; --hair:rgba(255,255,255,.10);
+  --accent:#86bdb2; --accent-ink:#0f1a19; --accent-soft:#233634; --blush:#e79bb0; --blush-soft:#3a262c;
   --good-text:#4fd24f; --warn-text:#f5c860;
   --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#008300;--s7:#9085e9;--s8:#e66767;
   --other:#4a504c;
@@ -56,9 +56,9 @@
 :root[data-theme="rose"]{ /* lyst rosa tema – blush i stedet for gråt, dyb rosentræ som accent */
   color-scheme:light;
   --ground:#fbeef1; --surface:#fffafb; --surface-2:#fdf1f4; --surface-3:#f8e4ea;
-  --ink:#3b222b; --ink-2:#6e4a58; --muted:#a08490;
+  --ink:#3b222b; --ink-2:#6e4a58; --muted:#7e616d;
   --hair:rgba(90,40,58,.13);
-  --accent:#a8406a; --accent-ink:#ffffff; --accent-soft:#fbdfe8;
+  --accent:#a8406a; --accent-ink:#ffffff; --accent-soft:#fbdfe8; --blush:#a8406a; --blush-soft:#fbdfe8;
   --good:#0ca30c; --good-text:#00700a; --good-soft:rgba(12,163,12,.12);
   --warn-soft:rgba(250,178,25,.2); --warn-text:#7a5200;
   --crit:#c8324f; --crit-soft:rgba(200,50,79,.12);
@@ -81,7 +81,7 @@ a{color:var(--accent)}
 .top{position:relative;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
 .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 h1{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(34px,4.6vw,52px);line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance;font-variation-settings:"opsz" 144}
-h1 .amp{font-style:italic;font-weight:300;color:var(--accent)}
+h1 .amp{font-style:italic;font-weight:300;color:var(--blush)}
 h1 a.home{color:inherit;text-decoration:none}
 h1 a.home:hover .amp{color:var(--ink)}
 .meta{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding-right:88px}
@@ -97,8 +97,9 @@ h1 a.home:hover .amp{color:var(--ink)}
 .sync.ok i{background:var(--good)} .sync.saving i{background:#fab219} .sync.error i{background:var(--crit)}
 
 /* ---- nav ---- */
-.nav{display:flex;gap:4px;flex-wrap:wrap;margin-top:18px;padding:0 0 14px;border-bottom:1px solid var(--hair)}
-.nav a{text-decoration:none;color:var(--ink-2);padding:7px 13px;border-radius:999px;font-size:14px;display:inline-flex;gap:7px;align-items:center}
+.nav{display:flex;gap:2px;margin-top:16px;padding:6px;position:sticky;top:max(8px,env(safe-area-inset-top));z-index:8;background:var(--surface);border:1px solid var(--hair);border-radius:999px;box-shadow:var(--shadow);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;white-space:nowrap;text-decoration:none;color:var(--ink-2);padding:7px 13px;border-radius:999px;font-size:14px;display:inline-flex;gap:7px;align-items:center}
 .nav a:hover{background:var(--surface-2);color:var(--ink)}
 .nav a.on{background:var(--accent);color:var(--accent-ink)}
 .nav a .c{font-size:11.5px;opacity:.75}
@@ -395,7 +396,7 @@ select.rsvp{font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 20p
 .pool{padding:12px 12px 14px}
 .tlists{margin-top:18px}
 .seatgrid>*{min-width:0}
-.pool{position:sticky;top:12px}
+.pool{position:sticky;top:72px}
 .pool .names{max-height:52vh}
 .pool .names{display:flex;flex-direction:column;gap:4px;margin-top:10px;max-height:60vh;overflow:auto}
 .gchip{display:flex;align-items:center;gap:8px;border:1px solid var(--hair);background:var(--surface-2);border-radius:8px;padding:6px 10px;font-size:13.5px;cursor:grab;text-align:left;width:100%}
@@ -408,23 +409,6 @@ select.rsvp{font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 20p
 .gchip.sex-f{background:rgba(232,123,164,.16)} .gchip.sex-m{background:rgba(42,120,214,.14)}
 .planlegend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin-top:8px;align-items:center}
 .planlegend i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:5px;vertical-align:-3px;border:2px solid var(--muted);background:var(--surface-3)}
-.tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.tbc{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r);padding:12px 14px 14px;min-height:150px;transition:border-color .12s,background .12s}
-.tbc.drop{border-color:var(--accent);background:var(--accent-soft)}
-.tbc.full{border-color:var(--crit)}
-.tbc .h{display:flex;align-items:center;gap:6px}
-.tbc .h input.n{flex:1;min-width:0;border:1px solid transparent;background:transparent;border-radius:5px;padding:3px 6px;font-family:Fraunces,Georgia,serif;font-size:17px}
-.tbc .h input.n:hover{border-color:var(--hair)} .tbc .h input:focus{outline:none;border-color:var(--accent)}
-.tbc .cap{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:3px}
-.tbc .cap input{width:34px;border:1px solid transparent;background:transparent;border-radius:4px;padding:2px 4px;text-align:center;font-size:12px}
-.tbc .cap input:hover{border-color:var(--hair)}
-.tbc .seats{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;min-height:52px}
-.seat{display:inline-flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--hair);border-radius:999px;padding:3px 9px 3px 7px;font-size:12.5px;cursor:pointer}
-.seat:hover{border-color:var(--crit);color:var(--crit)}
-.seat .side{width:7px;height:7px;border-radius:50%}
-.tbc .ph{font-size:12.5px;color:var(--muted);padding:8px 0;width:100%;text-align:center;border:1px dashed var(--hair);border-radius:6px}
-.tbc.full .fill{color:var(--crit);font-weight:700}
-
 /* ---- generic entity cards (steder, leverandører) ---- */
 .ecards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:14px}
 .ecard{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:4px}
@@ -556,10 +540,70 @@ body.locked .wrap{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
+/* ---- opfriskning: hero med billede, pladsholdere, sammenfoldede rækker på telefon ---- */
+.card,.tile,.venue,.ecard,.note:not(input),.bsplit,.bufbar{box-shadow:var(--shadow);border-color:transparent}
+.ecard.booked{border-color:var(--good)} .ecard.contacted{border-color:#fab219} .note.pin{border-color:var(--blush)}
+.pinbtn.on{color:var(--blush);background:var(--blush-soft)}
+h1{font-size:clamp(30px,3.6vw,44px)}
+.meta .field input[type=date]{width:auto}
+body[data-page=overblik] .daysfield{display:none} /* nedtællingen står stort i hero */
+.count{position:relative;overflow:hidden;min-height:270px;justify-content:flex-end;color:#fff;background:var(--accent)}
+.count>*{position:relative}
+.count .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.count .bg+.veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,28,25,.05) 25%,rgba(10,28,25,.82))}
+:root[data-theme=dark] .count:not(.pic){color:var(--accent-ink)}
+.count .n{font-size:clamp(64px,7.4vw,104px)} .count .d{font-size:16px;opacity:1}
+.tiles{grid-auto-rows:1fr}
+.tile{display:flex;flex-direction:column;padding:16px 18px} .tile .v{font-size:27px} .tile .mini{margin-top:auto} .tile .s{margin-bottom:12px}
+.venue .ph.none{display:grid;place-items:center;background:var(--blush-soft);color:var(--blush)} .venue .ph.none svg{width:64px;height:64px}
+.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;color:var(--ink-2);margin-top:10px}
+#ovTasks .n{white-space:normal}
+.grid2.wide{align-items:stretch} .donut-wrap{grid-template-columns:minmax(150px,230px) 1fr;gap:22px} .donutcard{display:flex;flex-direction:column} .donutcard .donut-wrap{margin-block:auto}
+.st-idea{background:var(--surface-3)!important;color:var(--ink-2)!important}
+.ecard .h input.t{flex:1 1 calc(100% - 44px)} .ecard .h .role{order:3;flex:none;width:auto;margin:0 0 6px 6px;padding-right:22px}
+.tbl th.sort.on::after{content:' ↓'} .tbl th.sort.on.asc::after{content:' ↑'}
+.slot .dot{background:var(--blush)} .slot textarea{display:block;width:100%;border:1px solid transparent;background:transparent;border-radius:5px;padding:4px 7px;resize:none;overflow:hidden;line-height:1.35;field-sizing:content}
+.slot textarea.title{font-size:16px;font-weight:600} .slot textarea.desc{padding:2px 7px;font-size:13.5px;color:var(--ink-2)}
+.slot textarea:hover{border-color:var(--hair)} .slot textarea:focus{outline:none;border-color:var(--accent);background:var(--surface)}
+.modal.gate{background:linear-gradient(rgba(10,28,25,.35),rgba(10,28,25,.6)),url(frederiksborg-slot.jpg) center/cover}
+.modal.gate .box{padding:32px 28px;border-radius:20px}
+.tb .body{fill:var(--surface);rx:14px;filter:drop-shadow(0 2px 3px rgba(20,40,36,.16))} .tb circle.body{fill:var(--surface)}
+.room .body{stroke-width:2.5} .tb .tname{font-size:14px} .tb .tcount{font-size:11.5px;fill:var(--ink-2)}
+.seat text.ini{font-size:10px;font-weight:700;fill:var(--ink)} .seat.couple text.ini{font-size:15px;fill:var(--blush)}
+.seat.couple circle:not(.hit){stroke:var(--blush)}
+.canvaswrap{background-color:var(--surface-2)}
+.c-more,.peek{display:none}
+.gchip{flex:none}
+#stbl tr,.tbl tr,.task,.slot,.card{scroll-margin-top:84px} /* den faste menu må ikke dække det, der hoppes til */
+@media (min-width:761px) and (max-width:1180px){ #gtbl{table-layout:fixed} #gtbl th:nth-child(1){width:19%} #gtbl th:nth-child(2),#gtbl th:nth-child(3){width:90px} #gtbl th:nth-child(4){width:12%} #gtbl th:nth-child(5){width:102px} #gtbl th:nth-child(6){width:46px!important} #gtbl th:nth-child(7){width:66px!important;letter-spacing:0} #gtbl td{padding-inline:3px} }
+@media (max-width:760px){
+  body:not([data-page=overblik]) .top :is(.venueline,.meta .field){display:none}
+  .meta{padding-right:0} .nav{margin-inline:-6px} .daysfield{display:none}
+  .count{min-height:300px}
+  .canvaswrap{min-height:0} /* ellers et stort tomt felt under tegningen */
+  .fold tbody tr[data-id]:not(.open){grid-template-columns:minmax(0,1fr) auto 40px;gap:6px 8px;align-items:center;padding:8px 0}
+  .fold tbody tr[data-id]:not(.open) :is(.x,.sup,.scopebtn,.c-del,.calc,.minp,.pgbtn:not(.ok)){display:none}
+  .fold tbody tr[data-id]:not(.open) td{grid-column:auto} .fold tbody tr[data-id]:not(.open) .c-name{grid-column:1} .fold tbody tr[data-id]:not(.open) td::before{display:none}
+  .fold tbody tr[data-id]:not(.open) .c-name input[data-f]{border-color:transparent;background:transparent;font-weight:600;padding-left:4px;text-overflow:ellipsis}
+  .fold tbody tr[data-id]:not(.open) select.rsvp{width:98px;min-width:0} .fold tbody tr[data-id]:not(.open) input.money{width:92px}
+  #stbl.fold tbody tr[data-id]:not(.open){grid-template-columns:minmax(0,1fr) 40px}
+  .fold tbody tr.open{background:var(--surface-2)!important;border-radius:12px;padding:14px 12px;border-bottom:0;margin:6px -8px} .fold tbody tr.open .c-del{top:auto;bottom:10px;right:8px}
+  .fold tbody tr.open .c-more{position:absolute;top:8px;right:8px;z-index:1} .fold tbody tr.open .c-name{padding-right:44px}
+  .c-more{display:block!important} .c-more button{width:40px;height:40px;border:0;background:transparent;color:var(--muted);display:grid;place-items:center;border-radius:999px} .c-more svg{width:18px;height:18px;transition:transform .15s} tr.open .c-more svg{transform:rotate(180deg)}
+  .fold tbody tr:not(.open) .peek{display:block;font-size:12.5px;color:var(--muted);padding:0 4px;margin-top:-6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .task{grid-template-columns:24px minmax(0,1fr) auto 38px} .task input.t{grid-column:2/4} .task .iconbtn{grid-column:4;grid-row:1} .task input[type=date]{grid-column:2;grid-row:2;width:100%} .task select{grid-column:3;grid-row:2}
+  .slot{grid-template-columns:62px 14px minmax(0,1fr) 28px;gap:8px} .slot::before{left:76px} .slot input.time{padding-inline:2px}
+}
+@media (min-width:761px) and (max-width:1180px){ .donut-wrap{grid-template-columns:1fr} .donut{max-width:220px;margin:0 auto} }
+@media (pointer:coarse){ .tb .body{filter:none} } /* skygger på SVG gør træk hakkende på iPad */
+@media print{ .tb .body{filter:none} .planlegend i{-webkit-print-color-adjust:exact;print-color-adjust:exact} }
+.tlist{background:var(--surface);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow)}
+@media (max-width:560px){ .tile{padding:14px} .tile .v{font-size:23px} }
+
 /* ---- touch (iPad / iPhone): større mål, synlige felter, ingen hover-afhængighed ---- */
 .wrap{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right));padding-top:max(28px,env(safe-area-inset-top));padding-bottom:max(64px,env(safe-area-inset-bottom))}
 @media (pointer:coarse){
-  .tbl input,.tbl select,.task input.t,.task input[type=date],.task select,.slot input,.ecard .f input,.ecard .f select,.ecard textarea,.note input.t,.note textarea,.tbc .h input{border-color:var(--hair);background:var(--surface-2)}
+  .tbl input,.tbl select,.task input.t,.task input[type=date],.task select,.slot input,.ecard .f input,.ecard .f select,.ecard textarea,.note input.t,.note textarea{border-color:var(--hair);background:var(--surface-2)}
   .tbl td{padding:6px 5px}
   .tbl input,.tbl select{padding:8px 9px;min-height:40px}
   .tbl input[type=checkbox],.task input[type=checkbox]{width:24px;height:24px}
@@ -581,12 +625,6 @@ body.locked .wrap{display:none}
 }
 @media (pointer:coarse) and (max-width:560px){
   input,select,textarea{font-size:16px!important}  /* iPhone zoomer ellers ind på felter */
-}
-/* nav ruller vandret på smalle skærme i stedet for at fylde 3–4 rækker */
-@media (max-width:760px){
-  .nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:12px;margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px;mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
-  .nav::-webkit-scrollbar{display:none}
-  .nav a{white-space:nowrap;flex:none}
 }
 /* iPad stående (768–900): to kolonner hvor det giver mening */
 @media (min-width:700px) and (max-width:900px){
@@ -619,7 +657,7 @@ window.addEventListener('unhandledrejection',e=>{ window.__errs.push('promise: '
   </div>
   <div class="meta">
     <div class="field"><label for="date">Dato</label><input type="date" id="date"></div>
-    <div class="field"><span class="lbl">Dage til</span><div id="days" class="tab" style="font-size:16px;padding:2px 0 4px">–</div></div>
+    <div class="field daysfield"><span class="lbl">Dage til</span><div id="days" class="tab" style="font-size:16px;padding:2px 0 4px">–</div></div>
     <button class="themebtn" id="searchBtn" title="Søg på tværs (⌘K)" aria-label="Søg" style="right:44px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
     <button class="themebtn" id="theme" title="Skift lys/mørk" aria-label="Skift lys/mørk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9c0-.5 0-1-.1-1.4A5.5 5.5 0 0 1 12.4 3.1C12.3 3 12.1 3 12 3z"/></svg></button>
   </div>
@@ -642,7 +680,7 @@ window.addEventListener('unhandledrejection',e=>{ window.__errs.push('promise: '
 <!-- ============ OVERBLIK ============ -->
 <section class="page" id="page-overblik" hidden>
   <div class="hero">
-    <div class="count"><div class="n"><span id="ovDays">–</span><small>dage</small></div><div class="d" id="ovDate"></div></div>
+    <div class="count" id="ovHero"><div id="ovPic" style="display:contents"></div><div class="n"><span id="ovDays">–</span><small>dage</small></div><div class="d" id="ovDate"></div></div>
     <div class="tiles" id="tiles"></div>
   </div>
   <div class="venues" id="venues"></div>
@@ -672,7 +710,7 @@ window.addEventListener('unhandledrejection',e=>{ window.__errs.push('promise: '
     <div class="ticks tab"><span>0 kr.</span><span id="tickMid"></span><span id="tickMax"></span></div>
   </section>
   <div class="grid2 wide">
-    <section class="card">
+    <section class="card donutcard">
       <div class="card-head"><div><h2>Hvad fylder mest?</h2><p class="hint">Andel af det samlede projekt. De mindste poster samles under Øvrige.</p></div></div>
       <div class="donut-wrap"><svg class="donut" id="donut" viewBox="0 0 200 200" role="img" aria-label="Fordeling af udgifter pr. post"></svg><ul class="dlegend" id="dlegend"></ul></div>
     </section>
@@ -687,7 +725,7 @@ window.addEventListener('unhandledrejection',e=>{ window.__errs.push('promise: '
       <div><h2>Udgiftsposter</h2><p class="hint">Forventet pris er jeres skøn/tilbud – udfyld <em>Endelig pris</em>, når regningen kendes, så regnes der med den. ✓ markerer en post som betalt.</p></div>
       <div class="filters" id="bFilters"><button class="primary" data-add-item="" style="margin-right:6px">+ Tilføj post</button><button class="fchip on" data-f="all">Alle</button><button class="fchip" data-f="sted">Sted &amp; mad</button><button class="fchip" data-f="fest">Resten af festen</button><button class="fchip" data-f="udenom">Udenom</button><button class="fchip" data-f="unpaid">Ikke betalt</button><button class="fchip" data-f="A">Mie</button><button class="fchip" data-f="B">Adam</button></div>
     </div>
-    <div class="tblwrap"><table class="tbl" id="btbl">
+    <div class="tblwrap"><table class="tbl fold" id="btbl">
       <thead><tr><th style="width:14px"></th><th class="sort" data-s="name">Post</th><th>Hvem ordner</th><th class="r sort on" data-s="planned">Forventet</th><th class="r" style="width:110px">Endelig pris</th><th class="r sort" data-s="paid">Betalt</th><th class="r" style="width:48px">Andel</th><th>Note</th><th style="width:30px"></th></tr></thead>
       <tbody id="brows"></tbody>
       <tfoot>      <tr><td></td><td id="tCount">I alt</td><td></td><td class="r tab" id="tEst"></td><td class="r tab" id="tPlanned"></td><td class="r tab" id="tPaid"></td><td class="r pct tab" id="tPct">100 %</td><td></td><td></td></tr></tfoot>
@@ -705,10 +743,10 @@ window.addEventListener('unhandledrejection',e=>{ window.__errs.push('promise: '
   <section class="card" style="margin-top:20px">
     <div class="card-head">
       <div><h2>Gæsteliste</h2><p class="hint">Hvem der er inviteret, og hvem der har svaret.</p></div>
-      <div class="filters"><input class="search" id="gSearch" placeholder="Søg navn…" aria-label="Søg"><button class="fchip on" data-f="all">Alle</button><button class="fchip" data-f="yes">Ja</button><button class="fchip" data-f="maybe">Afventer</button><button class="fchip" data-f="no">Nej</button><button class="fchip" data-f="A">Mies</button><button class="fchip" data-f="B">Adams</button><button class="fchip" data-f="kids">Børn</button><button class="ghost kidsbtn" data-kids="1"></button></div>
+      <div class="filters"><input class="search" id="gSearch" placeholder="Søg navn, kost…" aria-label="Søg"><button class="fchip on" data-f="all">Alle</button><button class="fchip" data-f="yes">Ja</button><button class="fchip" data-f="maybe">Afventer</button><button class="fchip" data-f="no">Nej</button><button class="fchip" data-f="A">Mies</button><button class="fchip" data-f="B">Adams</button><button class="fchip" data-f="kids">Børn</button><button class="ghost kidsbtn" data-kids="1"></button></div>
     </div>
     <div class="chips" id="gChips"></div>
-    <div class="tblwrap"><table class="tbl" id="gtbl">
+    <div class="tblwrap"><table class="tbl fold" id="gtbl">
       <thead><tr><th class="sort on" data-s="name">Navn</th><th class="sort" data-s="side">Side</th><th class="sort" data-s="sex">Køn</th><th class="sort" data-s="rel">Relation</th><th class="sort" data-s="rsvp">Svar</th><th class="c" style="width:52px">Barn</th><th class="c" style="width:52px">Overnat.</th><th>Kost / allergi</th><th>Note</th><th style="width:30px"></th></tr></thead>
       <tbody id="grows"></tbody>
       <tfoot><tr class="addrow"><td colspan="10"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="addbtn" id="gAdd"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Tilføj gæst</button><button class="addbtn" id="gBulk">Tilføj flere ad gangen</button><button class="addbtn" id="gDiet">Kost-liste til kokken</button></div></td></tr></tfoot>
@@ -740,7 +778,7 @@ window.addEventListener('unhandledrejection',e=>{ window.__errs.push('promise: '
         <button class="addbtn" id="addRoom">+ Rum</button><button class="addbtn" id="addDoor">+ Dør</button><button class="addbtn" id="addOpen">+ Åbning</button><button class="addbtn" id="addLong">+ Langbord</button><button class="addbtn" id="addRound">+ Rundt bord</button>
         <select class="addbtn sel" id="addZone" aria-label="Tilføj område"><option value="">+ Område…</option></select></span>
       </div>
-      <div class="planlegend"><span><i style="background:rgba(232,123,164,.45);border-color:var(--muted)"></i>Kvinde</span><span><i style="background:rgba(42,120,214,.4);border-color:var(--muted)"></i>Mand</span><span><i style="border-color:var(--s2)"></i>Mies side</span><span><i style="border-color:var(--s3)"></i>Adams side</span><span><i style="border-color:var(--accent)"></i>Fælles</span><span><i style="border-color:var(--accent);border-width:3px"></i>Brudeparret</span><span><i style="border-style:dashed"></i>Har ikke svaret</span></div>
+      <div class="planlegend"><span><i style="background:rgba(232,123,164,.45);border-color:var(--muted)"></i>Kvinde</span><span><i style="background:rgba(42,120,214,.4);border-color:var(--muted)"></i>Mand</span><span><i style="border-color:var(--s2)"></i>Mies side</span><span><i style="border-color:var(--s3)"></i>Adams side</span><span><i style="border-color:var(--accent)"></i>Fælles</span><span><i style="border-color:var(--blush);border-width:3px"></i>Brudeparret (♥)</span><span><i style="border-style:dashed"></i>Har ikke svaret</span></div>
       <div class="card vercard" style="margin-top:14px;padding:14px 16px">
         <div class="card-head"><div><h3>Gemte bordplaner</h3><p class="hint">En version gemmer bordene (også loungeborde) og hvem der sidder hvor. Rum, områder og døre er fælles for alle versioner. Prøv fx 2 langborde i én version og 4 i en anden.</p></div>
           <div class="filters"><button class="ghost" id="verSave">Gem som version…</button><button class="ghost" id="verNew">Ny tom bordplan</button></div></div>
@@ -792,7 +830,7 @@ window.addEventListener('unhandledrejection',e=>{ window.__errs.push('promise: '
   <section class="card" style="margin-top:20px">
     <div class="card-head"><div><h2>Taler og indslag</h2><p class="hint">Toastmasterens køreseddel – hvem, hvornår og hvor længe.</p></div><button class="addbtn" id="speechAdd">+ Tilføj tale/indslag</button></div>
     <p class="hint" id="speechSum" style="margin-top:8px"></p>
-    <div class="tblwrap"><table class="tbl" id="stbl"><thead><tr><th>Hvem</th><th>Hvad</th><th>Hvornår</th><th class="r" style="width:70px">Minutter</th><th>Note</th><th class="c" style="width:52px">Aftalt</th><th style="width:30px"></th></tr></thead><tbody id="speeches"></tbody></table></div>
+    <div class="tblwrap"><table class="tbl fold" id="stbl"><thead><tr><th>Hvem</th><th>Hvad</th><th>Hvornår</th><th class="r" style="width:70px">Minutter</th><th>Note</th><th class="c" style="width:52px">Aftalt</th><th style="width:30px"></th></tr></thead><tbody id="speeches"></tbody></table></div>
   </section>
   <div class="split">
     <section class="card">
@@ -1214,9 +1252,9 @@ function renderOverblik(){
   $('ovDays').textContent = diff==null?'–':diff<0?0:knum(diff);
   $('ovDate').textContent = state.date ? (diff<0?`Bryllup den ${fmtLong(state.date)} – tillykke!`:diff===0?'Det er i dag – tillykke!':`til brylluppet den ${fmtLong(state.date)}`) : 'Sæt datoen øverst';
   const t=totals(), gs=guestStats(), ts=taskStats(), st=seated();
-  const over=t.buffer<0;
+  const none=!(t.budget>0), over=!none&&t.buffer<0;
   $('tiles').innerHTML = `
-    <a class="tile" href="#budget"><div class="l">Budget</div><div class="v tab">${kr(t.net)}</div><div class="s">${t.contrib?`efter ${kr(t.contrib)} i bidrag · `:''}${t.budget>0?`${pct(Math.max(0,t.net),t.budget)} af rammen på ${kr(t.budget)}`:'Ingen ramme sat'} · ${over?'<span style="color:var(--crit)">overskredet</span>':`buffer ${kr(t.buffer)}`}</div><div class="mini"><span style="width:${Math.min(100,t.budget?Math.max(0,t.net)/t.budget*100:0)}%${over?';background:var(--crit)':''}"></span></div></a>
+    <a class="tile" href="#budget"><div class="l">Budget</div><div class="v tab">${kr(t.net)}</div><div class="s">${t.contrib?`efter ${kr(t.contrib)} i bidrag · `:''}${t.budget>0?`${pct(Math.max(0,t.net),t.budget)} af rammen på ${kr(t.budget)}`:'Ingen ramme sat'}${none?'':over?' · <span style="color:var(--crit)">overskredet</span>':` · buffer ${kr(t.buffer)}`}</div><div class="mini"><span style="width:${Math.min(100,t.budget?Math.max(0,t.net)/t.budget*100:0)}%${over?';background:var(--crit)':''}"></span></div></a>
     <a class="tile" href="#gaester"><div class="l">Gæster</div><div class="v tab">${gs.yes} <span style="font-size:15px;color:var(--muted)">har sagt ja</span></div><div class="s">${gs.total} inviteret · ${gs.maybe} afventer · ${gs.no} nej${gs.child?` · ${nKids(gs.child)}${kidsIn()?'':' (ikke regnet med)'}`:''}</div><div class="mini"><span style="width:${gs.total?gs.yes/gs.total*100:0}%"></span></div></a>
     <a class="tile" href="#bordplan"><div class="l">Bordplan</div><div class="v tab">${seatedGuests()} <span style="font-size:15px;color:var(--muted)">af ${gs.yes+gs.maybe} placeret</span></div><div class="s">${seatTables().length} borde · ${state.tables.reduce((a,x)=>a+totalSeats(x),0)} pladser</div><div class="mini"><span style="width:${gs.yes+gs.maybe?Math.min(100,seatedGuests()/(gs.yes+gs.maybe)*100):0}%"></span></div></a>
     <a class="tile" href="#tidsplan"><div class="l">Tidsplan</div><div class="v tab">${ts.done} <span style="font-size:15px;color:var(--muted)">af ${ts.total} opgaver</span></div><div class="s">${ts.total-ts.done} tilbage</div><div class="mini"><span style="width:${ts.total?ts.done/ts.total*100:0}%"></span></div></a>`;
@@ -1224,7 +1262,10 @@ function renderOverblik(){
   $('ovTasks').innerHTML = open.map(x=>{ const d=x.due?daysUntil(x.due):null; const cls=d==null?'':d<0?'late':d<=14?'soon':'';
     return `<li class="${cls}"><span class="d"><b>${x.due?fmtDate(x.due):'–'}</b>${d==null?'':rel(d)}</span><span class="n">${esc(x.title)}${x.owner?`<span class="tag">${esc(ownerName(x.owner))}</span>`:''}</span><span></span></li>`; }).join('') || '<li><span></span><span class="n" style="color:var(--muted)">Alle opgaver er klaret 🎉</span><span></span></li>';
   const church=state.places.find(x=>x.role==='Vielse'), recep=state.places.find(x=>x.role==='Reception'), party=state.places.find(x=>x.role==='Fest');
-  const vcard=(pl,label)=> pl ? `<div class="venue${photoOf(pl)?' haspic':''}">${photoOf(pl)?`<div class="ph"><img src="${esc(photoOf(pl))}" alt="${esc(pl.name)}"></div>`:''}<div class="l">${label}${pl.time?` · ${esc(pl.time)}`:''}</div><div class="n">${esc(pl.name)}</div><div class="a">${esc(pl.address)}</div><div class="links">${pl.address?`<a href="${mapsUrl(pl)}" target="_blank" rel="noopener">Kort</a>`:''}<a href="#steder">${pl.address?'Detaljer':'Tilføj adresse'}</a>${pl.note?`<span style="font-size:12px;color:var(--muted);align-self:center">${esc(pl.note.split('\n')[0].slice(0,70))}</span>`:''}</div></div>` : `<div class="venue"><div class="l">${label}</div><div class="n" style="color:var(--muted)">Ikke valgt endnu</div><div class="a"><a href="#steder">Tilføj under Steder</a></div></div>`;
+  { const pic=church?photoOf(church):''; $('ovHero').classList.toggle('pic',!!pic); const h=pic?`<img class="bg" src="${esc(pic)}" alt=""><span class="veil"></span>`:''; if($('ovPic').dataset.h!==h){ $('ovPic').dataset.h=h; $('ovPic').innerHTML=h; } }
+  const cardPic=pl=> pl===church&&photo2Of(pl) || photoOf(pl); // kirkens første billede står allerede i hero
+  const HOUSE='<div class="ph none" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 23 24 8l18 15M11 19v21h26V19M20 40V29h8v11"/><path d="M24 25.5s-4-2.4-4-5a2.2 2.2 0 0 1 4-1.2 2.2 2.2 0 0 1 4 1.2c0 2.6-4 5-4 5z" fill="currentColor" stroke="none"/></svg></div>';
+  const vcard=(pl,label)=> pl ? `<div class="venue">${cardPic(pl)?`<div class="ph"><img src="${esc(cardPic(pl))}" alt="${esc(pl.name)}"></div>`:HOUSE}<div class="l">${label}${pl.time?` · ${esc(pl.time)}`:''}</div><div class="n">${esc(pl.name)}</div><div class="a">${esc(pl.address)}</div><div class="links">${pl.address?`<a href="${mapsUrl(pl)}" target="_blank" rel="noopener">Kort</a>`:''}<a href="#steder">${pl.address?'Detaljer':'Tilføj adresse'}</a></div>${pl.note?`<div class="clamp">${esc(pl.note.split('\n')[0])}</div>`:''}</div>` : `<div class="venue"><div class="l">${label}</div><div class="n" style="color:var(--muted)">Ikke valgt endnu</div><div class="a"><a href="#steder">Tilføj under Steder</a></div></div>`;
   const q=pl=>encodeURIComponent(pl.name+', '+pl.address);
   const arrow=(a,b)=>`<div class="between"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>${a&&b&&a.address&&b.address&&!/mangler/i.test(b.name)?`<a href="https://www.google.com/maps/dir/?api=1&origin=${q(a)}&destination=${q(b)}" target="_blank" rel="noopener" style="font-size:12px">Rute</a>`:''}</div>`;
   $('venues').innerHTML = vcard(church,'Vielse') + arrow(church,recep) + vcard(recep,'Reception') + arrow(recep,party) + vcard(party,'Middag og fest');
@@ -1236,6 +1277,12 @@ function renderOverblik(){
   $('ovNotes').innerHTML = notes.map(n=>`<li><span class="d"><b>${n.pin?'📌':''}</b>${esc(ownerName(n.who))}</span><span class="n">${esc(n.title||'(uden titel)')}<small>${esc(n.body.split('\n')[0].slice(0,90))}</small></span><span></span></li>`).join('') || '<li><span></span><span class="n" style="color:var(--muted)">Ingen noter endnu.</span><span></span></li>';
 }
 
+/* På telefon viser lange lister én linje pr. række; pilen folder resten ud. OPEN huskes kun, mens siden er åben */
+const OPEN=new Set();
+const moreCell=id=>`<td class="c-more"><button data-more="${id}" aria-expanded="${OPEN.has(id)}" aria-label="Vis eller skjul detaljer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></td>`;
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-more]'); if(!b) return; const id=b.dataset.more, on=!OPEN.has(id); on?OPEN.add(id):OPEN.delete(id); b.closest('tr').classList.toggle('open',on); b.setAttribute('aria-expanded',on); });
+function sortMark(th,key,dir){ const on=th.dataset.s===key; th.classList.toggle('on',on); th.classList.toggle('asc',on&&dir>0); }
+
 /* ---------- BUDGET ---------- */
 let COLORS={};
 function renderKpis(t){
@@ -1246,10 +1293,10 @@ function renderKpis(t){
   $('kPlannedSub').textContent=(t.contrib?`${kr(t.planned)} − ${kr(t.contrib)} i bidrag · `:'')+(t.budget>0?`${pct(Math.max(0,t.net),t.budget)} af rammen · `:'')+`${state.items.length} poster`+(nf_?` · ${nf_} med endelig pris`:'');
   $('kPaid').textContent=kr(t.paid);
   $('kPaidSub').textContent=`${state.items.filter(i=>plannedOf(i)>0&&i.paid>=plannedOf(i)).length} af ${state.items.length} poster betalt · ${kr(Math.max(0,t.planned-t.paid))} mangler`;
-  const over=t.buffer<0, thin=!over&&t.budget>0&&t.buffer/t.budget<.08; const w=$('kBufferWrap'); w.classList.toggle('over',over); w.classList.toggle('thin',thin);
-  $('kBuffer').textContent=(over?'−':'')+kr(Math.abs(t.buffer));
+  const none=!(t.budget>0), over=!none&&t.buffer<0, thin=!over&&t.budget>0&&t.buffer/t.budget<.08; const w=$('kBufferWrap'); w.classList.toggle('over',over); w.classList.toggle('thin',thin);
+  $('kBuffer').textContent=none?'–':(over?'−':'')+kr(Math.abs(t.buffer));
   const pill=$('bufPill'); pill.textContent=t.budget>0?pct(Math.abs(t.buffer),t.budget):'–'; pill.className='pill'+(over?' over':thin?' thin':'');
-  $('kBufferSub').textContent=over?'Rammen er overskredet – skru ned eller hæv den':thin?'Tyndt – 10–15 % buffer anbefales':'Til det uforudsete';
+  $('kBufferSub').textContent=none?'Skriv en samlet ramme for at se jeres buffer':over?'Rammen er overskredet – skru ned eller hæv den':thin?'Tyndt – 10–15 % buffer anbefales':'Til det uforudsete';
   const avail=t.budget+t.contrib, max=Math.max(avail,t.planned,1), paid=Math.min(t.paid,t.planned); // søjlen: alle penge til rådighed (ramme + bidrag) mod alle udgifter
   $('track').innerHTML=`<span class="paid" style="width:${paid/max*100}%"></span><span class="plan" style="width:${(t.planned-paid)/max*100}%"></span>`+(t.buffer>=0?`<span class="buf" style="width:${t.buffer/max*100}%"></span>`:'');
   $('track').classList.toggle('over',over);
@@ -1273,9 +1320,9 @@ function syncGuestField(t){
   $('guestsAuto').checked=!!state.guestsAuto; inp.readOnly=auto; inp.style.borderBottomStyle=auto?'solid':'dashed'; inp.title=auto?'Følger gæstelisten (ja + afventer + jer to) – slå fra for at skrive et tal selv':'Samlet antal kuverter – inkl. jer to';
   if(auto||document.activeElement!==inp) inp.value=n?knum(n):'';
   const gs=guestStats();
-  $('perGuest').textContent = n>0?`${kr(t.net/n)} pr. gæst${t.contrib?' efter bidrag':''}${state.items.some(isOut)?' – alt inkl. tøj, ringe m.m.':''}`:'sæt antal';
+  $('perGuest').textContent = n>0?`${kr(t.net/n)} pr. gæst${t.contrib?' efter bidrag':''}${state.items.some(isOut)?' – alt inkl.':''}`:'sæt antal';
   if(state.guestsAuto&&!state.guests_list.length) $('perGuest').textContent += ' · gæstelisten er tom, så tallet bruges';
-  else if(auto) $('perGuest').textContent += ` · ${gs.yes} ja + ${gs.maybe} afventer + jer to${kidsIn()?'':` (uden ${nKids(gs.child)})`}`;
+  $('perGuest').title=''; if(auto) $('perGuest').title = `${gs.yes} ja + ${gs.maybe} afventer + jer to${kidsIn()?'':` (uden ${nKids(gs.child)})`}`;
 }
 function donutData(){
   const sorted=state.items.map(i=>({...i,p:plannedOf(i)})).filter(i=>i.p>0).sort((a,b)=>b.p-a.p);
@@ -1300,7 +1347,7 @@ function renderDonut(){
   leg.querySelectorAll('li').forEach(el=>{ el.addEventListener('mouseenter',()=>on(el.dataset.k)); el.addEventListener('mouseleave',off); });
 }
 function renderBars(){
-  const items=state.items.map(i=>({...i,p:plannedOf(i)})).sort((a,b)=>b.p-a.p); const max=Math.max(1,...items.map(i=>Math.max(i.p,i.paid)));
+  const items=state.items.map(i=>({...i,p:plannedOf(i)})).filter(i=>i.p>0||i.paid>0).sort((a,b)=>b.p-a.p); const max=Math.max(1,...items.map(i=>Math.max(i.p,i.paid)));
   $('bars').innerHTML=items.map(i=>`<div class="bar${i.paid>i.p&&i.p>0?' over':''}" title="${esc(i.name)}: pris ${kr(i.p)}, betalt ${kr(i.paid)}"><span class="n">${esc(i.name)||'(uden navn)'}</span><span class="t"><span class="plan" style="width:${i.p/max*100}%"></span><span class="paid" style="width:${i.paid/max*100}%"></span></span><span class="v tab">${knum(i.paid)} / ${knum(i.p)}</span></div>`).join('')||'<p class="empty">Ingen poster endnu.</p>';
 }
 function budgetItems(){
@@ -1317,36 +1364,38 @@ function renderBudgetFoot(t, list){ list=list||budgetItems();
 function renderBudgetTable(t){
   const list=budgetItems();
   $('brows').innerHTML=list.map(i=>{ const p=plannedOf(i), pg=i.perGuest!=null, paid=p>0&&i.paid>=p;
-    return `<tr data-id="${i.id}">
+    return `<tr data-id="${i.id}"${OPEN.has(i.id)?' class="open"':''}>
     <td class="c-sw"><span class="sw" style="background:${COLORS[i.id]||'var(--other)'}"></span></td>
-    <td class="c-name" data-l="Post"><input data-f="name" value="${esc(i.name)}" placeholder="Navn på post" aria-label="Navn"><input class="sup" data-f="supplier" value="${esc(i.supplier)}" placeholder="Leverandør / sted" aria-label="Leverandør"><button class="${scopeCls(i)}" data-scope="1" title="${scopeTitle(i)}">${SCOPE_NAME[i.scope]}</button></td>
-    <td data-l="Hvem ordner">${ownerSel(i.owner)}</td>
+    <td class="c-name" data-l="Post"><input data-f="name" value="${esc(i.name)}" placeholder="Navn på post" aria-label="Navn"><input class="sup" data-f="supplier" value="${esc(i.supplier)}" placeholder="Leverandør / sted" aria-label="Leverandør"><button class="${scopeCls(i)}" data-scope="1" title="${scopeTitle(i)}">${SCOPE_NAME[i.scope]}</button><span class="peek">${esc(itemPeek(i))}</span></td>
+    <td class="x" data-l="Hvem ordner">${ownerSel(i.owner)}</td>
     <td class="r" data-l="${pg?'Pris pr. gæst':'Pris'}"><div class="pgcell"><div class="pg"><button class="pgbtn${pg?' on':''}" data-pg="1" title="${pg?'Slå pris pr. gæst fra':'Beregn ud fra pris pr. gæst'}" aria-pressed="${pg}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 14.2c2.8-.3 4.4 1.6 4.7 4.8"/></svg></button><input class="money tab" data-f="${pg?'perGuest':'planned'}" inputmode="numeric" value="${knum(pg?i.perGuest:i.planned)}" aria-label="${pg?'Pris pr. gæst':'Pris'}"></div>${pg?`<span class="calc tab">${calcTxt(i,p)}</span><label class="minp" title="Stedet tager betaling for mindst så mange personer – lad feltet stå tomt, hvis der ikke er et minimum">min. pers. <input class="money tab" data-f="minGuests" inputmode="numeric" value="${i.minGuests>0?knum(i.minGuests):''}" placeholder="–" aria-label="Minimum antal personer"></label>`:''}</div></td>
-    <td class="r" data-l="Endelig pris"><input class="money tab${i.final>0?'':' dim'}" data-f="final" inputmode="numeric" value="${i.final>0?knum(i.final):''}" placeholder="som forventet" aria-label="Endelig pris" title="Udfyld når den endelige pris kendes – ellers regnes der med det forventede"></td>
-    <td class="r" data-l="Betalt"><div class="pg"><button class="pgbtn ok${paid?' on':''}" data-paid="1" title="${paid?'Betalt – klik for at nulstille':'Markér som betalt'}" aria-pressed="${paid}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button><input class="money tab" data-f="paid" inputmode="numeric" value="${knum(i.paid)}" aria-label="Betalt beløb"></div></td>
+    <td class="r x" data-l="Endelig pris"><input class="money tab${i.final>0?'':' dim'}" data-f="final" inputmode="numeric" value="${i.final>0?knum(i.final):''}" placeholder="som forventet" aria-label="Endelig pris" title="Udfyld når den endelige pris kendes – ellers regnes der med det forventede"></td>
+    <td class="r x" data-l="Betalt"><div class="pg"><button class="pgbtn ok${paid?' on':''}" data-paid="1" title="${paid?'Betalt – klik for at nulstille':'Markér som betalt'}" aria-pressed="${paid}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button><input class="money tab" data-f="paid" inputmode="numeric" value="${knum(i.paid)}" aria-label="Betalt beløb"></div></td>
     <td class="pct c-pct tab">${pct(p,t.planned)}</td>
-    <td class="c-note" data-l="Note"><input class="note" data-f="note" value="${esc(i.note)}" placeholder="Note" aria-label="Note"></td>
+    <td class="c-note x" data-l="Note"><input class="note" data-f="note" value="${esc(i.note)}" placeholder="Note" aria-label="Note"></td>${moreCell(i.id)}
     <td class="c-del"><button class="del" data-del="1" aria-label="Slet ${esc(i.name)}">${svgX}</button></td></tr>`; }).join('')
     || `<tr><td colspan="9"><div class="empty">${state.items.length?'Ingen poster matcher filteret.':'Ingen poster endnu – tilføj den første herunder.'}</div></td></tr>`;
   renderBudgetFoot(t, list);
-  document.querySelectorAll('#btbl th.sort').forEach(th=>th.classList.toggle('on',th.dataset.s===ui.bSort));
+  document.querySelectorAll('#btbl th.sort').forEach(th=>sortMark(th,ui.bSort,ui.bDir));
   const used=new Set(state.items.map(i=>i.name.toLowerCase()));
   $('suggest').innerHTML='<span>Forslag:</span>'+SUGGESTIONS.filter(s=>!used.has(s.toLowerCase())).map(s=>`<button class="chip" data-add-item="${esc(s)}">${esc(s)}</button>`).join('');
 }
+function itemPeek(i){ const p=plannedOf(i); return [i.perGuest!=null?'i alt '+kr(p):'', +i.paid>0?(p>0&&i.paid>=p?'betalt':'betalt '+kr(i.paid)):''].filter(Boolean).join(' · ')||'ikke betalt'; }
 function refreshBudgetLight(){
   const t=totals(); renderDonut(); renderBars();
   renderKpis(t); renderContribSum(t);
   $('brows').querySelectorAll('tr[data-id]').forEach(tr=>{ const i=state.items.find(x=>x.id===tr.dataset.id); if(!i) return; const p=plannedOf(i);
     tr.querySelector('.pct').textContent=pct(p,t.planned); tr.querySelector('.sw').style.background=COLORS[i.id]||'var(--other)';
-    const calc=tr.querySelector('.calc'); if(calc) calc.textContent=calcTxt(i,p);
+    const calc=tr.querySelector('.calc'); if(calc) calc.textContent=calcTxt(i,p); tr.querySelector('.peek').textContent=itemPeek(i);
     const ok=tr.querySelector('[data-paid]'); const paid=p>0&&i.paid>=p; ok.classList.toggle('on',paid); ok.setAttribute('aria-pressed',paid); const fi=tr.querySelector('[data-f="final"]'); if(fi) fi.classList.toggle('dim',!(i.final>0)); });
   renderBudgetFoot(t);
 }
 
 /* ---------- GÆSTER ---------- */
+const peek=g=>[sideName(g.side),g.rel,g.child?'barn':'',g.stay?'overnatter':'',g.diet].filter(Boolean).join(' · ');
 function guestRows(){
   const q=ui.gSearch.toLowerCase();
-  let list=state.guests_list.filter(g=>{ if(q&&!(g.name+' '+g.rel+' '+g.note).toLowerCase().includes(q)) return false;
+  let list=state.guests_list.filter(g=>{ if(q&&!(g.name+' '+g.rel+' '+g.diet+' '+g.note).toLowerCase().includes(q)) return false;
     if(ui.gFilter==='kids') return !!g.child;
     if(['yes','maybe','no'].includes(ui.gFilter)) return g.rsvp===ui.gFilter; if(ui.gFilter==='A'||ui.gFilter==='B') return g.side===ui.gFilter||g.side==='AB'; return true; });
   const order={yes:0,maybe:1,no:2};
@@ -1358,23 +1407,30 @@ function renderGuests(){
   const gs=guestStats();
   $('gChips').innerHTML=`<span class="stpill"><b>${gs.total}</b> inviteret</span><span class="stpill st-yes"><b>${gs.yes}</b> ja</span><span class="stpill st-maybe"><b>${gs.maybe}</b> afventer</span><span class="stpill st-no"><b>${gs.no}</b> nej</span><span class="stpill${kidsIn()?'':' st-maybe'}"><b>${gs.child}</b> ${gs.child===1?'barn':'børn'}${kidsIn()?'':' – ikke regnet med'}</span><span class="stpill"><b>${gs.stay}</b> overnatter</span><span class="stpill"><b>${gs.f}</b> kvinder · <b>${gs.m}</b> mænd</span><span class="stpill"><b>${gs.diet}</b> særlig kost</span>`;
   const list=guestRows();
-  $('grows').innerHTML=list.map(g=>`<tr data-id="${g.id}"${!kidsIn()&&g.child?' class="excl" title="Barn – regnes ikke med, mens planen er uden børn"':''}>
-    <td class="c-name" data-l="Navn"><input data-f="name" value="${esc(g.name)}" placeholder="Navn" aria-label="Navn"></td>
-    <td data-l="Side"><select class="sel" data-f="side" aria-label="Side">${opts(['A','B','AB'],g.side,sideName)}</select></td>
-    <td data-l="Køn"><select class="sel" data-f="sex" aria-label="Køn">${opts(['','f','m'],g.sex,x=>x==='f'?'Kvinde':x==='m'?'Mand':'–')}</select></td>
-    <td data-l="Relation"><input data-f="rel" list="relations" value="${esc(g.rel)}" placeholder="Familie, venner…" aria-label="Relation"></td>
+  $('grows').innerHTML=list.map(g=>`<tr data-id="${g.id}" class="${OPEN.has(g.id)?'open ':''}${!kidsIn()&&g.child?'excl':''}"${!kidsIn()&&g.child?' title="Barn – regnes ikke med, mens planen er uden børn"':''}>
+    <td class="c-name" data-l="Navn"><input data-f="name" value="${esc(g.name)}" placeholder="Navn" aria-label="Navn"><span class="peek">${esc(peek(g))}</span></td>
+    <td class="x" data-l="Side"><select class="sel" data-f="side" aria-label="Side">${opts(['A','B','AB'],g.side,sideName)}</select></td>
+    <td class="x" data-l="Køn"><select class="sel" data-f="sex" aria-label="Køn">${opts(['','f','m'],g.sex,x=>x==='f'?'Kvinde':x==='m'?'Mand':'–')}</select></td>
+    <td class="x" data-l="Relation"><input data-f="rel" list="relations" value="${esc(g.rel)}" placeholder="Familie, venner…" aria-label="Relation"></td>
     <td data-l="Svar"><select class="sel rsvp st-${g.rsvp}" data-f="rsvp" aria-label="Svar">${opts(Object.keys(RSVP),g.rsvp,o=>RSVP[o])}</select></td>
-    <td class="c" data-l="Barn"><input type="checkbox" data-f="child" data-t="bool" ${g.child?'checked':''} aria-label="Barn"></td>
-    <td class="c" data-l="Overnatning"><input type="checkbox" data-f="stay" data-t="bool" ${g.stay?'checked':''} aria-label="Overnatning"></td>
-    <td data-l="Kost / allergi"><input data-f="diet" value="${esc(g.diet)}" placeholder="Vegetar, glutenfri…" aria-label="Kost"></td>
-    <td class="c-note" data-l="Note"><input class="note" data-f="note" value="${esc(g.note)}" placeholder="Note" aria-label="Note"></td>
+    <td class="c x" data-l="Barn"><input type="checkbox" data-f="child" data-t="bool" ${g.child?'checked':''} aria-label="Barn"></td>
+    <td class="c x" data-l="Overnatning"><input type="checkbox" data-f="stay" data-t="bool" ${g.stay?'checked':''} aria-label="Overnatning"></td>
+    <td class="x" data-l="Kost / allergi"><input data-f="diet" value="${esc(g.diet)}" placeholder="Vegetar, glutenfri…" aria-label="Kost"></td>
+    <td class="c-note x" data-l="Note"><input class="note" data-f="note" value="${esc(g.note)}" placeholder="Note" aria-label="Note"></td>${moreCell(g.id)}
     <td class="c-del"><button class="del" data-del="1" aria-label="Slet ${esc(g.name)}">${svgX}</button></td></tr>`).join('')
     || `<tr><td colspan="10"><div class="empty">${state.guests_list.length?'Ingen gæster matcher.':'Ingen gæster endnu – tilføj dem herunder.'}</div></td></tr>`;
-  document.querySelectorAll('#gtbl th.sort').forEach(th=>th.classList.toggle('on',th.dataset.s===ui.gSort));
+  document.querySelectorAll('#gtbl th.sort').forEach(th=>sortMark(th,ui.gSort,ui.gDir));
 }
 
 /* ---------- BORDPLAN ---------- */
 const SEAT={SH:30,W:170,R:14};
+/* navne på langborde: hvert navn må kun fylde sin halvdel, så de to sider aldrig løber sammen. Navnet måles, ikke tælles */
+const measure=(()=>{ const c=document.createElement('canvas').getContext('2d'), memo=new Map(); document.fonts?.ready.then(()=>{ memo.clear(); if(page==='bordplan'&&!drag) drawPlan(); });
+  return (t,font)=>{ const k=font+t; if(!memo.has(k)){ if(memo.size>3000) memo.clear(); c.font=font; memo.set(k,c.measureText(t).width); } return memo.get(k); }; })();
+function fitName(n,w,font){ n=(n||'').trim(); if(measure(n,font)<=w) return n; const p=n.split(/\s+/), first=p[0];
+  for(const v of p.length>1?[`${first} ${p[p.length-1][0]}.`,first]:[]) if(measure(v,font)<=w) return v;
+  let k=first.length; while(k>1&&measure(first.slice(0,k)+'…',font)>w) k--; return first.slice(0,k)+'…'; }
+const initials=n=>{ const p=(n||'').trim().split(/\s+/).filter(Boolean); return (p[0]?.[0]||'')+(p.length>1?p[p.length-1][0]:''); };
 function tableGeom(t){
   const seats=[];
   if(t.lounge){ if(t.type==='round'){ const R=Math.max(30,10+t.seats*6); return {w:2*R,h:2*R,cx:R,cy:R,R,seats:[],pad:{l:10,r:10,t:10,b:10}}; } return {w:SEAT.W,h:Math.max(60,t.seats*SEAT.SH*0.6+16),seats:[],pad:{l:10,r:10,t:10,b:10}}; }
@@ -1407,7 +1463,7 @@ function renderSeating(){
   $('poolHint').textContent = ui.selGuest ? `Klik på en plads til ${guestName(ui.selGuest)}` : `${pool.length} mangler plads.`;
   $('poolAction').innerHTML = selSeated ? `<button class="ghost" id="unseatSel">Tag ${esc(shortName(guestName(ui.selGuest)))} væk fra ${esc(selSeated.table.name)}</button>` : ui.selGuest ? `<button class="ghost" id="clearSel">Fortryd valg</button>` : '';
   const cap=state.tables.reduce((a,t)=>a+totalSeats(t),0); const nL=state.tables.filter(t=>t.lounge).length;
-  $('seatHint').textContent=`${seatedGuests()} gæster placeret af ${gs.yes} med ja (${gs.maybe} afventer) · ${cap} pladser ved ${seatTables().length} borde${nL?` (+ ${nL} loungeborde, tæller ikke)`:''}${!kidsIn()&&gs.child?` · ${nKids(gs.child)} er ikke regnet med`:''}`;
+  $('seatHint').textContent=`${seatedGuests()} af ${gs.yes+gs.maybe} gæster placeret (${gs.yes} ja, ${gs.maybe} afventer) · ${cap} pladser ved ${seatTables().length} borde${nL?` (+ ${nL} loungeborde, tæller ikke)`:''}${!kidsIn()&&gs.child?` · ${nKids(gs.child)} er ikke regnet med`:''}`;
   renderTsel(); drawPlan(); renderTlists(); renderVersions();
   $('addZone').innerHTML='<option value="">+ Område…</option>'+Object.keys(ZONES).map(k=>`<option value="${k}">${ZONES[k]}</option>`).join('');
 }
@@ -1436,6 +1492,7 @@ function renderTsel(){
     el.innerHTML=`<span style="color:var(--muted)">Område</span><select data-tf="type">${opts(Object.keys(ZONES),z.type,k=>ZONES[k])}</select><input class="n" data-tf="label" value="${esc(z.label)}" placeholder="Navn" aria-label="Navn"><label>Bredde <input class="num tab" data-tf="w" inputmode="decimal" value="${m(z.w)}"> m</label><label>Dybde <input class="num tab" data-tf="h" inputmode="decimal" value="${m(z.h)}"> m</label>
     <button class="ghost danger" data-tdel="1" style="margin-left:auto">Slet område</button><button class="ghost" data-tclose="1">Luk</button>`; }
 }
+const fitName2=(n,w)=>{ const f='14px Fraunces'; if(measure(n,f)<=w) return n; let k=n.length; while(k>1&&measure(n.slice(0,k)+'…',f)>w) k--; return n.slice(0,k)+'…'; };
 function drawPlan(){
   const svg=$('plan');
   const F=!!ui.focus; // fokuseret bordplan: kun bordene i bordplanen, uden rum, områder, døre og loungeborde
@@ -1461,12 +1518,15 @@ function drawPlan(){
       return `<g class="tb lounge${sel?' sel':''}" data-kind="table" data-id="${t.id}" data-table="${t.id}" transform="translate(${t.x} ${t.y})">${body}${lbl}</g>`; }
     const body = t.type==='round' ? `<circle class="body" cx="${g.cx}" cy="${g.cy}" r="${g.R}"/>` : `<rect class="body" x="0" y="0" width="${g.w}" height="${g.h}" rx="8"/>`;
     const label = t.type==='round' ? `<text class="tname" x="${g.cx}" y="${g.cy-2}" text-anchor="middle">${esc(t.name)}</text><text class="tcount" x="${g.cx}" y="${g.cy+12}" text-anchor="middle">${seatedAt(t)}/${totalSeats(t)}</text>`
-      : `<text class="tname" transform="translate(${g.w/2} ${g.h/2}) rotate(-90)" text-anchor="middle" dy="-1">${esc(t.name)}</text><text class="tcount" transform="translate(${g.w/2} ${g.h/2}) rotate(-90)" text-anchor="middle" dy="11">${seatedAt(t)}/${totalSeats(t)}</text>`;
+      : t.rot ? `<text class="tname" transform="translate(-38 ${g.h}) rotate(-90)">${esc(fitName2(t.name,g.h-50))}</text><text class="tcount" transform="translate(-38 0) rotate(-90)" text-anchor="end">${seatedAt(t)}/${totalSeats(t)}</text>`
+      : `<text class="tname" x="-32" y="-9">${esc(fitName2(t.name,t.ends?98:150))}</text><text class="tcount" x="${g.w+32}" y="-9" text-anchor="end">${seatedAt(t)}/${totalSeats(t)}</text>`;
     const rotT = t.type==='long'&&t.rot ? ` rotate(90 ${g.w/2} ${g.h/2})` : '';
     const seats=g.seats.map(sd=>{ const id=t.seatMap[sd.i]; const nm=id?guestName(id):''; const gg=id&&id!=='A'&&id!=='B'?state.guests_list.find(x=>x.id===id):null;
       const cls=['seat', id?'occ':'empty', id?'side-'+guestSide(id):'', id?'sex-'+(guestSex(id)||'x'):'', (id==='A'||id==='B')?'couple':'', gg&&gg.rsvp==='maybe'?'maybe':'', id&&outOfPlan(id)?'excl':'', ui.selGuest&&ui.selGuest===id?'sel':'', ui.selGuest&&!id?'target':''].filter(Boolean).join(' ');
-      const tr=sd.rot!=null?` transform="rotate(${sd.rot.toFixed(1)} ${sd.tx} ${sd.ty})" dy="4"`:''; const txt=id?esc(sd.inside?shortName(nm,16):shortName(nm)):(sd.i+1);
-      return `<g class="${cls}" data-seat="${sd.i}" data-table="${t.id}"><title>${id?esc(nm)+(outOfPlan(id)?' – barn, regnes ikke med lige nu':''):'Ledig plads'}</title><circle class="hit" cx="${sd.x}" cy="${sd.y}" r="${SEAT.R+9}" fill="transparent" stroke="none"/><circle cx="${sd.x}" cy="${sd.y}" r="${SEAT.R}"/><text class="${sd.inside?'in':''}" x="${sd.tx}" y="${sd.ty}" text-anchor="${sd.anchor}"${tr}>${txt}</text></g>`; }).join('');
+      const tr=sd.rot!=null?` transform="rotate(${sd.rot.toFixed(1)} ${sd.tx} ${sd.ty})" dy="4"`:''; const opp=sd.inside?t.seatMap[(sd.i+t.seats)%(2*t.seats)]:null; const bold=id==='A'||id==='B';
+      const txt=id?esc(sd.inside?fitName(nm,opp?72:125,(bold?'700 ':'')+'11px Karla'):shortName(nm)):(sd.i+1);
+      const ini=id?`<text class="ini" x="${sd.x}" y="${sd.y+(bold?5.5:3.5)}" text-anchor="middle"${t.type==='long'&&t.rot?` transform="rotate(-90 ${sd.x} ${sd.y})"`:''}>${bold?'♥':esc(initials(nm))}</text>`:'';
+      return `<g class="${cls}" data-seat="${sd.i}" data-table="${t.id}"><title>${id?esc(nm)+(outOfPlan(id)?' – barn, regnes ikke med lige nu':''):'Ledig plads'}</title><circle class="hit" cx="${sd.x}" cy="${sd.y}" r="${SEAT.R+9}" fill="transparent" stroke="none"/><circle cx="${sd.x}" cy="${sd.y}" r="${SEAT.R}"/><text class="${sd.inside?'in':''}" x="${sd.tx}" y="${sd.ty}" text-anchor="${sd.anchor}"${tr}>${txt}</text>${ini}</g>`; }).join('');
     return `<g class="tb${sel?' sel':''}${rotT?' rot':''}" data-kind="table" data-id="${t.id}" data-table="${t.id}" transform="translate(${t.x} ${t.y})${rotT}">${body}${label}${seats}</g>`; });
   svg.innerHTML = defs + rooms + zones + doors + parts.join('') + (!tabs.length&&(F||!state.rooms.length) ? `<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="var(--muted)" font-size="14">${F?'Ingen borde i bordplanen endnu – afslut fokus for at tilføje borde.':'Tilføj et rum, et langbord eller et rundt bord for at komme i gang.'}</text>` : '');
   $('zoomPct').textContent=Math.round(ui.zoom*100)+' %';
@@ -1548,7 +1608,7 @@ function renderProgram(){
   const prog=[...state.program].sort((a,b)=>progMinutes(a.time)-progMinutes(b.time));
   let night=false;
   $('program').innerHTML=prog.map(p=>{ let div=''; if(!night&&progMinutes(p.time)>=24*60&&progMinutes(p.time)<9999){ night=true; div='<div class="nightdiv"><span>Efter midnat – næste dag</span></div>'; }
-    return div+`<div class="slot" data-id="${p.id}"><input class="time tab${progMinutes(p.time)>=9999?' bad':''}" data-f="time" value="${esc(p.time)}" placeholder="13:00" aria-label="Tidspunkt" title="${progMinutes(p.time)>=9999?'Skriv tidspunkt som 13:00':''}"><span class="dot"></span><div><input class="title" data-f="title" value="${esc(p.title)}" placeholder="Hvad sker der?" aria-label="Punkt"><input class="desc" data-f="desc" value="${esc(p.desc)}" placeholder="Detaljer" aria-label="Detaljer"></div><button class="iconbtn" data-del="1" aria-label="Slet punkt">${svgX}</button></div>`; }).join('')||'<p class="empty">Programmet er tomt.</p>';
+    return div+`<div class="slot" data-id="${p.id}"><input class="time tab${progMinutes(p.time)>=9999?' bad':''}" data-f="time" value="${esc(p.time)}" placeholder="13:00" aria-label="Tidspunkt" title="${progMinutes(p.time)>=9999?'Skriv tidspunkt som 13:00':''}"><span class="dot"></span><div><textarea rows="1" class="title" data-f="title" placeholder="Hvad sker der?" aria-label="Punkt">${esc(p.title)}</textarea><textarea rows="1" class="desc" data-f="desc" placeholder="Detaljer" aria-label="Detaljer">${esc(p.desc)}</textarea></div><button class="iconbtn" data-del="1" aria-label="Slet punkt">${svgX}</button></div>`; }).join('')||'<p class="empty">Programmet er tomt.</p>';
 }
 function monthsBefore(k){ const [y,m]=k.split('-').map(Number); const [wy,wm]=state.date.split('-').map(Number); const n=(wy-y)*12+(wm-m); return n>0?`${n} mdr. før`:n===0?'bryllupsmåneden':`${-n} mdr. efter`; }
 
@@ -1600,10 +1660,10 @@ function renderVendors(){
 function renderIndslag(){
   const tot=state.speeches.reduce((a,x)=>a+(+x.minutes||0),0);
   $('speechSum').textContent=`${state.speeches.length} indslag · ca. ${tot} minutter i alt · ${state.speeches.filter(x=>x.done).length} aftalt`;
-  $('speeches').innerHTML=state.speeches.map(x=>`<tr data-id="${x.id}">
-    <td class="c-name" data-l="Hvem"><input data-f="who" value="${esc(x.who)}" placeholder="Hvem"></td><td data-l="Hvad"><input data-f="what" value="${esc(x.what)}" placeholder="Tale, sang, leg…"></td>
-    <td data-l="Hvornår"><input data-f="when" value="${esc(x.when)}" placeholder="Under forretten"></td><td class="r" data-l="Minutter"><input class="money tab" data-f="minutes" inputmode="numeric" value="${x.minutes||''}" style="width:64px"></td>
-    <td class="c-note" data-l="Note"><input class="note" data-f="note" value="${esc(x.note)}" placeholder="Note"></td><td class="c" data-l="Aftalt"><input type="checkbox" data-f="done" data-t="bool" ${x.done?'checked':''}></td>
+  $('speeches').innerHTML=state.speeches.map(x=>`<tr data-id="${x.id}"${OPEN.has(x.id)?' class="open"':''}>
+    <td class="c-name" data-l="Hvem"><input data-f="who" value="${esc(x.who)}" placeholder="Hvem"><span class="peek">${esc([x.what,x.when,x.minutes?x.minutes+' min':''].filter(Boolean).join(' · '))}</span></td><td class="x" data-l="Hvad"><input data-f="what" value="${esc(x.what)}" placeholder="Tale, sang, leg…"></td>
+    <td class="x" data-l="Hvornår"><input data-f="when" value="${esc(x.when)}" placeholder="Under forretten"></td><td class="r x" data-l="Minutter"><input class="money tab" data-f="minutes" inputmode="numeric" value="${x.minutes||''}" style="width:64px"></td>
+    <td class="c-note x" data-l="Note"><input class="note" data-f="note" value="${esc(x.note)}" placeholder="Note"></td>${moreCell(x.id)}<td class="c x" data-l="Aftalt"><input type="checkbox" data-f="done" data-t="bool" ${x.done?'checked':''}></td>
     <td class="c-del"><button class="del" data-del="1" aria-label="Slet">${svgX}</button></td></tr>`).join('')||'<tr><td colspan="7"><div class="empty">Ingen indslag endnu.</div></td></tr>';
   $('photos').innerHTML=state.photos.map(x=>`<div class="task${x.done?' done':''}" data-id="${x.id}" style="grid-template-columns:22px 1fr 28px"><input type="checkbox" data-f="done" data-t="bool" ${x.done?'checked':''}><input class="t" data-f="text" value="${esc(x.text)}" placeholder="Hvem skal med på billedet?"><button class="iconbtn" data-del="1" aria-label="Slet">${svgX}</button></div>`).join('')||'<p class="empty">Ingen billeder på listen.</p>';
   const KINDS=['Første dans','Ind i kirken','Ud af kirken','Skal spilles','Brudevals','Sidste sang','Spil IKKE'];
@@ -1641,7 +1701,8 @@ function fmtStamp(ms){ const d=new Date(ms); return `${d.getDate()}. ${MONTHS[d.
 /* ---------- orchestration ---------- */
 const PAGES={overblik:renderOverblik,budget:renderBudget,gaester:renderGuests,bordplan:renderSeating,tidsplan:renderTasks,program:renderProgram,steder:renderPlaces,leverandorer:renderVendors,indslag:renderIndslag,gaver:renderGifts,noter:renderNotes};
 function render(){ renderHeader(); PAGES[page](); }
-function route(){ const h=(location.hash||'#overblik').slice(1); page=PAGES[h]?h:'overblik'; document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!=='page-'+page); ui.selGuest=null; ui.sel=null; render(); window.scrollTo({top:0}); }
+function route(){ const h=(location.hash||'#overblik').slice(1); page=PAGES[h]?h:'overblik'; document.body.dataset.page=page; document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!=='page-'+page); ui.selGuest=null; ui.sel=null; render(); window.scrollTo({top:0});
+  { const nav=$('nav'), a=nav.querySelector('.on'); if(a) nav.scrollLeft=a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2; } } // den aktive fane skal altid kunne ses
 window.addEventListener('hashchange',route);
 function logChange(label){ const now=Date.now(); const last=state.log[state.log.length-1]; label=(label||'').trim().slice(0,60);
   if(last && last.who===WHO && last.page===page && last.label===label && now-last.t<10*60000){ last.t=now; return; }
@@ -1672,7 +1733,7 @@ $('brows').addEventListener('click',e=>{
 });
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-add-item]'); if(!b) return; const name=b.dataset.addItem;
   if(ui.bFilter!=='all'){ ui.bFilter='all'; document.querySelectorAll('#bFilters .fchip').forEach(c=>c.classList.toggle('on',c.dataset.f==='all')); }
-  const it={id:uid(),name,planned:0,perGuest:null,paid:0,owner:'',supplier:'',note:'',scope:guessScope(name),u:Date.now()}; state.items.unshift(it); if(!name) AUTO_SCOPE.add(it.id); commit();
+  const it={id:uid(),name,planned:0,perGuest:null,paid:0,owner:'',supplier:'',note:'',scope:guessScope(name),u:Date.now()}; state.items.unshift(it); OPEN.add(it.id); if(!name) AUTO_SCOPE.add(it.id); commit();
   const tr=$('brows').querySelector(`tr[data-id="${it.id}"]`); const inp=tr.querySelector(name?'input.money':'[data-f="name"]'); inp.focus(); if(inp.classList.contains('money')) inp.select(); tr.scrollIntoView({block:'nearest'}); });
 bindEdits($('contribs'), ()=>state.contribs, ()=>'light');
 $('contribs').addEventListener('click',e=>{ const row=e.target.closest('[data-id]'); if(row&&e.target.closest('[data-del]')){ const x=state.contribs.find(y=>y.id===row.dataset.id); delWithUndo(()=>state.contribs,x.id,x.from||'Bidrag'); } });
@@ -1686,12 +1747,13 @@ $('guests').addEventListener('blur',e=>{ e.target.value=guestCount()?knum(guestC
 $('guestsAuto').addEventListener('change',e=>{ const n=guestCount(); state.guestsAuto=e.target.checked; if(!state.guestsAuto) state.guests=n; commit('full', state.guestsAuto?'gæsteantal følger gæstelisten':'gæsteantal sat manuelt'); });
 
 /* ---------- events: guests ---------- */
-bindEdits($('grows'), ()=>state.guests_list, (g,f,el,row)=>{ if(f==='rsvp'){ el.className='sel rsvp st-'+g.rsvp; if(g.rsvp==='no') unseat(g.id); } if(f==='name'&&!g.sex){ const gs=guessSex(g.name); if(gs){ g.sex=gs; const sel=row.querySelector('[data-f="sex"]'); if(sel) sel.value=gs; } } return 'none'; });
+bindEdits($('grows'), ()=>state.guests_list, (g,f,el,row)=>{ row.querySelector('.peek').textContent=peek(g); if(f==='rsvp'){ const was=(el.className.match(/st-(\w+)/)||[])[1]; el.className='sel rsvp st-'+g.rsvp;
+  if(g.rsvp==='no'){ const spot=seated().get(g.id); unseat(g.id); if(spot) toast(`${g.name||'Gæsten'} har mistet sin plads ved ${spot.table.name}`,()=>{ g.rsvp=was||'yes'; g.u=Date.now(); const t=state.tables.find(t=>t.id===spot.table.id); if(t&&!t.seatMap[spot.seat]&&spot.seat<t.seatMap.length&&!seated().has(g.id)){ t.seatMap[spot.seat]=g.id; t.u=Date.now(); } commit('full',`${g.name}: svar fortrudt`); }); } } if(f==='name'&&!g.sex){ const gs=guessSex(g.name); if(gs){ g.sex=gs; const sel=row.querySelector('[data-f="sex"]'); if(sel) sel.value=gs; } } return 'none'; });
 $('grows').addEventListener('input',e=>{ const f=e.target.dataset.f; if(['rsvp','child','diet','sex','stay'].includes(f)) renderGuests_chipsOnly(); });
 function renderGuests_chipsOnly(){ const gs=guestStats(); $('gChips').innerHTML=`<span class="stpill"><b>${gs.total}</b> inviteret</span><span class="stpill st-yes"><b>${gs.yes}</b> ja</span><span class="stpill st-maybe"><b>${gs.maybe}</b> afventer</span><span class="stpill st-no"><b>${gs.no}</b> nej</span><span class="stpill${kidsIn()?'':' st-maybe'}"><b>${gs.child}</b> ${gs.child===1?'barn':'børn'}${kidsIn()?'':' – ikke regnet med'}</span><span class="stpill"><b>${gs.stay}</b> overnatter</span><span class="stpill"><b>${gs.f}</b> kvinder · <b>${gs.m}</b> mænd</span><span class="stpill"><b>${gs.diet}</b> særlig kost</span>`; }
 $('grows').addEventListener('click',e=>{ const row=e.target.closest('tr[data-id]'); if(row&&e.target.closest('[data-del]')){ const g=state.guests_list.find(x=>x.id===row.dataset.id); const spot=seated().get(g.id); unseat(g.id);
     delWithUndo(()=>state.guests_list,g.id,g.name,()=>{ const t=spot&&state.tables.find(x=>x.id===spot.table.id); if(t&&spot.seat<t.seatMap.length&&!t.seatMap[spot.seat]&&!seated().has(g.id)){ t.seatMap[spot.seat]=g.id; t.u=Date.now(); } }); } });
-$('gAdd').addEventListener('click',()=>{ const g={id:uid(),name:'',side:'AB',rel:'',rsvp:'maybe',child:false,diet:'',sex:'',note:''}; state.guests_list.push(g); ui.gFilter='all'; ui.gSearch=''; $('gSearch').value=''; document.querySelectorAll('#page-gaester .fchip').forEach(c=>c.classList.toggle('on',c.dataset.f==='all')); commit(); const tr=$('grows').querySelector(`tr[data-id="${g.id}"]`); tr.querySelector('[data-f="name"]').focus(); tr.scrollIntoView({block:'nearest'}); });
+$('gAdd').addEventListener('click',()=>{ const g={id:uid(),name:'',side:'AB',rel:'',rsvp:'maybe',child:false,diet:'',sex:'',note:''}; state.guests_list.push(g); OPEN.add(g.id); ui.gFilter='all'; ui.gSearch=''; $('gSearch').value=''; document.querySelectorAll('#page-gaester .fchip').forEach(c=>c.classList.toggle('on',c.dataset.f==='all')); commit(); const tr=$('grows').querySelector(`tr[data-id="${g.id}"]`); tr.querySelector('[data-f="name"]').focus(); tr.scrollIntoView({block:'nearest'}); });
 $('gBulk').addEventListener('click',()=>{ $('bulkModal').classList.add('show'); setTimeout(()=>$('bulkText').focus(),50); });
 $('bulkCancel').addEventListener('click',()=>$('bulkModal').classList.remove('show'));
 $('bulkForm').addEventListener('submit',e=>{ e.preventDefault(); const lines=$('bulkText').value.split('\n').map(l=>l.trim()).filter(Boolean); let n=0;
@@ -1880,7 +1942,7 @@ bindFilters($('page-leverandorer').querySelector('.filters'),'vFilter',renderVen
 
 bindEdits($('speeches'), ()=>state.speeches, (x,f,el,row)=>{ if(f==='minutes'||f==='done'){ const tot=state.speeches.reduce((a,y)=>a+(+y.minutes||0),0); $('speechSum').textContent=`${state.speeches.length} indslag · ca. ${tot} minutter i alt · ${state.speeches.filter(y=>y.done).length} aftalt`; } return 'none'; });
 $('speeches').addEventListener('click',e=>{ const row=e.target.closest('[data-id]'); if(row&&e.target.closest('[data-del]')){ const x=state.speeches.find(y=>y.id===row.dataset.id); delWithUndo(()=>state.speeches,x.id,x.who||x.what||'Indslag'); } });
-$('speechAdd').addEventListener('click',()=>{ const x={id:uid(),who:'',what:'',when:'',minutes:5,note:'',done:false}; state.speeches.push(x); commit('full','nyt indslag'); $('speeches').querySelector(`[data-id="${x.id}"] input`).focus(); });
+$('speechAdd').addEventListener('click',()=>{ const x={id:uid(),who:'',what:'',when:'',minutes:5,note:'',done:false}; state.speeches.push(x); OPEN.add(x.id); commit('full','nyt indslag'); $('speeches').querySelector(`[data-id="${x.id}"] input`).focus(); });
 bindEdits($('photos'), ()=>state.photos, (x,f,el,row)=>{ if(f==='done') row.classList.toggle('done',x.done); return 'none'; });
 $('photos').addEventListener('click',e=>{ const row=e.target.closest('[data-id]'); if(row&&e.target.closest('[data-del]')){ const x=state.photos.find(y=>y.id===row.dataset.id); delWithUndo(()=>state.photos,x.id,x.text||'Billede'); } });
 $('photoAdd').addEventListener('click',()=>{ const x={id:uid(),text:'',done:false}; state.photos.push(x); commit('full','nyt billede på listen'); $('photos').querySelector(`[data-id="${x.id}"] .t`).focus(); });
@@ -1899,9 +1961,11 @@ $('wishAdd').addEventListener('click',()=>{ ui.wishFilter='all'; document.queryS
 bindFilters($('page-gaver').querySelector('.card:last-child .filters'),'wishFilter',renderWishes);
 
 /* textarea-højde følger indholdet (Safari kender ikke field-sizing) */
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.matches('.slot textarea.title')){ e.preventDefault(); e.target.blur(); } });
+window.addEventListener('resize',()=>document.querySelectorAll('.slot textarea').forEach(autosize));
 function autosize(ta){ ta.style.height='auto'; ta.style.height=(ta.scrollHeight+2)+'px'; }
 document.addEventListener('input',e=>{ if(e.target.tagName==='TEXTAREA'&&!e.target.readOnly) autosize(e.target); });
-new MutationObserver(()=>{ document.querySelectorAll('.note textarea,.ecard textarea').forEach(ta=>{ if(!ta.dataset.sized){ ta.dataset.sized='1'; autosize(ta); } }); }).observe(document.body,{childList:true,subtree:true});
+new MutationObserver(()=>{ document.querySelectorAll('.note textarea,.ecard textarea,.slot textarea').forEach(ta=>{ if(!ta.dataset.sized){ ta.dataset.sized='1'; autosize(ta); } }); }).observe(document.body,{childList:true,subtree:true});
 
 /* ---------- global search ---------- */
 function searchAll(q){ q=q.trim().toLowerCase(); if(q.length<2) return []; const hit=(...f)=>f.some(x=>String(x||'').toLowerCase().includes(q)); const R=[];
@@ -1945,9 +2009,12 @@ $('date').addEventListener('change',e=>{ state.date=e.target.value; commit(); })
 
 
 /* ---------- import / export / reset / theme / toast ---------- */
-$('export').addEventListener('click',()=>{ const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`bryllup-${state.nameA}-${state.nameB}.json`.replace(/\s+/g,'-'); a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); toast('Fil eksporteret'); });
+function exportJson(tag=''){ const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`bryllup-${state.nameA}-${state.nameB}${tag}.json`.replace(/\s+/g,'-'); a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
+$('export').addEventListener('click',()=>{ exportJson('-'+todayStr()); toast('Fil eksporteret'); });
 $('import').addEventListener('click',()=>$('file').click());
-$('file').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f) return; f.text().then(txt=>{ const s=JSON.parse(txt); if(!s||!Array.isArray(s.items)) throw 0; state=normalize(s); commit(); Sync.pushAll(); toast('Importeret'); }).catch(()=>toast('Kunne ikke læse filen – er det en eksport herfra?')); e.target.value=''; });
+$('file').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f) return; f.text().then(txt=>{ const s=JSON.parse(txt); if(!s||!Array.isArray(s.items)) throw 0;
+  if(!confirm(`Importen ERSTATTER hele jeres fælles plan.\n\nNu: ${state.guests_list.length} gæster, ${state.items.length} poster\nFilen: ${(s.guests_list||[]).length} gæster, ${s.items.length} poster\n\nEn kopi af den nuværende plan hentes ned først. Fortsæt?`)) return;
+  exportJson('-foer-import-'+todayStr()); state=normalize(s); commit(); Sync.pushAll(); toast('Importeret'); }).catch(()=>toast('Kunne ikke læse filen – er det en eksport herfra?')); e.target.value=''; });
 $('clean').addEventListener('click',()=>{ if(!confirm('Gør klar til jeres egne data?\n\nFjerner: eksempelgæster, bordplaceringer, eksempelnoter, gaver og ændringsloggen. Nulstiller beløb og betalt på budgetposterne og sætter opgaver til "ikke klaret".\n\nBeholder: budgetposter, rum/områder/borde, opgaver, program, steder, leverandører, taler, fotoliste og sange som skabelon.')) return;
   const now=Date.now(); state.guests_list.forEach(g=>{ state.tomb[g.id]=now; }); state.guests_list=[]; state.tables.forEach(t=>{ t.seatMap=t.seatMap.map(()=>null); t.u=now; });
   state.notes.forEach(n=>{ state.tomb[n.id]=now; }); state.notes=[]; state.gifts.forEach(g=>{ state.tomb[g.id]=now; }); state.gifts=[]; state.log=[];
@@ -1959,7 +2026,7 @@ const root=document.documentElement; try{ const th=localStorage.getItem(KEY+'.th
 /* tre temaer: lyst → rosa → mørkt. Uden et valg følger siden systemet (lyst/mørkt) */
 const THEMES=['light','rose','dark'];
 const THEME_NAME={light:'Lyst tema', rose:'Rosa tema', dark:'Mørkt tema'};
-const THEME_META={light:'#2f5d5a', rose:'#a8406a', dark:'#121514'};
+const THEME_META={light:'#26574f', rose:'#a8406a', dark:'#121514'};
 const THEME_ICON={
   light:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/>',
   rose:'<path d="M12 20.3s-7.3-4.4-7.3-9.4A4.1 4.1 0 0 1 12 8.2a4.1 4.1 0 0 1 7.3 2.7c0 5-7.3 9.4-7.3 9.4z"/>',
@@ -2069,7 +2136,7 @@ const Sync=(()=>{
     if(window.claude&&typeof claude.use==='function'){ try{ const db=await claude.use('db'); if(db){ mode='db'; dbDoc=db.doc('bryllup/main'); status('saving','Forbinder…');
       dbDoc.onSnapshot(snap=>{ if(snap.exists) apply(snap.data()); else if(!snap.metadata.fromCache) pushNow(); if(!pending) status('ok','Synkroniseret'); },()=>status('error','Delt lagring utilgængelig'));
       $('footText').textContent='Alt deles live mellem alle, der har siden åben.'; if(!WHO) askWho(); return; } }catch(e){} }
-    if(CFG.API_URL){ mode='api'; $('logout').hidden=false; document.body.classList.add('locked'); $('footText').textContent='Alt deles via jeres fælles server – I ser det samme. Du logges ud efter en times inaktivitet.';
+    if(CFG.API_URL){ mode='api'; $('logout').hidden=false; $('clean').hidden=$('reset').hidden=true; /* kan ét tryk slette den fælles plan? nej */ document.body.classList.add('locked'); $('footText').textContent='Alt deles via jeres fælles server – I ser det samme. Du logges ud efter en times inaktivitet.';
       try{ code=localStorage.getItem(CODE_KEY)||''; }catch(e){}
       if(code&&!idle()){ touch(); unlock(); if(!WHO) askWho(); pull(); } else { forget(); lock(); }
       ['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{ if(code) touch(); },{passive:true}));
