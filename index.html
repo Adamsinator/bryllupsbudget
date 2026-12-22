@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2f5d5a">
-<meta name="build" content="2026-10-08 12:44">
+<meta name="build" content="2026-12-22 17:17">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Bryllup">
@@ -120,7 +120,7 @@ h1 a.home:hover .amp{color:var(--ink)}
 .pill.over{background:var(--crit-soft);color:var(--crit)} .pill.thin{background:var(--warn-soft);color:var(--warn-text)}
 .linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;font-size:12.5px;cursor:pointer}
 
-.bsplit{margin-top:14px;display:grid;grid-template-columns:1.3fr 1fr;background:var(--surface);border:1px solid var(--hair);border-radius:var(--r);overflow:hidden}
+.bsplit{margin-top:14px;display:grid;grid-template-columns:1.25fr 1fr 1fr;background:var(--surface);border:1px solid var(--hair);border-radius:var(--r);overflow:hidden}
 .bsplit>div{padding:14px 20px 15px;min-width:0}
 .bsplit>div+div{border-left:1px solid var(--hair);background:var(--surface-2)}
 .bsplit .l{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
@@ -128,7 +128,8 @@ h1 a.home:hover .amp{color:var(--ink)}
 .bsplit .sub{font-size:12.5px;color:var(--ink-2);margin-top:3px}
 .scopebtn{display:inline-block;border:1px solid var(--hair);background:transparent;border-radius:999px;padding:1px 8px;margin:3px 0 0 6px;font-size:11px;color:var(--muted);white-space:nowrap}
 .scopebtn:hover{border-color:var(--accent);color:var(--accent)}
-.scopebtn.out{background:var(--warn-soft);color:var(--warn-text);border-color:transparent}
+.scopebtn.sted{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.scopebtn.udenom{background:var(--warn-soft);color:var(--warn-text);border-color:transparent}
 .bufbar{margin-top:14px;background:var(--surface);border:1px solid var(--hair);border-radius:var(--r);padding:14px 20px 16px}
 .bufbar .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 h2{margin:0;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:20px;letter-spacing:-.005em}
@@ -203,6 +204,8 @@ h3{margin:0;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:17px}
 .tbl input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);padding:0;margin:0 auto;display:block}
 .tbl td.c{text-align:center}
 select.sel{appearance:none;-webkit-appearance:none;padding-right:20px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 11px) 55%,calc(100% - 7px) 55%;background-size:4px 4px;background-repeat:no-repeat;cursor:pointer}
+#gtbl select[data-f=side],#gtbl select[data-f=sex]{min-width:84px} #gtbl select.rsvp{min-width:92px}
+#songtbl select.sel{min-width:116px}
 select.rsvp{font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 20px 3px 9px}
 .tbl input.money{text-align:right;width:104px}
 .tbl input.money.dim::placeholder{color:var(--muted);font-size:11.5px}
@@ -220,6 +223,7 @@ select.rsvp{font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 20p
 .pgbtn.ok.on{background:var(--good-soft);color:var(--good-text)}
 .pgbtn svg{width:14px;height:14px}
 .pg .calc{font-size:11.5px;color:var(--muted);white-space:nowrap;text-align:right}
+.minp{display:flex;align-items:center;justify-content:flex-end;gap:4px;font-size:11.5px;color:var(--muted)} .minp input.money{width:44px;padding:1px 4px;font-size:11.5px}
 .pgcell{display:flex;flex-direction:column;align-items:flex-end}
 .addrow td{padding-top:10px}
 .addbtn{display:inline-flex;align-items:center;gap:8px;border:1px dashed var(--muted);background:transparent;border-radius:7px;padding:7px 12px;color:var(--ink-2);font-size:13.5px}
@@ -568,7 +572,7 @@ body.locked .wrap{display:none}
   .seat text{font-size:12.5px}
   .chip{padding:6px 12px;min-height:34px}
   .dlegend li{padding:5px 8px}
-  .sync{display:none}
+  .sync:not(.error){display:none} /* på touch vises kun fejl – fx når noget ikke er gemt */
   .themebtn{width:40px;height:40px}
   .field input{font-size:16px;min-height:36px}
   .tsel input,.tsel select{min-height:38px}
@@ -652,13 +656,14 @@ window.addEventListener('unhandledrejection',e=>{ window.__errs.push('promise: '
 <!-- ============ BUDGET ============ -->
 <section class="page" id="page-budget" hidden>
   <section class="kpis" aria-label="Overblik">
-    <div class="kpi budget"><div class="l">Samlet ramme</div><div class="v"><input id="budget" class="inl tab" inputmode="numeric" aria-label="Samlet budget i kroner"><small>kr.</small></div><div class="sub"><input id="guests" class="inl tab" inputmode="numeric" aria-label="Antal gæster"> gæster · <span id="perGuest">–</span><br><label style="display:inline-flex;gap:5px;align-items:center;font-size:12.5px;color:var(--muted);margin-top:4px;cursor:pointer"><input type="checkbox" id="guestsAuto" style="accent-color:var(--accent);margin:0"> Følg gæstelisten (ja + afventer + jer to)</label></div></div>
+    <div class="kpi budget"><div class="l">Samlet ramme</div><div class="v"><input id="budgetTotal" class="inl tab" inputmode="numeric" aria-label="Samlet budget i kroner"><small>kr.</small></div><div class="sub"><input id="guests" class="inl tab" inputmode="numeric" aria-label="Antal gæster"> gæster · <span id="perGuest">–</span><br><label style="display:inline-flex;gap:5px;align-items:center;font-size:12.5px;color:var(--muted);margin-top:4px;cursor:pointer"><input type="checkbox" id="guestsAuto" style="accent-color:var(--accent);margin:0"> Følg gæstelisten (ja + afventer + jer to)</label></div></div>
     <div class="kpi"><div class="l">Det koster</div><div class="v" id="kPlanned">–</div><div class="sub" id="kPlannedSub">–</div></div>
     <div class="kpi"><div class="l">Betalt</div><div class="v" id="kPaid">–</div><div class="sub" id="kPaidSub">–</div></div>
     <div class="kpi buffer" id="kBufferWrap"><div class="l">Buffer <span class="pill" id="bufPill">–</span></div><div class="v" id="kBuffer">–</div><div class="sub" id="kBufferSub">–</div></div>
   </section>
-  <section class="bsplit" aria-label="Selve brylluppet og udenom">
-    <div><div class="l">Selve brylluppet</div><div class="v tab" id="sKuvert">–</div><div class="sub" id="sKuvertSub">–</div></div>
+  <section class="bsplit" aria-label="Sted og mad, resten af festen og udenom">
+    <div><div class="l">Sted, mad &amp; drikke</div><div class="v tab" id="sKuvert">–</div><div class="sub" id="sKuvertSub">–</div></div>
+    <div><div class="l">Resten af festen · foto, musik …</div><div class="v tab" id="sFest">–</div><div class="sub" id="sFestSub">–</div></div>
     <div><div class="l">Udenom · tøj, ringe …</div><div class="v tab" id="sOut">–</div><div class="sub" id="sOutSub">–</div></div>
   </section>
   <section class="bufbar" aria-label="Fordeling af budget">
@@ -680,7 +685,7 @@ window.addEventListener('unhandledrejection',e=>{ window.__errs.push('promise: '
   <section class="card full">
     <div class="card-head">
       <div><h2>Udgiftsposter</h2><p class="hint">Forventet pris er jeres skøn/tilbud – udfyld <em>Endelig pris</em>, når regningen kendes, så regnes der med den. ✓ markerer en post som betalt.</p></div>
-      <div class="filters" id="bFilters"><button class="primary" data-add-item="" style="margin-right:6px">+ Tilføj post</button><button class="fchip on" data-f="all">Alle</button><button class="fchip" data-f="fest">Brylluppet</button><button class="fchip" data-f="udenom">Udenom</button><button class="fchip" data-f="unpaid">Ikke betalt</button><button class="fchip" data-f="A">Mie</button><button class="fchip" data-f="B">Adam</button></div>
+      <div class="filters" id="bFilters"><button class="primary" data-add-item="" style="margin-right:6px">+ Tilføj post</button><button class="fchip on" data-f="all">Alle</button><button class="fchip" data-f="sted">Sted &amp; mad</button><button class="fchip" data-f="fest">Resten af festen</button><button class="fchip" data-f="udenom">Udenom</button><button class="fchip" data-f="unpaid">Ikke betalt</button><button class="fchip" data-f="A">Mie</button><button class="fchip" data-f="B">Adam</button></div>
     </div>
     <div class="tblwrap"><table class="tbl" id="btbl">
       <thead><tr><th style="width:14px"></th><th class="sort" data-s="name">Post</th><th>Hvem ordner</th><th class="r sort on" data-s="planned">Forventet</th><th class="r" style="width:110px">Endelig pris</th><th class="r sort" data-s="paid">Betalt</th><th class="r" style="width:48px">Andel</th><th>Note</th><th style="width:30px"></th></tr></thead>
@@ -945,17 +950,27 @@ function makeSample(){
   ];
   return { v:4, nameA:'Mie', nameB:'Adam', date:'2028-06-17', guests:60, budget:225000, updatedAt:0, items, guests_list:guests, tables, rooms, zones, doors:sampleDoors(), tasks, program, notes, places, vendors, speeches, photos, songs, gifts, wishes, log:[] };
 }
-/* «Selve brylluppet» (det der kan sammenlignes med andre steders kuvertpris) vs. «udenom» (jeres eget tøj, ringe …) */
-function guessScope(name){ return /kjole|jakkesæt|habit|smoking|tøj\b|sko\b|\bringe?\b|vielsesring|forlovelsesring|frisør|makeup|make-up|smykke|slør|bryllupsrejse|hvedebrød/i.test(name||'') ? 'udenom' : 'fest'; }
+/* Tre slags poster, så tallene kan sammenlignes fair: «sted» = lokale, mad og drikke (det et steds kuvertpris dækker),
+   «fest» = resten af festen (foto, musik, blomster …), «udenom» = jeres eget (tøj, ringe …) */
+const SCOPES=['sted','fest','udenom'];
+const SCOPE_NAME={sted:'Sted & mad', fest:'Resten af festen', udenom:'Udenom'};
+function guessScope(name){ name=name||'';
+  if(/kjole|jakkesæt|habit|smoking|tøj\b|sko\b|\bringe?\b|vielsesring|forlovelsesring|frisør|makeup|make-up|smykke|slør|bryllupsrejse|hvedebrød/i.test(name)) return 'udenom';
+  if(/lokale|\bmad\b|natmad|morgenmad|middag|brunch|\bvin\b|\bøl\b|drikke|\bbar\b|tjener|servering|reception|kage\b|kuvert|\bmenu\b|kaffe|snacks|dessert|pølsevogn/i.test(name)) return 'sted';
+  return 'fest'; }
 const isOut = i => i.scope==='udenom';
+const AUTO_SCOPE=new Set(); // nye poster uden navn: gæt kategorien, mens navnet skrives – indtil I selv vælger
+const nextScope = i => SCOPES[(SCOPES.indexOf(i.scope)+1)%SCOPES.length];
+const scopeCls = i => 'scopebtn '+i.scope;
+const scopeTitle = i => `${SCOPE_NAME[i.scope]} – tryk for at flytte til «${SCOPE_NAME[nextScope(i)]}»`;
 function renderSplit(){
-  const n=guestCount(), fest=state.items.filter(i=>!isOut(i)), out=state.items.filter(isOut);
-  const sf=fest.reduce((a,i)=>a+plannedOf(i),0), so=out.reduce((a,i)=>a+plannedOf(i),0);
-  $('sKuvert').textContent = n>0 ? `${kr(sf/n)} pr. kuvert` : 'sæt antal gæster';
-  $('sKuvertSub').textContent = `${kr(sf)} ÷ ${knum(n)} kuverter inkl. jer to · ${fest.length} poster – tallet I kan sammenligne med andre steders kuvertpris`;
-  $('sOut').textContent = kr(so);
-  const names=out.filter(i=>i.name).map(i=>i.name);
-  $('sOutSub').textContent = names.length ? `${names.slice(0,4).join(', ')}${names.length>4?` + ${names.length-4} mere`:''} – tæller ikke med i kuvertprisen` : 'Ingen poster endnu – tryk «Brylluppet» på en post for at flytte den hertil';
+  const n=guestCount(), of=k=>state.items.filter(i=>i.scope===k), sum=l=>l.reduce((a,i)=>a+plannedOf(i),0);
+  const names=l=>{ const a=l.filter(i=>i.name).map(i=>i.name); return a.length?`${a.slice(0,3).join(', ')}${a.length>3?` + ${a.length-3} mere`:''}`:'Ingen poster endnu'; };
+  const sted=of('sted'), fest=of('fest'), out=of('udenom'), a=sum(sted), b=sum(fest), c=sum(out);
+  $('sKuvert').textContent = n>0 ? `${kr(a/n)} pr. kuvert` : 'sæt antal gæster';
+  $('sKuvertSub').textContent = `${kr(a)} ÷ ${knum(n)} kuverter inkl. jer to – det tal, der kan sammenlignes med et andet steds kuvertpris`;
+  $('sFest').textContent = kr(b); $('sFestSub').textContent = `${names(fest)}${n>0&&b?` · ${kr(b/n)} pr. kuvert`:''} – betales uanset sted`;
+  $('sOut').textContent = kr(c); $('sOutSub').textContent = `${names(out)} – jeres eget, ikke en del af festen`;
 }
 const SUGGESTIONS = ['Toastmaster','Bryllupsrejse','Overnatning','Gaver til forældre','Kirke & præst','Rådhus','Børnepasning','Lyd & lys','Bordkort & menukort','Uforudset'];
 
@@ -976,7 +991,7 @@ function sampleZones(){ const z=(type,label,x,y,w,h)=>({id:uid(), type, label, x
   z('dance','Dansegulv',830,180,320,440), z('dj','DJ',830,680,150,110), z('bar','Bar',1000,680,150,110),
   z('lounge','Lounge – sofaer og hvil',1230,80,320,480), z('buffet','Kaffe og kage',1230,600,320,100), z('other','Garderobe',1230,760,150,80),
 ]; }
-let state; try{ state = normalize(localLoad() || makeSample()); }catch(e){ console.error('Kunne ikke læse gemte data – starter fra eksempel', e); try{ localStorage.setItem(KEY+'.broken', localStorage.getItem(KEY)||''); }catch(x){} state = normalize(makeSample()); }
+let state, FRESH=!localLoad(); try{ state = normalize(localLoad() || makeSample()); }catch(e){ FRESH=true; console.error('Kunne ikke læse gemte data – starter fra eksempel', e); try{ localStorage.setItem(KEY+'.broken', localStorage.getItem(KEY)||''); }catch(x){} state = normalize(makeSample()); }
 let page = 'overblik';
 const ui = { focus:false, bFilter:'all', bSort:'planned', bDir:-1, gFilter:'all', gSort:'name', gDir:1, gSearch:'', pFilter:'all', selGuest:null, sel:null, zoom:1, tFilter:'open', nSearch:'', vFilter:'all', giftFilter:'all', wishFilter:'all' };
 
@@ -989,8 +1004,9 @@ function normalize(s){
     if(!s.seeded2) ['places','vendors','speeches','photos','songs','rooms','zones'].forEach(k=>{ if(!Array.isArray(s[k])||!s[k].length) need.push(k); });
     if(need.length){ const seed=makeSample(); [...new Set(need)].forEach(k=>{ s[k]=seed[k]; }); }
     s.seeded2=true; }
-  s.items = (s.items||[]).map(i=>({ id:i.id||uid(), name:i.name||'', planned:+i.planned||0, perGuest:i.perGuest==null?null:+i.perGuest, final:+i.final||0, paid:+i.paid||0, owner:OWNERS.includes(i.owner)?i.owner:'', supplier:i.supplier||'', note:i.note||'', minGuests:Math.max(0,+i.minGuests||0), scope:i.scope==='udenom'||i.scope==='fest'?i.scope:guessScope(i.name), u:+i.u||0 }));
+  s.items = (s.items||[]).map(i=>({ id:i.id||uid(), name:i.name||'', planned:+i.planned||0, perGuest:i.perGuest==null?null:+i.perGuest, final:+i.final||0, paid:+i.paid||0, owner:OWNERS.includes(i.owner)?i.owner:'', supplier:i.supplier||'', note:i.note||'', minGuests:Math.max(0,+i.minGuests||0), scope:!SCOPES.includes(i.scope)||(!s.scopeV2&&i.scope==='fest'&&guessScope(i.name)==='sted')?guessScope(i.name):i.scope, u:+i.u||0 }));
   s.guests_list = (s.guests_list||[]).map(g=>({ id:g.id||uid(), name:g.name||'', side:['A','B','AB'].includes(g.side)?g.side:'AB', rel:g.rel||'', rsvp:RSVP[g.rsvp]?g.rsvp:'maybe', child:!!g.child, stay:!!g.stay, diet:g.diet||'', sex:['f','m'].includes(g.sex)?g.sex:'', note:g.note||'', u:+g.u||0 }));
+  s.scopeV2=true; // før fandtes kun «fest» og «udenom»: lokale, mad og drikke er skilt ud én gang
   const gids = new Set(s.guests_list.map(g=>g.id));
   gids.add('A'); gids.add('B');
   s.tables = (s.tables||[]).map((t,k)=>{
@@ -1218,7 +1234,7 @@ function renderOverblik(){
 let COLORS={};
 function renderBudget(){
   const t=totals();
-  if(document.activeElement!==$('budget')) $('budget').value=knum(t.budget);
+  if(document.activeElement!==$('budgetTotal')) $('budgetTotal').value=knum(t.budget);
   syncGuestField(t); renderSplit();
   $('kPlanned').textContent=kr(t.planned);
   { const nf_=state.items.filter(i=>i.final>0).length; $('kPlannedSub').textContent=(t.budget>0?`${pct(t.planned,t.budget)} af rammen · `:'')+`${state.items.length} poster`+(nf_?` · ${nf_} med endelig pris`:''); }
@@ -1241,7 +1257,7 @@ function syncGuestField(t){
   $('guestsAuto').checked=!!state.guestsAuto; inp.readOnly=auto; inp.style.borderBottomStyle=auto?'solid':'dashed'; inp.title=auto?'Følger gæstelisten (ja + afventer + jer to) – slå fra for at skrive et tal selv':'Samlet antal kuverter – inkl. jer to';
   if(auto||document.activeElement!==inp) inp.value=n?knum(n):'';
   const gs=guestStats();
-  $('perGuest').textContent = n>0?`${kr(t.planned/n)} pr. gæst`:'sæt antal';
+  $('perGuest').textContent = n>0?`${kr(t.planned/n)} pr. gæst${state.items.some(isOut)?' – alt inkl. tøj, ringe m.m.':''}`:'sæt antal';
   if(state.guestsAuto&&!state.guests_list.length) $('perGuest').textContent += ' · gæstelisten er tom, så tallet bruges';
   else if(auto) $('perGuest').textContent += ` · ${gs.yes} ja + ${gs.maybe} afventer + jer to${kidsIn()?'':` (uden ${nKids(gs.child)})`}`;
 }
@@ -1272,7 +1288,7 @@ function renderBars(){
   $('bars').innerHTML=items.map(i=>`<div class="bar${i.paid>i.p&&i.p>0?' over':''}" title="${esc(i.name)}: pris ${kr(i.p)}, betalt ${kr(i.paid)}"><span class="n">${esc(i.name)||'(uden navn)'}</span><span class="t"><span class="plan" style="width:${i.p/max*100}%"></span><span class="paid" style="width:${i.paid/max*100}%"></span></span><span class="v tab">${knum(i.paid)} / ${knum(i.p)}</span></div>`).join('')||'<p class="empty">Ingen poster endnu.</p>';
 }
 function budgetItems(){
-  let list=state.items.filter(i=> ui.bFilter==='fest'?!isOut(i): ui.bFilter==='udenom'?isOut(i): ui.bFilter==='unpaid'?i.paid<plannedOf(i): ui.bFilter==='A'||ui.bFilter==='B'?(i.owner===ui.bFilter||i.owner==='AB'):true);
+  let list=state.items.filter(i=> SCOPES.includes(ui.bFilter)?i.scope===ui.bFilter: ui.bFilter==='unpaid'?i.paid<plannedOf(i): ui.bFilter==='A'||ui.bFilter==='B'?(i.owner===ui.bFilter||i.owner==='AB'):true);
   const cmp={name:(a,b)=>a.name.localeCompare(b.name,'da'),planned:(a,b)=>plannedOf(a)-plannedOf(b),paid:(a,b)=>a.paid-b.paid}[ui.bSort];
   const isNew=i=>plannedOf(i)===0&&!i.paid ? 1:0;
   return list.sort((a,b)=>(isNew(b)-isNew(a))||cmp(a,b)*ui.bDir);
@@ -1287,9 +1303,9 @@ function renderBudgetTable(t){
   $('brows').innerHTML=list.map(i=>{ const p=plannedOf(i), pg=i.perGuest!=null, paid=p>0&&i.paid>=p;
     return `<tr data-id="${i.id}">
     <td class="c-sw"><span class="sw" style="background:${COLORS[i.id]||'var(--other)'}"></span></td>
-    <td class="c-name" data-l="Post"><input data-f="name" value="${esc(i.name)}" placeholder="Navn på post" aria-label="Navn"><input class="sup" data-f="supplier" value="${esc(i.supplier)}" placeholder="Leverandør / sted" aria-label="Leverandør"><button class="scopebtn${isOut(i)?' out':''}" data-scope="1" title="${isOut(i)?'Udenom – tæller ikke med i kuvertprisen. Tryk for at flytte til selve brylluppet':'Selve brylluppet – tæller med i kuvertprisen. Tryk for at flytte til udenom'}">${isOut(i)?'Udenom':'Brylluppet'}</button></td>
+    <td class="c-name" data-l="Post"><input data-f="name" value="${esc(i.name)}" placeholder="Navn på post" aria-label="Navn"><input class="sup" data-f="supplier" value="${esc(i.supplier)}" placeholder="Leverandør / sted" aria-label="Leverandør"><button class="${scopeCls(i)}" data-scope="1" title="${scopeTitle(i)}">${SCOPE_NAME[i.scope]}</button></td>
     <td data-l="Hvem ordner">${ownerSel(i.owner)}</td>
-    <td class="r" data-l="${pg?'Pris pr. gæst':'Pris'}"><div class="pgcell"><div class="pg"><button class="pgbtn${pg?' on':''}" data-pg="1" title="${pg?'Slå pris pr. gæst fra':'Beregn ud fra pris pr. gæst'}" aria-pressed="${pg}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 14.2c2.8-.3 4.4 1.6 4.7 4.8"/></svg></button><input class="money tab" data-f="${pg?'perGuest':'planned'}" inputmode="numeric" value="${knum(pg?i.perGuest:i.planned)}" aria-label="${pg?'Pris pr. gæst':'Pris'}"></div>${pg?`<span class="calc tab">${calcTxt(i,p)}</span>`:''}</div></td>
+    <td class="r" data-l="${pg?'Pris pr. gæst':'Pris'}"><div class="pgcell"><div class="pg"><button class="pgbtn${pg?' on':''}" data-pg="1" title="${pg?'Slå pris pr. gæst fra':'Beregn ud fra pris pr. gæst'}" aria-pressed="${pg}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 14.2c2.8-.3 4.4 1.6 4.7 4.8"/></svg></button><input class="money tab" data-f="${pg?'perGuest':'planned'}" inputmode="numeric" value="${knum(pg?i.perGuest:i.planned)}" aria-label="${pg?'Pris pr. gæst':'Pris'}"></div>${pg?`<span class="calc tab">${calcTxt(i,p)}</span><label class="minp" title="Stedet tager betaling for mindst så mange personer – lad feltet stå tomt, hvis der ikke er et minimum">min. pers. <input class="money tab" data-f="minGuests" inputmode="numeric" value="${i.minGuests>0?knum(i.minGuests):''}" placeholder="–" aria-label="Minimum antal personer"></label>`:''}</div></td>
     <td class="r" data-l="Endelig pris"><input class="money tab${i.final>0?'':' dim'}" data-f="final" inputmode="numeric" value="${i.final>0?knum(i.final):''}" placeholder="som forventet" aria-label="Endelig pris" title="Udfyld når den endelige pris kendes – ellers regnes der med det forventede"></td>
     <td class="r" data-l="Betalt"><div class="pg"><button class="pgbtn ok${paid?' on':''}" data-paid="1" title="${paid?'Betalt – klik for at nulstille':'Markér som betalt'}" aria-pressed="${paid}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button><input class="money tab" data-f="paid" inputmode="numeric" value="${knum(i.paid)}" aria-label="Betalt beløb"></div></td>
     <td class="pct c-pct tab">${pct(p,t.planned)}</td>
@@ -1303,7 +1319,7 @@ function renderBudgetTable(t){
 }
 function refreshBudgetLight(){
   const t=totals(); renderDonut(); renderBars();
-  if(document.activeElement!==$('budget')) $('budget').value=knum(t.budget);
+  if(document.activeElement!==$('budgetTotal')) $('budgetTotal').value=knum(t.budget);
   syncGuestField(t); renderSplit();
   $('kPlanned').textContent=kr(t.planned); $('kPlannedSub').textContent=(t.budget>0?`${pct(t.planned,t.budget)} af rammen · `:'')+`${state.items.length} poster`;
   $('kPaid').textContent=kr(t.paid); $('kPaidSub').textContent=`${state.items.filter(i=>plannedOf(i)>0&&i.paid>=plannedOf(i)).length} af ${state.items.length} poster betalt · ${kr(Math.max(0,t.planned-t.paid))} mangler`;
@@ -1628,27 +1644,27 @@ function bindEdits(container, coll, onField){
   container.addEventListener('blur',e=>{ if(e.target.classList.contains('money')){ const v=parseNum(e.target.value); e.target.value=(v===0&&e.target.placeholder)?'':knum(v); } },true);
   container.addEventListener('focus',e=>{ if(e.target.classList.contains('money')) e.target.select(); },true);
 }
-function delWithUndo(coll, id, label){ const arr=coll(); const idx=arr.findIndex(x=>x.id===id); if(idx<0) return; const [it]=arr.splice(idx,1); state.tomb[id]=Date.now(); commit('full',`${label||'element'} slettet`); toast(`«${label||'Element'}» slettet`,()=>{ delete state.tomb[id]; it.u=Date.now(); coll().splice(Math.min(idx,coll().length),0,it); commit('full',`${label||'element'} gendannet`); }); }
+function delWithUndo(coll, id, label, onUndo){ const arr=coll(); const idx=arr.findIndex(x=>x.id===id); if(idx<0) return; const [it]=arr.splice(idx,1); state.tomb[id]=Date.now(); commit('full',`${label||'element'} slettet`); toast(`«${label||'Element'}» slettet`,()=>{ delete state.tomb[id]; it.u=Date.now(); coll().splice(Math.min(idx,coll().length),0,it); if(onUndo) onUndo(); commit('full',`${label||'element'} gendannet`); }); }
 function bindFilters(container, key, after){ container.addEventListener('click',e=>{ const b=e.target.closest('.fchip'); if(!b) return; ui[key]=b.dataset.f; container.querySelectorAll('.fchip').forEach(c=>c.classList.toggle('on',c===b)); after(); }); }
 function bindSort(thead, keyS, keyD, defaults, after){ thead.addEventListener('click',e=>{ const th=e.target.closest('th.sort'); if(!th) return; if(ui[keyS]===th.dataset.s) ui[keyD]*=-1; else { ui[keyS]=th.dataset.s; ui[keyD]=defaults[ui[keyS]]||1; } after(); }); }
 
 /* ---------- events: budget ---------- */
-bindEdits($('brows'), ()=>state.items, (item,f,el,row)=>{ if(f==='paid'){ return 'light'; } return f==='owner'&&ui.bFilter!=='all'?'full':'light'; });
+bindEdits($('brows'), ()=>state.items, (item,f,el,row)=>{ if(f==='name'&&AUTO_SCOPE.has(item.id)){ item.scope=guessScope(item.name); const b=row.querySelector('[data-scope]'); b.className=scopeCls(item); b.title=scopeTitle(item); b.textContent=SCOPE_NAME[item.scope]; } return f==='owner'&&ui.bFilter!=='all'?'full':'light'; });
 $('brows').addEventListener('click',e=>{
   const row=e.target.closest('tr[data-id]'); if(!row) return; const item=state.items.find(x=>x.id===row.dataset.id); if(!item) return;
   if(e.target.closest('[data-pg]')){ if(item.perGuest!=null){ item.planned=plannedOf(item); item.perGuest=null; } else item.perGuest=guestCount()>0?Math.round(item.planned/guestCount()):0; item.u=Date.now(); commit(); const inp=$('brows').querySelector(`tr[data-id="${item.id}"] input.money`); inp.focus(); inp.select(); return; }
-  if(e.target.closest('[data-scope]')){ item.scope=isOut(item)?'fest':'udenom'; item.u=Date.now(); commit('full', `${item.name||'post'} → ${isOut(item)?'udenom':'selve brylluppet'}`); return; }
+  if(e.target.closest('[data-scope]')){ item.scope=nextScope(item); AUTO_SCOPE.delete(item.id); item.u=Date.now(); commit('full', `${item.name||'post'} → ${SCOPE_NAME[item.scope]}`); return; }
   if(e.target.closest('[data-paid]')){ const p=plannedOf(item); item.paid = (p>0&&item.paid>=p)?0:p; item.u=Date.now(); row.querySelector('[data-f="paid"]').value=knum(item.paid); commit('light'); return; }
   if(e.target.closest('[data-del]')) delWithUndo(()=>state.items,item.id,item.name);
 });
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-add-item]'); if(!b) return; const name=b.dataset.addItem;
   if(ui.bFilter!=='all'){ ui.bFilter='all'; document.querySelectorAll('#bFilters .fchip').forEach(c=>c.classList.toggle('on',c.dataset.f==='all')); }
-  const it={id:uid(),name,planned:0,perGuest:null,paid:0,owner:'',supplier:'',note:'',scope:guessScope(name),u:Date.now()}; state.items.unshift(it); commit();
+  const it={id:uid(),name,planned:0,perGuest:null,paid:0,owner:'',supplier:'',note:'',scope:guessScope(name),u:Date.now()}; state.items.unshift(it); if(!name) AUTO_SCOPE.add(it.id); commit();
   const tr=$('brows').querySelector(`tr[data-id="${it.id}"]`); const inp=tr.querySelector(name?'input.money':'[data-f="name"]'); inp.focus(); if(inp.classList.contains('money')) inp.select(); tr.scrollIntoView({block:'nearest'}); });
 bindFilters($('bFilters'),'bFilter',render);
 bindSort($('btbl').querySelector('thead'),'bSort','bDir',{planned:-1,paid:-1,name:1},render);
-$('budget').addEventListener('input',e=>{ state.budget=parseNum(e.target.value); commit('light'); });
-$('budget').addEventListener('blur',e=>{ e.target.value=knum(state.budget); });
+$('budgetTotal').addEventListener('input',e=>{ state.budget=parseNum(e.target.value); commit('light'); });
+$('budgetTotal').addEventListener('blur',e=>{ e.target.value=knum(state.budget); });
 $('guests').addEventListener('input',e=>{ if(e.target.readOnly) return; state.guests=parseNum(e.target.value); commit('light'); });
 $('guests').addEventListener('blur',e=>{ e.target.value=guestCount()?knum(guestCount()):''; });
 $('guestsAuto').addEventListener('change',e=>{ const n=guestCount(); state.guestsAuto=e.target.checked; if(!state.guestsAuto) state.guests=n; commit('full', state.guestsAuto?'gæsteantal følger gæstelisten':'gæsteantal sat manuelt'); });
@@ -1657,7 +1673,8 @@ $('guestsAuto').addEventListener('change',e=>{ const n=guestCount(); state.guest
 bindEdits($('grows'), ()=>state.guests_list, (g,f,el,row)=>{ if(f==='rsvp'){ el.className='sel rsvp st-'+g.rsvp; if(g.rsvp==='no') unseat(g.id); } if(f==='name'&&!g.sex){ const gs=guessSex(g.name); if(gs){ g.sex=gs; const sel=row.querySelector('[data-f="sex"]'); if(sel) sel.value=gs; } } return 'none'; });
 $('grows').addEventListener('input',e=>{ const f=e.target.dataset.f; if(['rsvp','child','diet','sex','stay'].includes(f)) renderGuests_chipsOnly(); });
 function renderGuests_chipsOnly(){ const gs=guestStats(); $('gChips').innerHTML=`<span class="stpill"><b>${gs.total}</b> inviteret</span><span class="stpill st-yes"><b>${gs.yes}</b> ja</span><span class="stpill st-maybe"><b>${gs.maybe}</b> afventer</span><span class="stpill st-no"><b>${gs.no}</b> nej</span><span class="stpill${kidsIn()?'':' st-maybe'}"><b>${gs.child}</b> ${gs.child===1?'barn':'børn'}${kidsIn()?'':' – ikke regnet med'}</span><span class="stpill"><b>${gs.stay}</b> overnatter</span><span class="stpill"><b>${gs.f}</b> kvinder · <b>${gs.m}</b> mænd</span><span class="stpill"><b>${gs.diet}</b> særlig kost</span>`; }
-$('grows').addEventListener('click',e=>{ const row=e.target.closest('tr[data-id]'); if(row&&e.target.closest('[data-del]')){ const g=state.guests_list.find(x=>x.id===row.dataset.id); unseat(g.id); delWithUndo(()=>state.guests_list,g.id,g.name); } });
+$('grows').addEventListener('click',e=>{ const row=e.target.closest('tr[data-id]'); if(row&&e.target.closest('[data-del]')){ const g=state.guests_list.find(x=>x.id===row.dataset.id); const spot=seated().get(g.id); unseat(g.id);
+    delWithUndo(()=>state.guests_list,g.id,g.name,()=>{ const t=spot&&state.tables.find(x=>x.id===spot.table.id); if(t&&spot.seat<t.seatMap.length&&!t.seatMap[spot.seat]&&!seated().has(g.id)){ t.seatMap[spot.seat]=g.id; t.u=Date.now(); } }); } });
 $('gAdd').addEventListener('click',()=>{ const g={id:uid(),name:'',side:'AB',rel:'',rsvp:'maybe',child:false,diet:'',sex:'',note:''}; state.guests_list.push(g); ui.gFilter='all'; ui.gSearch=''; $('gSearch').value=''; document.querySelectorAll('#page-gaester .fchip').forEach(c=>c.classList.toggle('on',c.dataset.f==='all')); commit(); const tr=$('grows').querySelector(`tr[data-id="${g.id}"]`); tr.querySelector('[data-f="name"]').focus(); tr.scrollIntoView({block:'nearest'}); });
 $('gBulk').addEventListener('click',()=>{ $('bulkModal').classList.add('show'); setTimeout(()=>$('bulkText').focus(),50); });
 $('bulkCancel').addEventListener('click',()=>$('bulkModal').classList.remove('show'));
@@ -1908,14 +1925,14 @@ $('date').addEventListener('change',e=>{ state.date=e.target.value; commit(); })
 /* ---------- import / export / reset / theme / toast ---------- */
 $('export').addEventListener('click',()=>{ const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`bryllup-${state.nameA}-${state.nameB}.json`.replace(/\s+/g,'-'); a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); toast('Fil eksporteret'); });
 $('import').addEventListener('click',()=>$('file').click());
-$('file').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f) return; f.text().then(txt=>{ const s=JSON.parse(txt); if(!s||!Array.isArray(s.items)) throw 0; state=normalize(s); commit(); toast('Importeret'); }).catch(()=>toast('Kunne ikke læse filen – er det en eksport herfra?')); e.target.value=''; });
+$('file').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f) return; f.text().then(txt=>{ const s=JSON.parse(txt); if(!s||!Array.isArray(s.items)) throw 0; state=normalize(s); commit(); Sync.pushAll(); toast('Importeret'); }).catch(()=>toast('Kunne ikke læse filen – er det en eksport herfra?')); e.target.value=''; });
 $('clean').addEventListener('click',()=>{ if(!confirm('Gør klar til jeres egne data?\n\nFjerner: eksempelgæster, bordplaceringer, eksempelnoter, gaver og ændringsloggen. Nulstiller beløb og betalt på budgetposterne og sætter opgaver til "ikke klaret".\n\nBeholder: budgetposter, rum/områder/borde, opgaver, program, steder, leverandører, taler, fotoliste og sange som skabelon.')) return;
   const now=Date.now(); state.guests_list.forEach(g=>{ state.tomb[g.id]=now; }); state.guests_list=[]; state.tables.forEach(t=>{ t.seatMap=t.seatMap.map(()=>null); t.u=now; });
   state.notes.forEach(n=>{ state.tomb[n.id]=now; }); state.notes=[]; state.gifts.forEach(g=>{ state.tomb[g.id]=now; }); state.gifts=[]; state.log=[];
   state.items.forEach(i=>{ i.paid=0; if(i.perGuest==null) i.planned=0; i.note=''; i.supplier=''; i.u=now; }); state.tasks.forEach(t=>{ t.done=false; t.u=now; }); state.speeches.forEach(x=>{ x.done=false; x.u=now; }); state.photos.forEach(x=>{ x.done=false; x.u=now; });
   state.vendors.forEach(v=>{ if(v.name==='Odd Fellow Palæet') return; v.name=''; v.contact=''; v.phone=''; v.email=''; v.note=''; v.status='idea'; v.agreed=''; v.u=now; });
   commit('full','ryddede eksempeldata'); toast('Klar til jeres egne data'); });
-$('reset').addEventListener('click',()=>{ if(confirm('Nulstil ALT til eksempeldata? Jeres egne tal, gæster, noter og opgaver overskrives – også for den anden, hvis I deler.')){ state=normalize(makeSample()); commit(); toast('Nulstillet'); } });
+$('reset').addEventListener('click',()=>{ if(confirm('Nulstil ALT til eksempeldata? Jeres egne tal, gæster, noter og opgaver overskrives – også for den anden, hvis I deler.')){ state=normalize(makeSample()); commit(); Sync.pushAll(); toast('Nulstillet'); } });
 const root=document.documentElement; try{ const th=localStorage.getItem(KEY+'.theme'); if(th) root.dataset.theme=th; }catch(e){}
 /* tre temaer: lyst → rosa → mørkt. Uden et valg følger siden systemet (lyst/mørkt) */
 const THEMES=['light','rose','dark'];
@@ -1940,10 +1957,13 @@ $('toastBtn').addEventListener('click',()=>{ if(toastUndo) toastUndo(); toastUnd
 /* ---------- sync layer: localStorage + (artifact db | Apps Script API) ---------- */
 /* Fletning af to versioner: pr. element vinder den nyeste (u), sletninger huskes som tombstones */
 const COLLS=['items','guests_list','tables','rooms','zones','doors','wishes','planVersions','tasks','program','notes','places','vendors','speeches','photos','songs','gifts'];
-function mergeStates(local, remote){
+/* base = det, serveren sidst havde ifølge denne enhed. Navne, dato, ramme m.m. har intet tidsstempel hver for sig: har kun den ene ændret feltet, vinder den */
+const SCALARS=['nameA','nameB','date','guests','guestsAuto','budget','kidsIn'];
+const scalar=(s,k)=> k==='kidsIn'||k==='guestsAuto' ? s[k]!==false : k==='guests'||k==='budget' ? +s[k]||0 : s[k]||''; // ældre data kan mangle felter
+function mergeStates(local, remote, base){
   const out=structuredClone(remote); const tomb={...(remote.tomb||{}),...(local.tomb||{})}; out.tomb=tomb;
   const newerRemote=(+remote.updatedAt||0)>=(+local.updatedAt||0);
-  ['nameA','nameB','date','guests','guestsAuto','budget','kidsIn'].forEach(k=>{ out[k]=newerRemote?remote[k]:local[k]; });
+  SCALARS.forEach(k=>{ const b=base&&base.s; out[k] = b&&scalar(local,k)===b[k]?remote[k] : b&&scalar(remote,k)===b[k]?local[k] : newerRemote?remote[k]:local[k]; });
   COLLS.forEach(k=>{ const L=local[k]||[], R=remote[k]||[]; const Lm=new Map(L.map(x=>[x.id,x])), Rm=new Map(R.map(x=>[x.id,x])); const res=[];
     R.forEach(r=>{ const l=Lm.get(r.id); if(l){ res.push((+l.u||0)>(+r.u||0)?l:r); } else { const t=tomb[r.id]; if(!(t&&t>(+r.u||0))) res.push(r); } });
     L.forEach(l=>{ if(!Rm.has(l.id)){ const t=tomb[l.id]; if(!(t&&t>(+l.u||0))) res.push(l); } });
@@ -1953,46 +1973,76 @@ function mergeStates(local, remote){
   return out;
 }
 const Sync=(()=>{
-  let mode='local', dbDoc=null, timer=null, pending=null, code='', dirty=false; const CODE_KEY=KEY+'.code', ACTIVE_KEY=KEY+'.active', IDLE_MS=60*60000;
+  let mode='local', dbDoc=null, timer=null, pending=null, code=''; const CODE_KEY=KEY+'.code', ACTIVE_KEY=KEY+'.active', IDLE_MS=60*60000, DIRTY_KEY=KEY+'.dirty', BASE_KEY=KEY+'.base';
+  // dirty = der er rettelser, serveren ikke har. Huskes på enheden, så de overlever, at siden lukkes
+  let dirty=false, base={t:0}, replace=false, gen=0, needRender=false;
+  function setDirty(v){ dirty=v; try{ v?localStorage.setItem(DIRTY_KEY,'1'):localStorage.removeItem(DIRTY_KEY); }catch(e){} }
+  function setBase(s){ base={t:+s.updatedAt||0, s:Object.fromEntries(SCALARS.map(k=>[k,scalar(s,k)]))}; try{ localStorage.setItem(BASE_KEY,JSON.stringify(base)); }catch(e){} }
+  if(!FRESH){ try{ dirty=localStorage.getItem(DIRTY_KEY)==='1'; base=JSON.parse(localStorage.getItem(BASE_KEY))||base; }catch(e){} } else { try{ localStorage.removeItem(DIRTY_KEY); localStorage.removeItem(BASE_KEY); }catch(e){} }
+  // glem alt lokalt (log ud). Tilstanden er derefter eksempeldata og må aldrig flettes ind i jeres plan
+  function wipe(){ gen++; clearTimeout(timer); pending=null; replace=false; again=false; fails=0; setDirty(false); base={t:0}; try{ [KEY,BASE_KEY].forEach(k=>localStorage.removeItem(k)); }catch(e){} state=normalize(makeSample()); render(); }
+  // tegn siden igen – men ikke mens nogen skriver, så feltet ikke mister fokus
+  function show(){ if(editing()) needRender=true; else { needRender=false; render(); } }
+  function absorb(remote){ state=normalize(mergeStates(state,remote,base)); state.guestsEffective=guestCount(); setBase(remote); localSave(); show(); }
   function touch(){ try{ localStorage.setItem(ACTIVE_KEY,String(Date.now())); }catch(e){} }
   function idle(){ try{ return Date.now()-(+localStorage.getItem(ACTIVE_KEY)||0) > IDLE_MS; }catch(e){ return true; } }
   function forget(){ code=''; try{ localStorage.removeItem(CODE_KEY); localStorage.removeItem(ACTIVE_KEY); }catch(e){} }
   function status(cls,text){ $('sync').className='sync '+cls; $('syncText').textContent=text; }
   function editing(){ const a=document.activeElement; return a&&a!==document.body&&a.matches('input,select,textarea,[contenteditable]'); }
-  function apply(remote){ if(!remote||!Array.isArray(remote.items)) return; if((+remote.updatedAt||0)<=(state.updatedAt||0)&&!dirty) return; if(editing()){ pending=remote; return; }
-    if(dirty){ if((+remote.updatedAt||0)<=(state.updatedAt||0)) return; state=normalize(mergeStates(state,remote)); localSave(); render(); status('saving','Fletter…'); pushNow(); }
-    else { state=normalize(structuredClone(remote)); localSave(); render(); status('ok','Opdateret fra den anden'); setTimeout(()=>status('ok','Synkroniseret'),2500); } }
-  document.addEventListener('focusout',()=>{ if(pending){ const p=pending; pending=null; setTimeout(()=>apply(p),50); } });
+  function apply(remote){ if(!remote||!Array.isArray(remote.items)) return; if(!replace&&(+remote.updatedAt||0)<=base.t) return;
+    if(dirty&&mode==='api'){ pushNow(); return; } // pushNow henter selv det nyeste og fletter
+    if(editing()){ pending=remote; return; }
+    if(dirty){ if((+remote.updatedAt||0)<=(state.updatedAt||0)) return; absorb(remote); status('saving','Fletter…'); pushNow(); }
+    else { state=normalize(structuredClone(remote)); setBase(remote); localSave(); render(); status('ok','Opdateret fra den anden'); setTimeout(()=>status('ok','Synkroniseret'),2500); } }
+  document.addEventListener('focusout',()=>{ if(pending||needRender) setTimeout(()=>{ if(editing()) return; if(needRender) show(); if(pending){ const p=pending; pending=null; apply(p); } },250); });
   async function api(payload){ const r=await fetch(CFG.API_URL,{method:'POST',body:JSON.stringify({code,...payload})}); const txt=await r.text(); let j; try{ j=JSON.parse(txt); }catch(x){ const e=new Error('Serveren svarede ikke med data ('+r.status+')'); e.code='bad-response'; throw e; }
     if(!j.ok){ const e=new Error(j.message||j.error||'api'); e.code=j.error; throw e; } return j; }
-  async function pull(){ if(mode!=='api'||!code) return; try{ const j=await api({action:'get'}); if(j.state) apply(j.state); if(!pending) status('ok','Synkroniseret'); }
+  async function pull(){ if(mode!=='api'||!code) return; if(dirty){ pushNow(); return; } const g=gen; try{ const j=await api({action:'get'}); if(g!==gen) return; if(j.state) apply(j.state); if(!pending&&!dirty) status('ok','Synkroniseret'); }
     catch(e){ if(e.code==='bad-code'){ forget(); lock('Adgangskoden er ændret – log ind igen.'); } else status('error','Ingen forbindelse'); } }
   let inflight=false, again=false, fails=0;
   async function pushNow(){
     if(inflight){ again=true; return; }   // ét gem ad gangen – nye rettelser samles op bagefter
-    inflight=true; const at=state.updatedAt;
-    try{ if(mode==='db'){ status('saving','Gemmer…'); await dbDoc.set(JSON.parse(JSON.stringify(state))); if(state.updatedAt===at) dirty=false; status('ok','Synkroniseret'); }
-      else if(mode==='api'&&code){ status('saving','Gemmer…'); const j=await api({action:'set',state});
-        if(j.stale&&j.state){ /* nogen gemte imens – flet og gem igen */ state=normalize(mergeStates(state,j.state)); localSave(); render(); const j2=await api({action:'set',state}); if(j2.stale&&j2.state){ state=normalize(mergeStates(state,j2.state)); localSave(); render(); await api({action:'set',state}); } status('ok','Flettet med den andens rettelser'); setTimeout(()=>status('ok','Synkroniseret'),2500); }
-        else status('ok','Synkroniseret');
-        if(state.updatedAt===at||j.stale) dirty=false; }
+    if(mode==='api'&&(!dirty||!code)) return;
+    inflight=true; const g=gen; let at=state.updatedAt;
+    try{ if(mode==='db'){ status('saving','Gemmer…'); await dbDoc.set(JSON.parse(JSON.stringify(state))); if(state.updatedAt===at) setDirty(false); status('ok','Synkroniseret'); }
+      else { status('saving','Gemmer…'); let merged=false, saved=false;
+        // hent først: har den anden gemt siden sidst, flettes der, før vi gemmer – ellers ville vores gem overskrive det
+        let theirs=(await api({action:'get'})).state; if(g!==gen) return;
+        for(let i=0;i<4&&!saved;i++){
+          if(theirs&&Array.isArray(theirs.items)&&(+theirs.updatedAt||0)>base.t){
+            if(replace){ setBase(theirs); state.updatedAt=Math.max(state.updatedAt,base.t+1); localSave(); } else { absorb(theirs); merged=true; } }
+          else if(state.updatedAt<=base.t){ state.updatedAt=base.t+1; localSave(); } // enhedens ur går bagud
+          const sent=JSON.parse(JSON.stringify(state)); at=sent.updatedAt;
+          const j=await api({action:'set',state:sent}); if(g!==gen) return;
+          if(j.stale) theirs=j.state; else { saved=true; setBase(sent); } }
+        if(!saved) throw new Error('den anden gemmer lige nu');
+        if(state.updatedAt===at){ setDirty(false); replace=false; }
+        status('ok',merged?'Flettet med den andens rettelser':'Synkroniseret'); if(merged) setTimeout(()=>status('ok','Synkroniseret'),2500); }
       fails=0; }
-    catch(e){ fails++; console.warn('Gem fejlede', e);
+    catch(e){ if(g!==gen) return; fails++; console.warn('Gem fejlede', e);
       if(e.code==='bad-code'){ forget(); lock('Adgangskoden er ændret – log ind igen.'); }
-      else if(fails<4){ status('saving',`Prøver igen… (${e.message||e.code||'fejl'})`); again=true; setTimeout(()=>{ inflight=false; pushNow(); }, 2000*fails); return; }
-      else { status('error','Kunne ikke gemme: '+(e.message||e.code||'ukendt fejl')); toast('Kunne ikke gemme på serveren: '+(e.message||e.code||'ukendt fejl')+' – dine rettelser ligger lokalt og forsøges igen.'); } }
-    inflight=false; if(again){ again=false; pushNow(); } }
-  function push(){ if(mode==='local'){ status('','Gemt lokalt'); return; } dirty=true; clearTimeout(timer); timer=setTimeout(pushNow,700); }
+      else if(fails<4){ status('saving',`Prøver igen… (${e.message||e.code||'fejl'})`); clearTimeout(timer); timer=setTimeout(pushNow,2000*fails); return; }
+      else { status('error','Ikke gemt – prøver igen'); if(fails===4) toast('Kunne ikke gemme på serveren: '+(e.message||e.code||'ukendt fejl')+' – dine rettelser ligger på enheden og sendes, når der er forbindelse.'); } }
+    finally{ inflight=false; }
+    if(again){ again=false; pushNow(); } }
+  function push(){ if(mode==='local'){ status('','Gemt lokalt'); return; } setDirty(true); clearTimeout(timer); timer=setTimeout(pushNow,700); }
+  function pushAll(){ replace=true; push(); } // nulstil/importér: erstat det hele i stedet for at flette
   function lock(err){ document.body.classList.add('locked'); $('gateA').textContent=state.nameA; $('gateB').textContent=state.nameB; $('codeErr').textContent=err||''; $('codeModal').classList.add('show'); setTimeout(()=>$('codeInput').focus(),50); }
   function unlock(){ document.body.classList.remove('locked'); $('codeModal').classList.remove('show'); }
   const askCode = lock;
   $('codeForm').addEventListener('submit',async e=>{ e.preventDefault(); code=$('codeInput').value.trim(); $('codeErr').textContent='';
     try{ const j=await api({action:'get'}); try{ localStorage.setItem(CODE_KEY,code); }catch(x){} touch(); unlock(); $('codeInput').value=''; if(location.hash&&location.hash!=='#overblik') location.hash='#overblik'; if(!WHO) askWho();
-      if(j.state&&j.state.items&&j.state.items.length){ if((+j.state.updatedAt||0) < (state.updatedAt||0) && localLoad()) { dirty=true; pushNow(); } else apply(j.state); } else pushNow(); status('ok','Synkroniseret'); toast('Forbundet – I deler nu planlægningen'); }
+      fails=0;
+      if(j.state&&Array.isArray(j.state.items)){ if(!dirty&&!base.t&&localLoad()&&(+j.state.updatedAt||0)<(state.updatedAt||0)) setDirty(true); // gemt af en ældre udgave af siden
+        if(dirty) pushNow(); else { apply(j.state); status('ok','Synkroniseret'); } }
+      else { setDirty(true); pushNow(); }
+      toast('Forbundet – I deler nu planlægningen'); }
     catch(err){ code=''; $('codeErr').textContent=err.code==='bad-code'?'Forkert adgangskode.':'Kunne ikke nå serveren. Prøv igen.'; } });
-  $('logout').addEventListener('click',()=>{ if(!confirm('Log ud på denne enhed? Data ligger sikkert i arket og hentes igen, når I logger ind.')) return;
-    forget(); try{ localStorage.removeItem(KEY); }catch(e){} state=normalize(makeSample()); render(); lock(); status('','Logget ud'); });
-  function checkIdle(){ if(mode!=='api'||!code) return; if(idle()){ forget(); try{ localStorage.removeItem(KEY); }catch(e){} state=normalize(makeSample()); render(); lock('Du blev logget ud efter en times inaktivitet.'); status('','Logget ud'); } }
+  $('logout').addEventListener('click',async()=>{ if(dirty){ status('saving','Gemmer…'); clearTimeout(timer); await pushNow(); }
+    if(!confirm(dirty?'OBS: Der er rettelser på denne enhed, som ikke er gemt på serveren endnu. Logger du ud nu, går de tabt.\n\nLog ud alligevel?':'Log ud på denne enhed? Data ligger sikkert i arket og hentes igen, når I logger ind.')) return;
+    forget(); wipe(); lock(); status('','Logget ud'); });
+  function checkIdle(){ if(mode!=='api'||!code) return; if(idle()){ forget(); const kept=dirty; if(!kept) wipe(); // ugemte rettelser bliver på enheden og sendes ved næste login
+    lock('Du blev logget ud efter en times inaktivitet.'+(kept?' Dine ugemte rettelser sendes, når du logger ind igen.':'')); status('','Logget ud'); } }
   async function init(){
     if(window.claude&&typeof claude.use==='function'){ try{ const db=await claude.use('db'); if(db){ mode='db'; dbDoc=db.doc('bryllup/main'); status('saving','Forbinder…');
       dbDoc.onSnapshot(snap=>{ if(snap.exists) apply(snap.data()); else if(!snap.metadata.fromCache) pushNow(); if(!pending) status('ok','Synkroniseret'); },()=>status('error','Delt lagring utilgængelig'));
@@ -2005,7 +2055,7 @@ const Sync=(()=>{
       document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ checkIdle(); if(code) pull(); } }); return; }
     status('','Gemt lokalt'); if(!WHO) askWho();
   }
-  return {push,init};
+  return {push,pushAll,init};
 })();
 
 window.addEventListener('error',()=>{ /* hvis noget går galt bag låseskærmen, så vis i det mindste låsen frem for en blank side */ if(document.body.classList.contains('locked')&&!$('codeModal').classList.contains('show')){ $('codeModal').classList.add('show'); $('codeErr').textContent='Der skete en fejl ved indlæsning – prøv at logge ind igen.'; } });
